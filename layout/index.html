@@ -10,8 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box }
-    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem }
-    body { margin: 0; background: #fdfdfc; color: #1a1a1a; font: 400 19px/1.7 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+        body { margin: 0; background: #fdfdfc; color: #1a1a1a; font: 400 19px/1.7 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
     a { color: inherit; text-decoration: none }
     p { margin: 0 0 1.1rem }
     .dim { color: #999 }
@@ -26,8 +25,9 @@
     .side li a.here::after { width: 24px }
 
     .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.2rem }
-    section { padding-bottom: 1.6rem }
-    section + section { padding-top: .6rem }
+    section { display: none }
+    section.here { display: block; animation: show .35s ease }
+    @keyframes show { from { opacity: 0; transform: translateY(4px) } }
     .lead { margin-bottom: 1.6rem }
     .body a { text-decoration: underline; text-decoration-color: #ccc; text-underline-offset: 3px; transition: text-decoration-color .2s }
     .body a:hover { text-decoration-color: #1a1a1a }
@@ -73,22 +73,22 @@
 
     <main class="body">
       <div class="head">
-        <span>hi, my name is muhib</span>
-        <span class="dim">toronto, 19</span>
+        <span id="head-title">hi, my name is muhib</span>
+        <span class="dim" id="head-meta">toronto, 19</span>
       </div>
 
-      <section id="now">
+      <section id="now" data-title="hi, my name is muhib" data-meta="toronto, 19">
         <p>right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo</a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars</a>. i spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown</a>.</p>
         <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
         <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       </section>
 
-      <section id="before">
+      <section id="before" data-title="before" data-meta="homeschooled, moved around">
         <p>in a previous life, i was homeschooled, moved around a lot, built computers, clothing brands, &amp; social media &amp; automation agencies.</p>
         <p>success to me isn't number, it's a life lived that changes life for others.</p>
       </section>
 
-      <section id="projects">
+      <section id="projects" data-title="projects" data-meta="9 things">
         <ul class="rows">
           <li><span><a href="/writing/long-horizon-harnesses.html">long horizon harnesses</a></span><span class="when">nov 2026</span></li>
           <li><span><a href="/writing/gpt2-latex.html">gpt-2 in latex</a></span><span class="when">nov 2026</span></li>
@@ -102,7 +102,7 @@
         </ul>
       </section>
 
-      <section id="writing">
+      <section id="writing" data-title="writing" data-meta="5 pieces">
         <ul class="rows">
           <li><a href="/writing/long-horizon-harnesses.html">how to create long horizon harnesses</a><span class="when">17 nov, 2026</span></li>
           <li><a href="/writing/first-year-at-waterloo.html">my first year at waterloo, ummahhacks</a><span class="when">22 oct, 2026</span></li>
@@ -112,7 +112,7 @@
         </ul>
       </section>
 
-      <section id="elsewhere">
+      <section id="elsewhere" data-title="elsewhere" data-meta="say hi">
         <p>i love meeting new people, pushing myself, coffee, travelling, and a good sparring sesh, so reach out!</p>
         <div class="elsewhere">
           <a href="https://x.com/muhibwqr" target="_blank" rel="noopener">x</a>
@@ -129,15 +129,21 @@
   <script type="module" src="/shade.js"></script>
   <script type="module">
     const links = [...document.querySelectorAll(".side li a")];
-    const sections = links.map((a) => document.querySelector(a.hash));
-    const mark = () => {
-      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-      let i = atEnd ? sections.length - 1 : 0;
-      if (!atEnd) sections.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) i = k; });
-      links.forEach((a, k) => a.classList.toggle("here", k === i));
+    const sections = [...document.querySelectorAll("main section")];
+    const title = document.getElementById("head-title");
+    const meta = document.getElementById("head-meta");
+    const show = () => {
+      const id = sections.some((s) => `#${s.id}` === location.hash) ? location.hash.slice(1) : "now";
+      sections.forEach((s) => {
+        const on = s.id === id;
+        s.classList.toggle("here", on);
+        if (on) { title.textContent = s.dataset.title; meta.textContent = s.dataset.meta; }
+      });
+      links.forEach((a) => a.classList.toggle("here", a.hash === `#${id}`));
+      scrollTo(0, 0);
     };
-    addEventListener("scroll", mark, { passive: true });
-    mark();
+    addEventListener("hashchange", show);
+    show();
 
     const email = document.querySelector(".copy-email");
     email.addEventListener("click", async (e) => {
