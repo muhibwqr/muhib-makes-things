@@ -10,101 +10,115 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box }
-        body { margin: 0; background: #fdfdfc; color: #1a1a1a; font: 400 16px/1.65 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+    body { margin: 0; background: #f3f2ee; color: #1a1a1a; font: 400 14px/1.6 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
     a { color: inherit; text-decoration: none }
-    p { margin: 0 0 1.1rem }
-    .dim { color: #999 }
+    p { margin: 0 0 1rem }
+    .dim { color: #949088 }
 
-    .page { display: grid; grid-template-columns: 180px minmax(0, 620px); gap: 0 120px; max-width: 980px; padding: 4.2rem 2rem 6rem; margin: 0 auto }
-    .side { position: sticky; top: 4.2rem; align-self: start; text-align: right }
-    .side-name { display: block; margin-bottom: 2.2rem }
-    .side ol { list-style: none; margin: 0; padding: 0 }
-    .side li a { display: flex; justify-content: flex-end; gap: 22px; color: #999; transition: color .2s }
-    .side li a::after { content: ""; width: 13px; border-top: 1px solid currentColor; align-self: center; transition: width .25s }
-    .side li a:hover, .side li a.here { color: #1a1a1a }
-    .side li a.here::after { width: 20px }
+    .side { position: fixed; top: 14px; bottom: 14px; left: 14px; width: 300px; padding: 20px 18px; display: flex; flex-direction: column; background: #eeece7; border-radius: 0 0 0 18px; box-shadow: 0 1px 3px #0000000f, 1px 0 0 #00000008; overflow-y: auto }
+    .side nav { display: flex; flex-direction: column; align-items: flex-start; gap: 2px }
+    .side nav a { color: #949088; transition: color .2s }
+    .side nav a:hover, .side nav a.here { color: #1a1a1a }
+    .home-link { display: block; margin: 0 0 6px; line-height: 0; opacity: .7; transition: opacity .2s }
+    .home-link:hover, .home-link.here { opacity: 1 }
+    .morph-art { margin: 0; font-family: ui-monospace, Menlo, Monaco, monospace; font-size: 3.2px; line-height: 1; white-space: pre; color: #1a1a1a }
 
-    .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.2rem }
-    section { display: none }
-    section.here { display: block; animation: show .35s ease }
-    @keyframes show { from { opacity: 0; transform: translateY(4px) } }
-    .lead { margin-bottom: 1.6rem }
-    .body a { text-decoration: underline; text-decoration-color: #ccc; text-underline-offset: 3px; transition: text-decoration-color .2s }
-    .body a:hover { text-decoration-color: #1a1a1a }
-
-    .rows { list-style: none; margin: 0; padding: 0 }
-    .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem }
-    .rows li a { text-decoration: none }
-    .rows li a:hover { text-decoration: underline; text-decoration-color: #ccc }
-    .rows .note { color: #999; margin-left: .45em }
-    .rows .when { color: #999; white-space: nowrap; font-variant-numeric: tabular-nums }
-
-    .home-ascii { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 1.4rem 0 .4rem }
-    .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
-
-    .elsewhere { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; font-size: 14px }
-    .peek { margin: 1.4rem 0 0; aspect-ratio: 16 / 9; background: #f1f1ef; overflow: hidden }
-    .peek:empty { display: none }
-    .peek :is(video, img) { display: block; width: 100%; height: 100%; object-fit: cover; animation: show .3s ease }
-    .rows li[data-media] a { transition: color .2s }
-    .rows:has(li.on) li:not(.on) > :first-child { color: #999 }
-
-    .icons { display: flex; gap: .2rem; margin: 2.4rem 0 0 -7px }
-    .sq-ic { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; color: #999; text-decoration: none !important; transition: color .15s }
+    .who { margin: 56px 0 44px }
+    .who b { display: block; font-weight: 500; font-size: 17px; letter-spacing: -.01em }
+    .bio { color: #3a3833 }
+    .bio a { text-decoration: underline; text-decoration-color: #bdb9b0; text-underline-offset: 2px; transition: text-decoration-color .2s }
+    .bio a:hover { text-decoration-color: #1a1a1a }
+    .side-foot { margin-top: auto; padding-top: 2rem; display: flex; align-items: flex-end; justify-content: space-between }
+    .icons { display: flex; margin-left: -7px }
+    .sq-ic { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: #949088; transition: color .15s }
     .sq-ic:hover, .sq-ic:focus-visible { color: #1a1a1a }
-    .sq-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    .sq-ic svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
     .sq-ic svg .fill { fill: currentColor; stroke: none }
     .sq-ic .ic-done, .sq-ic.is-copied .ic-main { display: none }
     .sq-ic.is-copied .ic-done { display: block }
     .sq-ic.is-copied { color: #1f8a4c }
+    .signature { height: 26px; opacity: .8 }
 
-    .signature { height: 28px; margin-top: 1.2rem; opacity: .85 }
+    main { margin-left: 330px; padding: 170px 40px 80px; max-width: 960px }
+    main h1 { margin: 0 0 64px; font-size: 17px; font-weight: 500; line-height: 1.6; letter-spacing: -.01em; min-height: 1.6em }
+    section { display: none; max-width: 550px }
+    section.here { display: block; animation: show .35s ease }
+    @keyframes show { from { opacity: 0; transform: translateY(4px) } }
 
-    @media (max-width: 900px) {
-      body { font-size: 15px }
-      .page { display: block; padding: 2.2rem 1.4rem 4rem; margin: 0 }
-      .side { position: static; text-align: left; margin-bottom: 2.4rem }
-      .side-name { margin-bottom: 1rem }
-      .side ol { display: flex; flex-wrap: wrap; gap: .1rem 1.2rem }
-      .side li a::after { display: none }
-      .head { margin-bottom: 1.6rem }
+    .rows { list-style: none; margin: 0; padding: 0 }
+    .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 3px 0 }
+    .rows li > :first-child { color: #3a3833; transition: color .2s }
+    .rows:has(li.on) li:not(.on) > :first-child { color: #aaa69e }
+    .rows .note { color: #aaa69e; margin-left: .45em }
+    .rows .when { color: #949088; white-space: nowrap; font-variant-numeric: tabular-nums }
+    .peek { margin: 1.6rem 0 0; aspect-ratio: 16 / 9; background: #e8e6e0; overflow: hidden; border-radius: 3px }
+    .peek:empty { display: none }
+    .peek :is(video, img) { display: block; width: 100%; height: 100%; object-fit: cover; animation: show .3s ease }
+
+    .home-ascii { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px }
+    .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+
+    @media (max-width: 860px) {
+      .side { position: static; width: auto; margin: 12px; border-radius: 0 0 0 16px }
+      .side nav { flex-direction: row; align-items: center; gap: 16px }
+      .who { margin: 28px 0 22px }
+      main { margin: 0; padding: 28px 24px 60px }
+      main h1 { margin-bottom: 24px }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <aside class="side">
-      <a class="side-name" href="/">muhib waqar</a>
-      <nav aria-label="sections">
-        <ol>
-          <li><a href="#now">now</a></li>
-          <li><a href="#before">before</a></li>
-          <li><a href="#projects">projects</a></li>
-          <li><a href="#writing">writing</a></li>
-          <li><a href="#elsewhere">elsewhere</a></li>
-        </ol>
-      </nav>
-    </aside>
+  <aside class="side">
+    <nav aria-label="primary">
+      <a class="home-link" href="#home" aria-label="home"><span class="morph-mini-stage"><pre class="morph-art" id="morph-art"></pre></span></a>
+      <a href="#writing">writing</a>
+      <a href="#projects">projects</a>
+    </nav>
 
-    <main class="body">
-      <div class="head">
-        <span id="head-title">hi, my name is muhib</span>
-        <span class="dim" id="head-meta">toronto, 19</span>
-      </div>
+    <div class="who">
+      <b>muhib waqar</b>
+      <span class="dim">toronto, 19</span>
+    </div>
 
-      <section id="now" data-title="hi, my name is muhib" data-meta="toronto, 19">
-        <p>right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo</a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars</a>. i spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown</a>.</p>
-        <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
-        <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-      </section>
+    <div class="bio">
+      <p>right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo</a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars</a>. i spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown</a>.</p>
+      <p>in a previous life, i was homeschooled, moved around a lot, built computers, clothing brands, &amp; social media &amp; automation agencies.</p>
+      <p>success to me isn't number, it's a life lived that changes life for others.</p>
+      <p>i love meeting new people, pushing myself, coffee, travelling, and a good sparring sesh, so reach out!</p>
+    </div>
 
-      <section id="before" data-title="before" data-meta="homeschooled, moved around">
-        <p>in a previous life, i was homeschooled, moved around a lot, built computers, clothing brands, &amp; social media &amp; automation agencies.</p>
-        <p>success to me isn't number, it's a life lived that changes life for others.</p>
-      </section>
+    <div class="side-foot">
+      <span class="icons">
+          <a class="sq-ic" href="https://x.com/muhibwqr" target="_blank" rel="noopener" aria-label="x" title="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45z"/></svg></a>
+          <a class="sq-ic" href="https://linkedin.com/in/muhibwaqar" target="_blank" rel="noopener" aria-label="linkedin" title="linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"/></svg></a>
+          <a class="sq-ic" href="https://github.com/muhibwqr" target="_blank" rel="noopener" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.38-3.37-1.38-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.94c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
+          <a class="sq-ic copy-email" href="mailto:muhib.waqar@uwaterloo.ca" data-email="muhib.waqar@uwaterloo.ca" aria-label="copy email address" title="copy muhib.waqar@uwaterloo.ca"><svg class="ic-main" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><svg class="ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a>
+      </span>
+      <img class="signature" src="/signature.png" alt="muhib" />
+    </div>
+  </aside>
 
-      <section id="projects" data-title="projects" data-meta="9 things">
-        <ul class="rows">
+  <main>
+    <h1 id="title"></h1>
+
+    <section data-tab="home" data-title="">
+      <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
+      <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    </section>
+
+    <section data-tab="writing" data-title="writing">
+      <ul class="rows">
+          <li data-media="/photos/goldfish.mp4"><a href="/writing/long-horizon-harnesses.html">how to create long horizon harnesses</a><span class="when">nov 2026</span></li>
+          <li data-media="/events/ummahhacks/recap.mp4"><a href="/writing/first-year-at-waterloo.html">my first year at waterloo, ummahhacks</a><span class="when">oct 2026</span></li>
+          <li data-media="/zown-rent-rewards.mp4"><a href="/writing/zown.html">applied ai engineering, zown</a><span class="when">sep 2026</span></li>
+          <li><a href="/writing/backpropagation-ambition-and-injustice.html">backpropagation, ambition, and injustice</a><span class="when">aug 2026</span></li>
+          <li data-media="/spider-web.mp4"><a href="/writing/attention/">attention is all you need<span class="note">interactive</span></a><span class="when">jun 2026</span></li>
+        </ul>
+      <figure class="peek"></figure>
+    </section>
+
+    <section data-tab="projects" data-title="projects">
+      <ul class="rows">
           <li data-media="/photos/goldfish.mp4"><span><a href="/writing/long-horizon-harnesses.html">long horizon harnesses</a></span><span class="when">nov 2026</span></li>
           <li data-media="/gpt2/compiles.mp4"><span><a href="/writing/gpt2-latex.html">gpt-2 in latex</a></span><span class="when">nov 2026</span></li>
           <li data-media="/zown/zoro.mp4"><span><a href="/writing/zown.html">zown</a><span class="note">applied ai</span></span><span class="when">sep 2026</span></li>
@@ -115,50 +129,24 @@
           <li data-media="/scrollify-demo.m4v"><span><a href="/work/scrollify/">scrollify</a></span><span class="when">dec 2025</span></li>
           <li data-media="/triageo-dash.jpg"><span><a href="/work/triageo/">triageo</a></span><span class="when">sep 2025</span></li>
         </ul>
-        <figure class="peek"></figure>
-      </section>
+      <figure class="peek"></figure>
+    </section>
+  </main>
 
-      <section id="writing" data-title="writing" data-meta="5 pieces">
-        <ul class="rows">
-          <li data-media="/photos/goldfish.mp4"><a href="/writing/long-horizon-harnesses.html">how to create long horizon harnesses</a><span class="when">17 nov, 2026</span></li>
-          <li data-media="/events/ummahhacks/recap.mp4"><a href="/writing/first-year-at-waterloo.html">my first year at waterloo, ummahhacks</a><span class="when">22 oct, 2026</span></li>
-          <li data-media="/zown-rent-rewards.mp4"><a href="/writing/zown.html">applied ai engineering, zown</a><span class="when">29 sep, 2026</span></li>
-          <li><a href="/writing/backpropagation-ambition-and-injustice.html">backpropagation, ambition, and injustice</a><span class="when">13 aug, 2026</span></li>
-          <li data-media="/spider-web.mp4"><a href="/writing/attention/">attention is all you need<span class="note">interactive</span></a><span class="when">18 jun, 2026</span></li>
-        </ul>
-        <figure class="peek"></figure>
-      </section>
-
-      <section id="elsewhere" data-title="elsewhere" data-meta="say hi">
-        <p>i love meeting new people, pushing myself, coffee, travelling, and a good sparring sesh, so reach out!</p>
-        <div class="elsewhere"><a href="/resume">resume</a></div>
-        <img class="signature" src="/signature.png" alt="muhib" />
-      </section>
-
-      <footer class="icons">
-          <a class="sq-ic" href="https://x.com/muhibwqr" target="_blank" rel="noopener" aria-label="x" title="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45z"/></svg></a>
-          <a class="sq-ic" href="https://linkedin.com/in/muhibwaqar" target="_blank" rel="noopener" aria-label="linkedin" title="linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"/></svg></a>
-          <a class="sq-ic" href="https://github.com/muhibwqr" target="_blank" rel="noopener" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.38-3.37-1.38-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.94c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
-          <a class="sq-ic copy-email" href="mailto:muhib.waqar@uwaterloo.ca" data-email="muhib.waqar@uwaterloo.ca" aria-label="copy email address" title="copy muhib.waqar@uwaterloo.ca"><svg class="ic-main" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><svg class="ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a>
-      </footer>
-    </main>
-  </div>
-
+  <script type="module" src="/site.js"></script>
   <script type="module" src="/shade.js"></script>
   <script type="module">
-    const links = [...document.querySelectorAll(".side li a")];
+    const links = [...document.querySelectorAll(".side nav a")];
     const sections = [...document.querySelectorAll("main section")];
-    const title = document.getElementById("head-title");
-    const meta = document.getElementById("head-meta");
+    const title = document.getElementById("title");
     const show = () => {
-      const id = sections.some((s) => `#${s.id}` === location.hash) ? location.hash.slice(1) : "now";
+      const id = sections.some((s) => `#${s.dataset.tab}` === location.hash) ? location.hash.slice(1) : "home";
       sections.forEach((s) => {
-        const on = s.id === id;
+        const on = s.dataset.tab === id;
         s.classList.toggle("here", on);
-        if (on) { title.textContent = s.dataset.title; meta.textContent = s.dataset.meta; }
+        if (on) title.textContent = s.dataset.title;
       });
       links.forEach((a) => a.classList.toggle("here", a.hash === `#${id}`));
-      scrollTo(0, 0);
     };
     addEventListener("hashchange", show);
     show();
@@ -177,14 +165,6 @@
       items.forEach((li) => ["mouseenter", "focusin"].forEach((ev) => li.addEventListener(ev, () => pick(li))));
       list.addEventListener("mouseleave", () => items.forEach((x) => x.classList.remove("on")));
       if (items[0]) peek.innerHTML = tag(items[0].dataset.media);
-    });
-
-    const email = document.querySelector(".copy-email");
-    email.addEventListener("click", async (e) => {
-      e.preventDefault();
-      await navigator.clipboard.writeText(email.dataset.email).catch(() => {});
-      email.classList.add("is-copied");
-      setTimeout(() => email.classList.remove("is-copied"), 1400);
     });
   </script>
 </body>
