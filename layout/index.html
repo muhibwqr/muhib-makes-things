@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>muhib waqar</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=art2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem }
+    body { margin: 0; background: #fdfdfc; color: #1a1a1a; font: 400 19px/1.7 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+    a { color: inherit; text-decoration: none }
+    p { margin: 0 0 1.1rem }
+    .dim { color: #999 }
+
+    .page { display: grid; grid-template-columns: 210px minmax(0, 735px); gap: 0 160px; max-width: 1120px; padding: 4.2rem 2rem 6rem; margin: 0 auto }
+    .side { position: sticky; top: 4.2rem; align-self: start; text-align: right }
+    .side-name { display: block; margin-bottom: 2.2rem }
+    .side ol { list-style: none; margin: 0; padding: 0 }
+    .side li a { display: flex; justify-content: flex-end; gap: 28px; color: #999; transition: color .2s }
+    .side li a::after { content: ""; width: 16px; border-top: 1px solid currentColor; align-self: center; transition: width .25s }
+    .side li a:hover, .side li a.here { color: #1a1a1a }
+    .side li a.here::after { width: 24px }
+
+    .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.2rem }
+    section { padding-bottom: 1.6rem }
+    section + section { padding-top: .6rem }
+    .lead { margin-bottom: 1.6rem }
+    .body a { text-decoration: underline; text-decoration-color: #ccc; text-underline-offset: 3px; transition: text-decoration-color .2s }
+    .body a:hover { text-decoration-color: #1a1a1a }
+
+    .rows { list-style: none; margin: 0; padding: 0 }
+    .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem }
+    .rows li a { text-decoration: none }
+    .rows li a:hover { text-decoration: underline; text-decoration-color: #ccc }
+    .rows .note { color: #999; margin-left: .45em }
+    .rows .when { color: #999; white-space: nowrap; font-variant-numeric: tabular-nums }
+
+    .home-ascii { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 1.4rem 0 .4rem }
+    .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+
+    .elsewhere { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem }
+    .signature { height: 40px; margin-top: 1.6rem; opacity: .85 }
+
+    @media (max-width: 900px) {
+      body { font-size: 17px }
+      .page { display: block; padding: 2.2rem 1.4rem 4rem; margin: 0 }
+      .side { position: static; text-align: left; margin-bottom: 2.4rem }
+      .side-name { margin-bottom: 1rem }
+      .side ol { display: flex; flex-wrap: wrap; gap: .1rem 1.2rem }
+      .side li a::after { display: none }
+      .head { margin-bottom: 1.6rem }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="side">
+      <a class="side-name" href="/">muhib waqar</a>
+      <nav aria-label="sections">
+        <ol>
+          <li><a href="#now">now</a></li>
+          <li><a href="#before">before</a></li>
+          <li><a href="#projects">projects</a></li>
+          <li><a href="#writing">writing</a></li>
+          <li><a href="#elsewhere">elsewhere</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="body">
+      <div class="head">
+        <span>hi, my name is muhib</span>
+        <span class="dim">toronto, 19</span>
+      </div>
+
+      <section id="now">
+        <p>right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo</a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars</a>. i spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown</a>.</p>
+        <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
+        <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      </section>
+
+      <section id="before">
+        <p>in a previous life, i was homeschooled, moved around a lot, built computers, clothing brands, &amp; social media &amp; automation agencies.</p>
+        <p>success to me isn't number, it's a life lived that changes life for others.</p>
+      </section>
+
+      <section id="projects">
+        <ul class="rows">
+          <li><span><a href="/writing/long-horizon-harnesses.html">long horizon harnesses</a></span><span class="when">nov 2026</span></li>
+          <li><span><a href="/writing/gpt2-latex.html">gpt-2 in latex</a></span><span class="when">nov 2026</span></li>
+          <li><span><a href="/writing/zown.html">zown</a><span class="note">applied ai</span></span><span class="when">sep 2026</span></li>
+          <li><span><a href="https://github.com/muhibwqr/imit8" target="_blank" rel="noopener">imit8</a></span><span class="when">sep 2026</span></li>
+          <li><span><a href="/work/incinerator/">incinerator</a></span><span class="when">may 2026</span></li>
+          <li><span><a href="/work/duaos/">duaos</a></span><span class="when">mar 2026</span></li>
+          <li><span><a href="/work/goosetype/">goosetype</a></span><span class="when">jan 2026</span></li>
+          <li><span><a href="/work/scrollify/">scrollify</a></span><span class="when">dec 2025</span></li>
+          <li><span><a href="/work/triageo/">triageo</a></span><span class="when">sep 2025</span></li>
+        </ul>
+      </section>
+
+      <section id="writing">
+        <ul class="rows">
+          <li><a href="/writing/long-horizon-harnesses.html">how to create long horizon harnesses</a><span class="when">17 nov, 2026</span></li>
+          <li><a href="/writing/first-year-at-waterloo.html">my first year at waterloo, ummahhacks</a><span class="when">22 oct, 2026</span></li>
+          <li><a href="/writing/zown.html">applied ai engineering, zown</a><span class="when">29 sep, 2026</span></li>
+          <li><a href="/writing/backpropagation-ambition-and-injustice.html">backpropagation, ambition, and injustice</a><span class="when">13 aug, 2026</span></li>
+          <li><a href="/writing/attention/">attention is all you need<span class="note">interactive</span></a><span class="when">18 jun, 2026</span></li>
+        </ul>
+      </section>
+
+      <section id="elsewhere">
+        <p>i love meeting new people, pushing myself, coffee, travelling, and a good sparring sesh, so reach out!</p>
+        <div class="elsewhere">
+          <a href="https://x.com/muhibwqr" target="_blank" rel="noopener">x</a>
+          <a href="https://linkedin.com/in/muhibwaqar" target="_blank" rel="noopener">linkedin</a>
+          <a href="https://github.com/muhibwqr" target="_blank" rel="noopener">github</a>
+          <a class="copy-email" href="mailto:muhib.waqar@uwaterloo.ca" data-email="muhib.waqar@uwaterloo.ca">email</a>
+          <a href="/resume">resume</a>
+        </div>
+        <img class="signature" src="/signature.png" alt="muhib" />
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/shade.js"></script>
+  <script type="module">
+    const links = [...document.querySelectorAll(".side li a")];
+    const sections = links.map((a) => document.querySelector(a.hash));
+    const mark = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let i = atEnd ? sections.length - 1 : 0;
+      if (!atEnd) sections.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) i = k; });
+      links.forEach((a, k) => a.classList.toggle("here", k === i));
+    };
+    addEventListener("scroll", mark, { passive: true });
+    mark();
+
+    const email = document.querySelector(".copy-email");
+    email.addEventListener("click", async (e) => {
+      e.preventDefault();
+      await navigator.clipboard.writeText(email.dataset.email).catch(() => {});
+      email.textContent = "copied!";
+      setTimeout(() => (email.textContent = "email"), 1400);
+    });
+  </script>
+</body>
+</html>
