@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=art2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box }
     body { margin: 0; background: #f3f2ee; color: #1a1a1a; font: 400 14px/1.6 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
@@ -40,12 +40,17 @@
     .birds { display: block; width: calc(100% + 36px); max-width: none; margin: auto -18px -20px; padding-top: 24px; pointer-events: none }
     .bio { margin-top: 4px; padding-top: 18px; border-top: 1px solid #0000000f; color: #221f1b }
     .bio p { margin: 0 }
-    .prev { margin-top: 16px }
-    .prev h3 { margin: 0 0 4px; font: 500 11px/1.4 'Geist Mono', ui-monospace, monospace; letter-spacing: .04em; color: #a19c94 }
-    .prev ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.6 }
-    .prev li { color: #3a3833 }
-    .prev a { color: inherit; text-decoration: underline; text-decoration-color: #d6d2ca; text-underline-offset: 2px; transition: text-decoration-color .2s }
-    .prev a:hover { text-decoration-color: #1a1a1a }
+    .prev { margin-top: 14px }
+    .prev summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; font: 400 11px/1.4 'Geist Mono', ui-monospace, monospace; letter-spacing: .04em; color: #a19c94; transition: color .2s }
+    .prev summary::-webkit-details-marker { display: none }
+    .prev summary:hover, .prev[open] summary { color: #4d6b3c }
+    .prev summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); transition: transform .25s }
+    .prev[open] summary::after { transform: translateY(1px) rotate(-135deg) }
+    .prev ul { list-style: none; margin: 6px 0 0; padding: 0; font: 400 19px/1.25 'Instrument Serif', Georgia, serif; color: #4d6b3c }
+    .prev[open] ul { animation: drop .3s cubic-bezier(.22,1,.36,1) }
+    @keyframes drop { from { opacity: 0; transform: translateY(-4px) } }
+    .prev a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s }
+    .prev a:hover { background-size: 100% 1px }
     body.reading .bio { display: none }
     body.reading .side-foot { border-top: 1px solid #0000000f }
     .lede { color: #3a3833; margin: 0 0 14px }
@@ -139,8 +144,8 @@
 
     <div class="bio">
       <p>i love meeting new people, pushing myself, coffee, travelling, and a good sparring sesh, so reach out!</p>
-      <div class="prev">
-        <h3>previously</h3>
+      <details class="prev">
+        <summary>previously</summary>
         <ul>
           <li><a href="https://zown.ca" target="_blank" rel="noopener">zown</a></li>
           <li>breakthrough ventures</li>
@@ -149,7 +154,7 @@
           <li>blackstone foundation library</li>
           <li>canadian cyber</li>
         </ul>
-      </div>
+      </details>
     </div>
 
     <div class="side-foot">
