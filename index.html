@@ -174,6 +174,12 @@
     .home-ascii { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px }
     .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 
+    @media (min-width: 861px) {
+      html, body { background: #1c1c1f }
+      main { position: fixed; inset: 14px 14px 14px 314px; margin: 0; overflow-y: auto; background: #f3f2ee; border-radius: 0 14px 14px 0; scrollbar-width: thin; scrollbar-color: #0000001f transparent }
+      body:not(.reading) .side { box-shadow: 1px 0 0 #00000012; background: #e7ebe1 }
+      section:is([data-tab="writing"], [data-tab="projects"], [data-tab="community"]).here { min-height: calc(100vh - 142px) }
+    }
     @media (max-width: 860px) {
       .cards, .cards.events { grid-template-columns: 1fr; gap: 14px }
       .win.ev { aspect-ratio: 2 / 1 }

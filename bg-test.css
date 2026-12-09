@@ -22,3 +22,6 @@ body .signature, body .site-webring { filter: invert(1) brightness(0.92); }
 body mark { background: rgba(111, 168, 230, 0.24) !important; color: inherit !important; }
 body .article-prose pre { background: rgba(255, 255, 255, 0.04) !important; border-color: rgba(255, 255, 255, 0.1) !important; }
 body .article-prose pre code { background: none !important; padding: 0 !important; color: rgba(240, 240, 236, 0.8) !important; }
+body .wfmt-toc a { color: rgba(240, 240, 236, 0.38) !important; transition: color 0.2s; }
+body .wfmt-toc a:hover { color: rgba(240, 240, 236, 0.75) !important; }
+body .wfmt-toc a.active { color: #fff !important; font-weight: 600; }
