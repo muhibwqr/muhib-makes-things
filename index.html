@@ -88,9 +88,15 @@
       section.enter :is(.rows li, .stage) { animation: none }
     }
     section[data-tab="home"] { padding-top: 32px }
-    section[data-tab="community"] { width: auto; margin: -34px -48px -80px }
-    #community-frame { display: block; width: 100%; height: 100vh; border: 0 }
-    main:has(section[data-tab="community"].here) { max-width: none }
+    .cards.events { grid-template-columns: repeat(2, 1fr) }
+    .win.ev > .slide { opacity: 0; transition: opacity .7s ease, transform .6s cubic-bezier(.22,1,.36,1) }
+    .win.ev > .slide.on { opacity: 1 }
+    .win.ev .poster { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: #0d0e12; opacity: 0; transition: opacity .35s ease }
+    .win.ev .poster::before { content: ""; position: absolute; inset: -30px; background: var(--p) center / cover; filter: blur(18px) brightness(.55) }
+    .win.ev .poster img { position: relative; display: block; width: 100%; height: 100%; padding: 10px; object-fit: contain; transform: scale(.96); transition: transform .5s cubic-bezier(.22,1,.36,1) }
+    .win.ev:is(:hover, :focus-visible) .poster { opacity: 1 }
+    .win.ev:is(:hover, :focus-visible) .poster img { transform: none }
+    .stage.circle { width: 260px; opacity: 1 }
     @keyframes show { from { opacity: 0; transform: translateY(4px) } }
     body.reading main { visibility: hidden }
 
@@ -139,11 +145,12 @@
     .cards li.rowish .row { padding: 6px 2px; font-size: 13px; line-height: 1.4; gap: 12px }
     .cards li.rowish .row .when { font-size: 10.5px }
     .cards li.rowish .row > a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 12px }
-    .cards li.rowish .row .t { flex: 0 0 auto; min-width: 78px; font-weight: 500 }
+    .cards li.rowish .row > a { min-width: 0 }
+    .cards li.rowish .row .t { flex: 0 1 auto; min-width: 78px; font-weight: 500 }
     .cards li.rowish .row .desc { flex: 1 1 200px; margin: 0; color: #6f6b64 }
     .cards li.rowish .row > a::after { display: none }
     .rows .note { font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
-    section:is([data-tab="writing"], [data-tab="projects"]).here { display: flex; flex-direction: column; min-height: calc(100vh - 114px); padding-top: 32px }
+    section:is([data-tab="writing"], [data-tab="projects"], [data-tab="community"]).here { display: flex; flex-direction: column; min-height: calc(100vh - 114px); padding-top: 32px }
     .stage { display: block; width: 120px; height: auto; margin: auto auto 0; padding-top: 48px; opacity: .85 }
 
     .reader { position: fixed; top: 0; right: 0; bottom: 0; left: 328px; display: none; flex-direction: column; overflow: hidden; z-index: 10 }
@@ -163,7 +170,7 @@
     .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 
     @media (max-width: 860px) {
-      .cards { grid-template-columns: 1fr; gap: 14px }
+      .cards, .cards.events { grid-template-columns: 1fr; gap: 14px }
       .win .glass { padding: 14px; gap: 12px }
       .win .t { font-size: 15px }
       .win .cap { font-size: 12px; -webkit-line-clamp: 3 }
@@ -179,12 +186,10 @@
       body:not([data-tab="home"]) .m-foot { display: none }
       .m-foot .birds { display: block !important; width: calc(100% + 48px); margin: 8px -24px -48px; padding: 0 }
       main { margin: 0; padding: 24px 24px 48px }
-      section[data-tab="community"] { margin: -24px -24px -48px }
       .row .desc { display: block; margin: 2px 0 0; font-size: 14px; line-height: 1.45 }
-      #community-frame { height: calc(100vh - 50px) }
       section[data-tab="home"] { padding-top: 16px }
       .reader { inset: 46px 0 0 0 }
-      section:is([data-tab="writing"], [data-tab="projects"]).here { min-height: 0; padding-top: 16px }
+      section:is([data-tab="writing"], [data-tab="projects"], [data-tab="community"]).here { min-height: 0; padding-top: 16px }
       .stage { width: 96px }
     }
   </style>
@@ -225,7 +230,7 @@
     </section>
     <section data-tab="writing"><ul class="rows"></ul><img class="stage" src="/tree.png" alt="" /></section>
     <section data-tab="projects"><ul class="rows cards"></ul><img class="stage" src="/rings.png" alt="" /></section>
-    <section data-tab="community"><iframe id="community-frame" title="community"></iframe></section>
+    <section data-tab="community"><ul class="rows cards events"></ul><img class="stage circle" src="/circle.png" alt="five friends sitting in a circle, one with a hand raised" /></section>
     <footer class="m-foot" hidden></footer>
   </main>
 

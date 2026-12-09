@@ -17,12 +17,22 @@ const PROJECTS = [
   { slug: "incinerator", title: "incinerator", when: "may 2026", href: "https://github.com/muhibwqr/incinerator", desc: "scan, rank the junk, and drag it into a floating oven." },
 ];
 const LISTS = { writing: WRITING, projects: PROJECTS };
+
+const EVENTS = [
+  { name: "ummahhacks 26", when: "jan 24", url: "https://luma.com/otrho3gh", poster: "/events/ummahhacks.webp", reel: ["/events/thumbs/ummahhacks-C3048.mp4", "/events/thumbs/ummahhacks-C3073.mp4", "/events/thumbs/ummahhacks-C3033.mp4", "/events/thumbs/ummahhacks-C2988.mp4"] },
+  { name: "using ai without losing direction", when: "may 21", url: "https://luma.com/o0przvpl", poster: "/events/using-ai.webp", reel: ["/events/thumbs/using-ai-C6941.mp4", "/events/thumbs/using-ai-C6993.mp4", "/events/thumbs/using-ai-C6961.mp4", "/events/thumbs/using-ai-C6930.mp4"] },
+  { name: "maghrib & majlis", when: "jun 2", url: "https://luma.com/ogrdj5uw", poster: "/events/maghrib-majlis.webp", reel: ["/events/thumbs/maghrib-majlis-11.jpg", "/events/thumbs/maghrib-majlis-5.jpg", "/events/thumbs/maghrib-majlis-8.jpg", "/events/thumbs/maghrib-majlis-14.jpg", "/events/thumbs/maghrib-majlis-9.jpg"] },
+  { name: "how to build a personal brand with intention & impact", when: "jul 4", url: "https://luma.com/qdbafeld", poster: "/events/personal-brand.webp", reel: ["/events/thumbs/personal-brand-2.jpg", "/events/thumbs/personal-brand-4.jpg", "/events/thumbs/personal-brand-9.jpg", "/events/thumbs/personal-brand-1.jpg"] },
+  { name: "brothers' charity basketball run", when: "jul 16", url: "https://luma.com/nc129qcx", poster: "/events/charity-basketball.webp" },
+  { name: "how can muslims build the systems society needs?", when: "aug 5", url: "https://luma.com/jgfwskfl", poster: "/events/systems-society.webp" },
+  { name: "brothers' basketball run", when: "aug 26", url: "https://luma.com/z74klokb", poster: "/events/basketball-run.webp" },
+  { name: "reframing your perception of time", when: "sep 8", url: "https://luma.com/lg8m6jdc", poster: "/events/reframing-time.webp" },
+];
 const isExternal = (href) => !href.startsWith("/");
 
 const sections = [...document.querySelectorAll("main section")];
 const branches = [...document.querySelectorAll(".branch")];
 const frame = document.getElementById("reader-frame");
-const communityFrame = document.getElementById("community-frame");
 
 const linkAttrs = (tab, it) => isExternal(it.href)
   ? `href="${it.href}" target="_blank" rel="noopener"`
@@ -52,6 +62,47 @@ for (const [tab, list] of Object.entries(LISTS)) {
     `<li><a data-slug="${it.slug}" ${linkAttrs(tab, it)}>${it.title}</a></li>`).join("");
 }
 
+// each event card plays a short recap of its clips and photos; hovering shows the poster
+const slide = (src, i) => isVideo(src)
+  ? `<video class="slide${i ? "" : " on"}" data-src="${src}" muted playsinline preload="none"></video>`
+  : `<img class="slide${i ? "" : " on"}" data-src="${src}" alt="" decoding="async" />`;
+document.querySelector('section[data-tab="community"] .cards').innerHTML = EVENTS.map((e, i) => !e.reel ? `
+    <li style="--i:${i}" class="rowish">
+      <div class="row"><a href="${e.url}" target="_blank" rel="noopener"><span class="t">${e.name}</span></a><span class="when">${e.when}</span></div>
+    </li>` : `
+    <li style="--i:${i}">
+      <a class="win ev" href="${e.url}" target="_blank" rel="noopener" aria-label="${e.name} on luma">
+        ${e.reel.map(slide).join("")}
+        <span class="poster" style="--p:url('${e.poster}')"><img src="${e.poster}" alt="" loading="lazy" decoding="async" /></span>
+        <span class="glass"><span class="txt"><span class="t">${e.name}</span><span class="when">${e.when}</span></span></span>
+      </a>
+    </li>`).join("");
+document.querySelectorAll(".win.ev").forEach((card) => {
+  const slides = [...card.querySelectorAll(".slide")];
+  const load = (el) => { if (!el.src) el.src = el.dataset.src; };
+  let i = 0, timer = 0, live = false;
+  const play = () => {
+    clearTimeout(timer);
+    const el = slides[i];
+    load(el);
+    load(slides[(i + 1) % slides.length]);
+    slides.forEach((s) => { s.classList.toggle("on", s === el); if (s !== el) s.pause?.(); });
+    const next = () => { if (live && slides[i] === el) { i = (i + 1) % slides.length; play(); } };
+    if (el.tagName !== "VIDEO") { if (slides.length > 1) timer = setTimeout(next, 2600); return; }
+    el.loop = slides.length < 2;
+    el.currentTime = 0;
+    el.play().catch(() => {});
+    el.onended = next;
+    timer = setTimeout(next, 6000);
+  };
+  new IntersectionObserver(([en]) => {
+    live = en.isIntersecting;
+    if (live) return play();
+    clearTimeout(timer);
+    slides.forEach((s) => s.pause?.());
+  }).observe(card);
+});
+
 // path is "/tab" or "/tab/slug"
 const route = () => {
   const [tab, slug] = location.pathname.split("/").filter(Boolean);
@@ -67,7 +118,6 @@ const show = () => {
   document.querySelectorAll(".kids a").forEach((a) => a.classList.toggle("open", !!item && a.closest(".branch").dataset.tab === tab && a.dataset.slug === item.slug));
   document.body.classList.toggle("reading", !!item);
   document.body.dataset.tab = tab;
-  if (tab === "community" && !communityFrame.src) communityFrame.src = "/community/wheel.html";
   if (!item) return;
   if (frame.dataset.page !== item.href) {
     frame.dataset.page = item.href;
@@ -132,7 +182,6 @@ const navigate = async () => {
   if (item) await loadPiece(item.href);
   if (id !== navId) return;
   const kind = transitionKind(item, tab);
-  if (lastTab === "community" && tab !== "community") resetWheel();
   if (kind) beep();
   const update = () => { show(); if (!item) replayRows(tab); lastTab = tab; };
   if (!document.startViewTransition || !kind) return update();
@@ -151,23 +200,6 @@ document.addEventListener("click", (e) => {
   if (a.pathname.replace(/\/$/, "") !== location.pathname.replace(/\/$/, "")) go(a.pathname);
 });
 addEventListener("popstate", navigate);
-
-// community sits on the layout's background, in its font, without its own nav
-const EMBED_CSS = `header.masthead,body>nav,.wfmt-top,.wfmt-index,.wfmt-side,body>.bar,footer>.cta{display:none!important}
-html,body{background:transparent!important}body::before,body::after{display:none!important}
-html,body,.article-title,.article-meta,.article-prose,.kicker,.wheel-section{font-family:"Geist",system-ui,sans-serif!important}`;
-const stripChrome = (extraCss = "") => (e) => {
-  const doc = e.target.contentDocument;
-  if (!doc) return;
-  doc.querySelectorAll("style").forEach((st) => st.textContent.includes("site-wide background test") && st.remove());
-  doc.body.classList.remove("dark");
-  const font = doc.createElement("link");
-  font.rel = "stylesheet";
-  font.href = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap";
-  const st = doc.createElement("style");
-  st.textContent = EMBED_CSS + extraCss;
-  doc.head.append(font, st);
-};
 
 // pieces keep their own design; only their links back to the old home go, and the bar takes their colour
 const PIECE_CSS = `header.masthead,body>nav,.wfmt-index,.wfmt-home,footer>.cta,body>.bar .logo,body>.bar .back{display:none!important}
@@ -195,26 +227,6 @@ frame.addEventListener("load", () => {
   new MutationObserver(fitBar).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
   doc.body.addEventListener("transitionend", (e) => e.target === doc.body && fitBar());
 });
-// posters open their luma page directly; leaving community spins the drum back to the ring
-const resetWheel = () => {
-  const win = communityFrame.contentWindow;
-  const stage = communityFrame.contentDocument?.querySelector(".wheel-stage");
-  stage?.dispatchEvent(new win.WheelEvent("wheel", { deltaY: -1e7, cancelable: true }));
-};
-communityFrame.addEventListener("load", () => {
-  const doc = communityFrame.contentDocument;
-  if (!doc) return;
-  doc.addEventListener("pointerup", () => {
-    const collage = doc.getElementById("collage");
-    if (!collage?.classList.contains("open")) return;
-    const href = collage.querySelector(".collage-btn.primary")?.href;
-    doc.getElementById("collage-close")?.click();
-    if (href) communityFrame.contentWindow.open(href, "_blank", "noopener");
-  });
-  doc.addEventListener("visibilitychange", () => doc.hidden && resetWheel());
-});
-communityFrame.addEventListener("load", stripChrome("html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}.content.post{border-top:0!important}.wheel-chip:not(.wheel-chip-link),.collage-stats{display:none!important}@media(min-width:721px){.wheel-section{--h:min(72vh,calc(78vw - 346px));height:var(--h)!important;margin-top:max(24px,calc((100vh - var(--h))/2 - 24px))!important}.wheel,.wheel-label{left:calc(66% - 135px)!important}.wheel-title{left:5%!important;max-width:27%!important;font-size:clamp(22px,2.6vw,34px)!important;line-height:1.2}.wheel-index{position:fixed!important;top:62px!important;right:48px!important}}@media(min-width:721px) and (max-width:999px){.wheel-section{--h:min(72vh,calc(114vw - 330px))}.wheel,.wheel-label{left:calc(50% - 120px)!important}.wheel-title{left:auto!important;right:24px;top:auto;bottom:calc(14% + 40px);transform:none;max-width:42%!important;text-align:right;font-size:22px!important}}@media(max-width:720px){.wheel-section{height:min(calc(100vh - 150px),calc(114vw - 40px))!important;margin-top:max(24px,calc(50vh - 57vw - 60px))!important}.wheel-title{top:auto!important;bottom:14px;transform:translateX(-50%)!important}}"));
-
 const closeReader = () => go(route().tab === "home" ? "/" : `/${route().tab}`);
 addEventListener("keydown", (e) => { if (e.key === "Escape" && route().item) closeReader(); });
 
