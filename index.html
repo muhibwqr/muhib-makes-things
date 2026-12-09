@@ -105,18 +105,16 @@
     .rows li.on .row > a::after { opacity: 1; transform: none }
     .rows li.on .row > a { transform: translateX(3px) }
     .rows:has(li.on) li:not(.on) .row { opacity: .4 }
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; max-width: 760px; margin: 0 }
-    .win { display: block; background: #fff; border: 1px solid #0000001a; border-radius: 4px; overflow: hidden; color: #1a1a1a; box-shadow: 0 1px 2px #0000000a; transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s, opacity .2s }
-    .win:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -14px #00000047 }
-    .rows:has(li.on) li:not(.on) .win { opacity: .55 }
-    .win .bar { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-bottom: 1px solid #0000000f }
-    .win .bar i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #0000001c }
-    .win:hover .bar i:nth-child(1) { background: #ff5f57 } .win:hover .bar i:nth-child(2) { background: #febc2e } .win:hover .bar i:nth-child(3) { background: #28c840 }
-    .win .bar .t { margin-left: 6px; font-size: 12.5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
-    .win .cap .when { display: block; margin-top: 6px; font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #aaa69e }
-    .win .pane { display: block; aspect-ratio: 16 / 10; background: #16161a }
-    .win .pane :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover }
-    .win .cap { display: block; padding: 9px 10px 11px; font-size: 13px; line-height: 1.4; color: #79756d }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: 760px; margin: 0 }
+    .win { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: #16161a; color: #fff; box-shadow: 0 1px 2px #0000000f, 0 8px 24px -16px #00000040; transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1), opacity .3s; -webkit-mask-image: -webkit-radial-gradient(white, black) }
+    .win > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22,1,.36,1) }
+    .win:hover { transform: translateY(-4px); box-shadow: 0 2px 4px #0000000f, 0 22px 40px -20px #00000066 }
+    .win:hover > :is(img, video) { transform: scale(1.04) }
+    .rows:has(li.on) li:not(.on) .win { opacity: .78 }
+    .win .glass { position: absolute; left: 8px; right: 8px; bottom: 8px; display: block; padding: 11px 13px 12px; border-radius: 11px; background: #1c1c20a8; -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: inset 0 0 0 1px #ffffff1f }
+    .win .t { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 500; letter-spacing: -.01em }
+    .win .when { font: 400 11px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #ffffffa6; white-space: nowrap }
+    .win .cap { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: #ffffffd9 }
     .rows .note { font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
     section:is([data-tab="writing"], [data-tab="projects"]).here { display: flex; flex-direction: column; min-height: calc(100vh - 114px); padding-top: 32px }
     .stage { display: block; width: 120px; height: auto; margin: auto auto 0; padding-top: 48px; opacity: .85 }
@@ -138,8 +136,7 @@
     .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 
     @media (max-width: 860px) {
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
-      .win .cap { font-size: 12px; padding: 8px 9px 10px }
+      .cards { grid-template-columns: 1fr; gap: 14px }
       .side { position: sticky; top: 0; inset: auto 0 auto 0; width: auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); border-radius: 0; box-shadow: 0 1px 0 #0000000f; overflow: visible; z-index: 5 }
       .dir { display: flex; align-items: center; gap: 16px }
       .dir { margin: 0 }

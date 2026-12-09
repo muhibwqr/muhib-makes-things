@@ -31,11 +31,10 @@ const isVideo = (src) => /\.(mp4|m4v)$/.test(src);
 const card = (tab, it, i) => `
     <li data-slug="${it.slug}" style="--i:${i}">
       <a class="win" ${linkAttrs(tab, it)}>
-        <span class="bar"><i></i><i></i><i></i><span class="t">${it.title}</span></span>
-        <span class="pane">${isVideo(it.media)
+        ${isVideo(it.media)
           ? `<video src="${it.media}#t=0.1" muted loop playsinline preload="metadata"></video>`
-          : `<img src="${it.media}" alt="" loading="lazy" />`}</span>
-        <span class="cap">${it.desc}<span class="when">${it.when}</span></span>
+          : `<img src="${it.media}" alt="" loading="lazy" />`}
+        <span class="glass"><span class="t">${it.title}<span class="when">${it.when}</span></span><span class="cap">${it.desc}</span></span>
       </a>
     </li>`;
 
