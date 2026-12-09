@@ -19,3 +19,6 @@ body .lh-svg .box-acc { fill: #2f3b52; stroke: #6fa8e6; }
 body .lh-svg .dim { fill: rgba(240, 240, 236, 0.5) !important; }
 body .uw-highlight, body .uw-highlight * { color: #1c1c1f !important; }
 body .signature, body .site-webring { filter: invert(1) brightness(0.92); }
+body mark { background: rgba(111, 168, 230, 0.24) !important; color: inherit !important; }
+body .article-prose pre { background: rgba(255, 255, 255, 0.04) !important; border-color: rgba(255, 255, 255, 0.1) !important; }
+body .article-prose pre code { background: none !important; padding: 0 !important; color: rgba(240, 240, 236, 0.8) !important; }

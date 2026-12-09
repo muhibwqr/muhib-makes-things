@@ -93,7 +93,7 @@
     @keyframes show { from { opacity: 0; transform: translateY(4px) } }
     body.reading main { visibility: hidden }
 
-    .rows { list-style: none; margin: 0; padding: 0 }
+    .rows { list-style: none; margin: -5px 0 0; padding: 0 }
     .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; padding: 5px 0; transition: opacity .2s }
     .row .when { font: 400 11.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #aaa69e; font-variant-numeric: tabular-nums }
     .row .when { white-space: nowrap }
@@ -135,7 +135,7 @@
       section[data-tab="community"] { margin: -24px -24px -48px }
       .row .desc { display: block; margin: 2px 0 0; font-size: 14px; line-height: 1.45 }
       #community-frame { height: calc(100vh - 50px) }
-        section[data-tab="home"] { padding-top: 8px }
+      section[data-tab="home"] { padding-top: 16px }
       .reader { inset: 46px 0 0 0 }
       section:is([data-tab="writing"], [data-tab="projects"]).here { min-height: 0; padding-top: 16px }
       .stage { width: 96px }
