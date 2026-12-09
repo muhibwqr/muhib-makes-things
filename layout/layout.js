@@ -6,14 +6,14 @@ const WRITING = [
   { slug: "attention", title: "attention is all you need", note: "interactive", when: "jun 2026", href: "/writing/attention/" },
 ];
 const PROJECTS = [
-  { slug: "gpt2-latex", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "managed to get gpt-2 in a pdf compiler" },
-  { slug: "zown", title: "zown", note: "applied ai", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a tasteful personal real estate agent who lives across apps, whatsapp, and text messages" },
-  { slug: "imit8", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent using jev that i can use whenever and schedule tasks to take place on my computer" },
-  { slug: "incinerator", title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit where i could eliminate the heaviest + duplicate files on my computer" },
-  { slug: "duaos", title: "duaos", when: "mar 2026", href: "/work/duaos/", desc: "semantic search across different religious materials, aided by llms to help optimize search before jev & decision models came out" },
-  { slug: "goosetype", title: "goosetype", when: "jan 2026", href: "/work/goosetype/", desc: "monkeytype but for university students. banned once, 10k tests in two weeks" },
-  { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/work/scrollify/", desc: "a screen time agent/app that monitors you and calls someone if you're wasting time" },
-  { slug: "triageo", title: "triageo", when: "sep 2025", href: "/work/triageo/", desc: "monitors your siem dashboard for incidents and gives remediation suggestions" },
+  { slug: "gpt2-latex", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "gpt-2 running in a pdf compiler" },
+  { slug: "zown", title: "zown", note: "applied ai", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a real estate agent in your texts" },
+  { slug: "imit8", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent that runs my tasks on schedule" },
+  { slug: "incinerator", title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit for heavy + duplicate files" },
+  { slug: "duaos", title: "duaos", when: "mar 2026", href: "/work/duaos/", desc: "llm-aided semantic search across religious texts" },
+  { slug: "goosetype", title: "goosetype", when: "jan 2026", href: "/work/goosetype/", desc: "monkeytype for uni students. 10k tests in two weeks" },
+  { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/work/scrollify/", desc: "calls someone when you're doomscrolling" },
+  { slug: "triageo", title: "triageo", when: "sep 2025", href: "/work/triageo/", desc: "watches your siem and suggests fixes" },
 ];
 const LISTS = { writing: WRITING, projects: PROJECTS };
 const isExternal = (href) => !href.startsWith("/");
