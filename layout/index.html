@@ -19,7 +19,8 @@
       background: #fefaeb }
     .side::before { content: ""; position: absolute; z-index: -1; left: 0; bottom: 0; width: 85%; aspect-ratio: 736 / 977; background: url(/tulips.jpg) center / cover; pointer-events: none;
       -webkit-mask-image: linear-gradient(to right, #000 70%, transparent), linear-gradient(to top, #000 75%, transparent); -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(to right, #000 70%, transparent), linear-gradient(to top, #000 75%, transparent); mask-composite: intersect }
+      mask-image: linear-gradient(to right, #000 70%, transparent), linear-gradient(to top, #000 75%, transparent); mask-composite: intersect; filter: grayscale(1); opacity: .75; transition: filter .6s ease, opacity .6s ease }
+    .side:hover::before { filter: none; opacity: 1 }
     .home-link { display: block; margin: 0 0 18px; line-height: 0; opacity: .7; transition: opacity .2s; width: max-content }
     .home-link:hover { opacity: 1 }
     .morph-art { margin: 0; font-family: ui-monospace, Menlo, Monaco, monospace; font-size: 3.2px; line-height: 1; white-space: pre; color: #1a1a1a }
