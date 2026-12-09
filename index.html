@@ -179,9 +179,9 @@
     @media (min-width: 861px) {
       html, body { background: #1c1c1f }
       main { position: fixed; inset: 14px 14px 14px 314px; margin: 0; overflow-y: auto; background: #f3f2ee; border-radius: 0 14px 14px 0; scrollbar-width: thin; scrollbar-color: #0000001f transparent }
-      body:not(.reading) .side { box-shadow: 1px 0 0 #00000012; background: #e7ebe1 }
+      body:not(.reading) .side { --sage: #e7ebe1; box-shadow: 1px 0 0 #00000012; background: linear-gradient(var(--sage) 0 0) top / 100% calc(100% - 24px) no-repeat, linear-gradient(var(--sage) 0 0) right bottom / calc(100% - 24px) 24px no-repeat }
       section:is([data-tab="writing"], [data-tab="projects"], [data-tab="community"]).here { min-height: calc(100vh - 142px) }
-      .side .birds { aspect-ratio: 720 / 630; object-fit: cover; object-position: top; box-sizing: content-box }
+      .side .birds { aspect-ratio: 720 / 630; object-fit: cover; object-position: top; box-sizing: content-box; background: var(--sage); border-bottom-left-radius: 14px }
       body.reading .side { top: 14px; right: 14px; left: 14px; border-radius: 14px 14px 0 0 }
       body.reading .reader { inset: 60px 14px 14px 14px; border-radius: 0 0 14px 14px }
       body.reading.dark-piece .side { box-shadow: 0 0 0 1px #ffffff1a }
