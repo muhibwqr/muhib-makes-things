@@ -33,9 +33,9 @@ const linkAttrs = (tab, it) => isExternal(it.href)
   : `href="#${tab}/${it.slug}"`;
 
 for (const [tab, list] of Object.entries(LISTS)) {
-  document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it, i) => `
+  document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it) => `
     <li data-slug="${it.slug}" data-cap="${it.title} · ${it.when}"${it.media ? ` data-media="${it.media}"` : ""}${it.art ? ` data-art="${it.art}"` : ""}>
-      <div class="row"><span class="idx">${String(i + 1).padStart(2, "0")}</span><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}</a><span class="when">${it.when}</span></div>
+      <div class="row"><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}</a><span class="when">${it.when}</span></div>
     </li>`).join("");
   document.querySelector(`.branch[data-tab="${tab}"] .kids`).innerHTML = list.map((it) =>
     `<li><a data-slug="${it.slug}" ${linkAttrs(tab, it)}>${it.title}</a></li>`).join("");
@@ -228,7 +228,7 @@ document.querySelectorAll(".rows").forEach((list) => {
   }));
   list.addEventListener("mouseleave", () => {
     list.querySelectorAll("li").forEach((x) => x.classList.remove("on"));
-    later(() => setMode(null));
+    clearTimeout(timer);
   });
 });
 
