@@ -138,8 +138,7 @@ const NOISE = ".:-=+*#";
 const noiseAt = (x, y) => ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1;
 
 const clear = () => {
-  ctx.fillStyle = "#faf9f5";
-  ctx.fillRect(0, 0, box.w, box.h);
+  ctx.clearRect(0, 0, box.w, box.h);
 };
 
 const drawDiagram = (t) => {

@@ -16,16 +16,18 @@
     .dim { color: #949088 }
 
     .side { position: fixed; top: 14px; bottom: 14px; left: 14px; width: 300px; padding: 20px 18px; display: flex; flex-direction: column; border-radius: 14px; box-shadow: 0 1px 3px #0000000f, 1px 0 0 #00000008; overflow-y: auto; isolation: isolate;
-      background: #ead9c2 url(/paper.jpg) 0 0 / 400px auto }
-    .side::before { content: ""; position: absolute; z-index: -1; left: 14px; right: 14px; bottom: 64px; height: 260px; background: url(/birds.png) center bottom / contain no-repeat; opacity: .9; pointer-events: none }
+      background: #fff }
+    .side::before { content: ""; position: absolute; z-index: -1; left: 18px; right: 18px; bottom: 66px; height: 150px; background: url(/birds.png) right bottom / contain no-repeat; opacity: .9; pointer-events: none }
     .side .dim, .side .branch > a, .side .sq-ic { color: #6b6154 }
     .side .branch > a:hover, .side .branch.here > a, .side .sq-ic:hover { color: #1a1a1a }
     .side .sq-ic.is-copied { color: #1f8a4c }
-    .home-link { display: block; margin: 0 0 18px; line-height: 0; opacity: .85; transition: opacity .2s; width: max-content }
+    .dir { display: grid; grid-template-columns: auto 1fr; align-items: start }
+    .dir .branch { grid-column: 1 / -1 }
+    .home-link { display: block; margin: 0 0 22px; line-height: 0; opacity: .85; transition: opacity .2s; width: max-content }
     .home-link:hover { opacity: 1 }
     .morph-art { margin: 0; font-family: ui-monospace, Menlo, Monaco, monospace; font-size: 3.2px; line-height: 1; white-space: pre; color: #1a1a1a }
 
-    .dir .name { display: block; font-weight: 500; font-size: 17px; letter-spacing: -.01em; margin-bottom: 4px }
+    .dir .name { justify-self: end; font-weight: 500; font-size: 15px; line-height: 1.2; letter-spacing: -.01em }
     .branch { margin: 0 }
     .branch > a { display: inline-block; padding: 1px 0 }
     .branch > a { color: #949088; transition: color .2s }
@@ -60,6 +62,7 @@
     main h1 .count { font: 400 12px/1 ui-monospace, Menlo, monospace; color: #aaa69e; letter-spacing: 0 }
     section { display: none; max-width: 550px }
     section.here { display: block; animation: show .35s ease }
+    section[data-tab="home"] { padding-top: 32px }
     @keyframes show { from { opacity: 0; transform: translateY(4px) } }
     body.reading main { visibility: hidden }
 
@@ -70,12 +73,13 @@
     .row .idx, .row .when { font: 400 11.5px/1 ui-monospace, Menlo, monospace; color: #aaa69e; font-variant-numeric: tabular-nums }
     .row .when { white-space: nowrap }
     .row > a { color: #1a1a1a; transition: transform .25s cubic-bezier(.22,1,.36,1) }
-    .row > a::after { content: "→"; display: inline-block; margin-left: .4em; color: #949088; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s cubic-bezier(.22,1,.36,1) }
+    .row > a { position: relative }
+    .row > a::after { content: "→"; position: absolute; display: inline-block; margin-left: .4em; color: #949088; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s cubic-bezier(.22,1,.36,1) }
     .rows li.on .row > a::after { opacity: 1; transform: none }
     .rows li.on .row > a { transform: translateX(3px) }
     .rows:has(li.on) li:not(.on) .row { opacity: .4 }
     .rows .note { font: 400 10.5px/1 ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
-    .stage { position: relative; width: 100%; aspect-ratio: 2.2 / 1; margin: 0 0 22px; border-radius: 4px; overflow: hidden; background: #faf9f5; box-shadow: inset 0 0 0 1px #0000000d }
+    .stage { position: relative; width: 100%; aspect-ratio: 2.2 / 1; margin: 0 0 22px; border-radius: 4px; overflow: hidden }
     .stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: opacity .16s ease }
     .stage.swap canvas, .stage.swap .cap { opacity: 0 }
     .stage .idle-art { position: absolute; z-index: 1; inset: 10% 0; width: 100%; height: 80%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity .3s ease }
@@ -102,6 +106,7 @@
       .bio { margin-top: 28px }
       main { margin: 0; padding: 20px 24px 60px }
       main h1 { margin-bottom: 24px }
+      section[data-tab="home"] { padding-top: 8px }
       .reader { inset: 0; border-radius: 0 }
     }
   </style>
