@@ -50,6 +50,7 @@ const show = () => {
   branches.forEach((b) => b.classList.toggle("here", b.dataset.tab === tab));
   document.querySelectorAll(".kids a").forEach((a) => a.classList.toggle("open", !!item && a.closest(".branch").dataset.tab === tab && a.dataset.slug === item.slug));
   document.body.classList.toggle("reading", !!item);
+  document.body.dataset.tab = tab;
   if (tab === "community" && !communityFrame.src) communityFrame.src = "/community/";
   if (!item) return;
   if (frame.dataset.page !== item.href) {
@@ -184,9 +185,8 @@ const side = document.querySelector(".side");
 const mFoot = document.querySelector(".m-foot");
 const phone = matchMedia("(max-width: 860px)");
 const placeFoot = () => {
-  const parts = [document.querySelector(".bio"), document.querySelector(".side-foot")];
-  if (phone.matches) mFoot.append(...parts);
-  else side.querySelector(".birds").before(...parts);
+  const parts = [document.querySelector(".bio"), document.querySelector(".side-foot"), document.querySelector(".birds")];
+  (phone.matches ? mFoot : side).append(...parts);
   mFoot.hidden = !phone.matches;
 };
 phone.addEventListener("change", placeFoot);

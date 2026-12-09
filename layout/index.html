@@ -131,6 +131,8 @@
       .dir .kids, .side .birds { display: none !important }
       .m-foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid #0000000f }
       .m-foot .bio { border: 0; padding: 0 }
+      body:not([data-tab="home"]) .m-foot { display: none }
+      .m-foot .birds { display: block !important; width: calc(100% + 48px); margin: 8px -24px -48px; padding: 0 }
       main { margin: 0; padding: 24px 24px 48px }
       section[data-tab="community"] { margin: -24px -24px -48px }
       .row .desc { display: block; margin: 2px 0 0; font-size: 14px; line-height: 1.45 }
