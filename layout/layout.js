@@ -11,8 +11,8 @@ const PROJECTS = [
   { slug: "imit8", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent that runs my tasks on schedule" },
   { slug: "incinerator", title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit for heavy + duplicate files" },
   { slug: "duaos", title: "duaos", when: "mar 2026", href: "/work/duaos/", desc: "llm-aided semantic search across religious texts" },
-  { slug: "goosetype", title: "goosetype", when: "jan 2026", href: "/work/goosetype/", desc: "monkeytype for uni students. 10k tests in two weeks" },
-  { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/work/scrollify/", desc: "calls someone when you're doomscrolling" },
+  { slug: "goosetype", title: "goosetype", when: "jan 2026", href: "/layout/reel.html?p=goosetype", desc: "monkeytype for uni students. 10k tests in two weeks" },
+  { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/layout/reel.html?p=scrollify", desc: "calls someone when you're doomscrolling" },
   { slug: "triageo", title: "triageo", when: "sep 2025", href: "/work/triageo/", desc: "watches your siem and suggests fixes" },
 ];
 const LISTS = { writing: WRITING, projects: PROJECTS };

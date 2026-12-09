@@ -38,7 +38,7 @@ const pages = [
 const bgTest = {
   name: "bg-test",
   transformIndexHtml(page, ctx) {
-    if (["/writing/attention/", "/writing/flash-attention/", "/yusufproject/", "/layout/"].some((p) => ctx.path.startsWith(p))) return page;
+    if (["/writing/attention/", "/writing/flash-attention/", "/yusufproject/", "/layout/"].some((p) => ctx.path.startsWith(p)) || ctx.path === "/index.html") return page;
     return page.replace("</head>", `<style>${readFileSync("bg-test.css", "utf8")}</style></head>`);
   },
 };

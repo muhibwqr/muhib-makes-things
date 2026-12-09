@@ -11,6 +11,16 @@
   },
   "redirects": [
     {
+      "source": "/layout",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/layout/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/about",
       "destination": "/my-purpose/",
       "permanent": true
@@ -72,10 +82,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/layout/index.html"
-    },
     {
       "source": "/resume",
       "destination": "/resume.pdf"

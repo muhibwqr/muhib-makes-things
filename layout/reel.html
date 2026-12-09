@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>muhib waqar</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=art2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; background: #0d0d0f; color: #ecebe6; font: 400 15px/1.5 "Geist", system-ui, sans-serif; overflow-x: clip }
+    main { min-height: 100vh; box-sizing: border-box; display: grid; place-content: center; gap: 28px; padding: 56px 24px 64px; max-width: 980px; margin: 0 auto }
+    .stage { position: relative; isolation: isolate }
+    .glow { position: absolute; inset: 6%; z-index: -1; width: 88%; height: 88%; object-fit: cover; filter: blur(48px) saturate(1.4); opacity: .55; transform: scale(1.08) }
+    .clip { display: block; width: 100%; max-height: 66vh; object-fit: contain; border-radius: 14px; background: #000; box-shadow: 0 0 0 1px #ffffff14, 0 30px 80px -30px #000 }
+    .meta { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap }
+    h1 { margin: 0; font-weight: 500; font-size: 28px; letter-spacing: -.02em }
+    p { margin: 4px 0 0; color: #9a9890 }
+    .when { font: 400 11.5px/1 "Geist Mono", ui-monospace, monospace; color: #6e6c66; margin-top: 10px }
+    nav { display: flex; gap: 18px }
+    nav a { color: #ecebe6; text-decoration: none; border-bottom: 1px solid #ffffff33; padding-bottom: 2px; transition: border-color .2s }
+    nav a:hover { border-color: #ecebe6 }
+    @media (prefers-reduced-motion: no-preference) {
+      .stage { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both }
+      .meta { animation: rise .9s .15s cubic-bezier(.2, .7, .2, 1) both }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.97); filter: blur(6px) } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="stage">
+      <video class="glow" muted loop playsinline autoplay aria-hidden="true"></video>
+      <video class="clip" muted loop playsinline autoplay controls></video>
+    </div>
+    <div class="meta">
+      <div><h1></h1><p></p><div class="when"></div></div>
+      <nav></nav>
+    </div>
+  </main>
+  <script>
+    const REELS = {
+      goosetype: {
+        title: "goosetype", when: "jan 2026", video: "/goosetype-demo.m4v", poster: "/goosetype-poster.jpg",
+        desc: "monkeytype for uni students. 10k tests in two weeks",
+        links: [["goosetype.com", "https://goosetype.com"], ["github", "https://github.com/muhibwqr/goosetype"]]
+      },
+      scrollify: {
+        title: "scrollify", when: "dec 2025", video: "/scrollify-demo.m4v", poster: "/scrollify-snow.jpg",
+        desc: "calls someone when you're doomscrolling",
+        links: [["devpost", "https://devpost.com/software/scrollify-tp4a2l"], ["github", "https://github.com/muhibwqr/scrollify"]]
+      }
+    };
+    const reel = REELS[new URLSearchParams(location.search).get("p")] || REELS.goosetype;
+    for (const v of document.querySelectorAll("video")) { v.src = reel.video; v.poster = reel.poster }
+    document.querySelector("h1").textContent = reel.title;
+    document.querySelector("p").textContent = reel.desc;
+    document.querySelector(".when").textContent = reel.when;
+    document.querySelector("nav").innerHTML = reel.links
+      .map(([label, href]) => `<a href="${href}" target="_blank" rel="noopener">${label} ↗</a>`).join("");
+  </script>
+</body>
+</html>

@@ -6,168 +6,192 @@
   <title>muhib waqar</title>
   <meta name="description" content="muhib waqar · building systems with ihsan. waterloo math. multi-agent orchestration at zown, interactive essays, and pillars network." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=art2" />
-  <link rel="stylesheet" href="/site.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f3f2ee; color: #1a1a1a; font: 400 14px/1.6 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+    a { color: inherit; text-decoration: none }
+    p { margin: 0 0 1rem; text-wrap: pretty }
+    .dim { color: #949088 }
+
+    .side { position: fixed; top: 14px; bottom: 14px; left: 14px; width: 300px; padding: 20px 18px; display: flex; flex-direction: column; border-radius: 14px; box-shadow: 0 1px 3px #0000000f, 1px 0 0 #00000008; overflow-y: auto; isolation: isolate;
+      background: #fff }
+    .side .dim, .side .sq-ic { color: #6b6154 }
+    .side .branch > a { color: #b3aea6 }
+    .side .branch > a:hover, .side .branch.here > a, .side .sq-ic:hover { color: #1a1a1a }
+    .side .sq-ic.is-copied { color: #1f8a4c }
+    .dir { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-bottom: 16px }
+    .dir .branch { display: contents }
+    .home-link { display: block; margin: 0 auto 0 0; line-height: 0; opacity: .85; transition: opacity .2s; width: max-content }
+    .home-link:hover { opacity: 1 }
+    .morph-art { margin: 0; font-family: ui-monospace, Menlo, Monaco, monospace; font-size: 3.2px; line-height: 1; white-space: pre; color: #1a1a1a }
+
+    .branch { margin: 0 }
+    .branch > a { display: inline-block; padding: 1px 0 }
+    .branch > a { color: #949088; transition: color .2s }
+    .branch > a:hover, .branch.here > a { color: #1a1a1a }
+    .kids { order: 1; flex-basis: 100%; list-style: none; margin: 18px 0 0; padding: 0; display: none }
+    body.reading .branch.here .kids { display: block; animation: show .3s ease }
+    .kids a { display: block; font-size: 13px; color: #a19c94; padding: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s }
+    .kids a:hover { color: #3a3833 }
+    .kids a.open { color: #1a1a1a }
+
+    .birds { display: block; width: calc(100% + 36px); max-width: none; margin: auto -18px -20px; padding-top: 24px; pointer-events: none }
+    .bio { margin-top: 4px; padding-top: 18px; border-top: 1px solid #0000000f; color: #221f1b }
+    .bio p { margin: 0 }
+    body.reading .bio { display: none }
+    body.reading .side-foot { border-top: 1px solid #0000000f }
+    .lede { color: #3a3833; margin: 0 0 14px }
+    .lede + .home-ascii { margin-top: 24px }
+    .lede.after { margin: 24px 0 0 }
+    .lede a { text-decoration: underline; text-decoration-color: #bdb9b0; text-underline-offset: 2px; transition: text-decoration-color .2s }
+    .lede a:hover { text-decoration-color: #1a1a1a }
+    .lede .ilogo { display: inline-block; width: 16px; height: 16px; margin: 0 1px 0 4px; vertical-align: -3px; border-radius: 4px; object-fit: contain; mix-blend-mode: multiply }
+    .lede .ilogo.flat { border-radius: 0 }
+    .lede .ilogo[src*=zown] { width: 22px; height: 22px; margin: 0 -2px 0 1px; vertical-align: -6px }
+    .side-foot { padding-top: 16px; display: flex; align-items: flex-end; justify-content: space-between }
+    .icons { display: flex; margin-left: -7px }
+    .sq-ic { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: #949088; transition: color .15s }
+    .sq-ic:hover, .sq-ic:focus-visible { color: #1a1a1a }
+    .sq-ic svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    .sq-ic svg .fill { fill: currentColor; stroke: none }
+    .sq-ic .ic-done, .sq-ic.is-copied .ic-main { display: none }
+    .sq-ic.is-copied .ic-done { display: block }
+    .sq-ic.is-copied { color: #1f8a4c }
+    .signature { height: 26px; opacity: .8 }
+
+    main { margin-left: 330px; padding: 34px 48px 80px; max-width: 960px }
+    section { display: none; max-width: 550px }
+    section.here { display: block }
+    @supports not (view-transition-name: none) { section.here { animation: show .35s ease } }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.22,1,.36,1) }
+    .side { view-transition-name: side }
+    ::view-transition-group(side) { animation-duration: .4s; animation-timing-function: cubic-bezier(.22,1,.36,1) }
+    html:is(.vt-open, .vt-close) .side { view-transition-name: none }
+    html.vt-open::view-transition-old(root) { animation: none }
+    html.vt-open::view-transition-new(root) { animation: vt-grow .62s cubic-bezier(.7,0,.25,1) both }
+    html.vt-close::view-transition-new(root) { animation: none }
+    html.vt-close::view-transition-old(root) { z-index: 1; animation: vt-shrink .5s cubic-bezier(.7,0,.25,1) both }
+    @keyframes vt-grow { from { clip-path: circle(0 at var(--vx, 50%) var(--vy, 50%)) } to { clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 50%)) } }
+    @keyframes vt-shrink { from { clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 50%)) } to { clip-path: circle(0 at var(--vx, 50%) var(--vy, 50%)) } }
+    html.vt-switch::view-transition-old(root) { animation: vt-blur-out .22s ease-in both }
+    html.vt-switch::view-transition-new(root) { animation: vt-blur-in .5s cubic-bezier(.22,1,.36,1) .08s both }
+    @keyframes vt-blur-out { to { opacity: 0; filter: blur(6px) } }
+    @keyframes vt-blur-in { from { opacity: 0; filter: blur(10px); transform: scale(.985) } }
+    section.enter .rows li { animation: row-in .5s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 40ms + 120ms) both }
+    section.enter .stage { animation: row-in .7s cubic-bezier(.22,1,.36,1) .35s both }
+    @keyframes row-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px) } }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+      section.enter :is(.rows li, .stage) { animation: none }
+    }
+    section[data-tab="home"] { padding-top: 32px }
+    section[data-tab="community"] { max-width: none; margin: -34px -48px -80px }
+    #community-frame { display: block; width: 100%; height: 100vh; border: 0 }
+    main:has(section[data-tab="community"].here) { max-width: none }
+    @keyframes show { from { opacity: 0; transform: translateY(4px) } }
+    body.reading main { visibility: hidden }
+
+    .rows { list-style: none; margin: -5px 0 0; padding: 0 }
+    .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; padding: 5px 0; transition: opacity .2s }
+    .row .when { font: 400 11.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #aaa69e; font-variant-numeric: tabular-nums }
+    .row .when { white-space: nowrap }
+    .row .desc { margin-left: .7em; color: #a19c94 }
+    .row > a { color: #1a1a1a; transition: transform .25s cubic-bezier(.22,1,.36,1) }
+    .row > a { position: relative }
+    .row > a::after { content: "→"; position: absolute; display: inline-block; margin-left: .4em; color: #949088; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s cubic-bezier(.22,1,.36,1) }
+    .rows li.on .row > a::after { opacity: 1; transform: none }
+    .rows li.on .row > a { transform: translateX(3px) }
+    .rows:has(li.on) li:not(.on) .row { opacity: .4 }
+    .rows .note { font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
+    section:is([data-tab="writing"], [data-tab="projects"]).here { display: flex; flex-direction: column; min-height: calc(100vh - 114px); padding-top: 32px }
+    .stage { display: block; width: 120px; height: auto; margin: auto auto 0; padding-top: 48px; opacity: .85 }
+
+    .reader { position: fixed; top: 0; right: 0; bottom: 0; left: 328px; display: none; flex-direction: column; overflow: hidden; z-index: 10 }
+    body.reading .reader { display: flex }
+    .reader iframe { flex: 1; width: 100%; border: 0; background: transparent }
+
+    body.reading .side { top: 0; right: 0; bottom: auto; left: 0; width: auto; height: 46px; padding: 0 24px; flex-direction: row; align-items: center; border-radius: 0; box-shadow: 0 1px 0 #0000000f; overflow: visible; z-index: 11; background: var(--bar-bg, #fff) }
+    body.reading .side :is(.bio, .side-foot, .birds), body.reading .kids { display: none !important }
+    body.reading .dir { margin: 0; gap: 0 16px }
+    body.reading .reader { inset: 46px 0 0 0 }
+    body.reading.dark-piece .side { box-shadow: 0 1px 0 #ffffff14 }
+    body.reading.dark-piece .morph-art { color: #f0f0ec }
+    body.reading.dark-piece .side .branch > a { color: #77746e }
+    body.reading.dark-piece .side .branch > a:hover, body.reading.dark-piece .side .branch.here > a { color: #f0f0ec }
+
+    .home-ascii { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px }
+    .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+
+    @media (max-width: 860px) {
+      .side { position: sticky; top: 0; inset: auto 0 auto 0; width: auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); border-radius: 0; box-shadow: 0 1px 0 #0000000f; overflow: visible; z-index: 5 }
+      .dir { display: flex; align-items: center; gap: 16px }
+      .dir { margin: 0 }
+      .dir .kids, .side .birds { display: none !important }
+      .m-foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid #0000000f }
+      .m-foot .bio { border: 0; padding: 0 }
+      body:not([data-tab="home"]) .m-foot { display: none }
+      .m-foot .birds { display: block !important; width: calc(100% + 48px); margin: 8px -24px -48px; padding: 0 }
+      main { margin: 0; padding: 24px 24px 48px }
+      section[data-tab="community"] { margin: -24px -24px -48px }
+      .row .desc { display: block; margin: 2px 0 0; font-size: 14px; line-height: 1.45 }
+      #community-frame { height: calc(100vh - 50px) }
+      section[data-tab="home"] { padding-top: 16px }
+      .reader { inset: 46px 0 0 0 }
+      section:is([data-tab="writing"], [data-tab="projects"]).here { min-height: 0; padding-top: 16px }
+      .stage { width: 96px }
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <header class="masthead"></header>
+  <aside class="side">
+    <nav class="dir" aria-label="directory">
+      <a class="home-link" href="#home" aria-label="home"><span class="morph-mini-stage"><pre class="morph-art" id="morph-art"></pre></span></a>
+      <div class="branch" data-tab="writing"><a href="#writing">writing</a><ul class="kids"></ul></div>
+      <div class="branch" data-tab="projects"><a href="#projects">projects</a><ul class="kids"></ul></div>
+      <div class="branch" data-tab="community"><a href="#community">community</a><ul class="kids"></ul></div>
+    </nav>
 
-    <article class="content post home-bio">
-      <p class="now-close">hi, my name is muhib, i am 19, i live in toronto</p>
-      <p class="now-close">right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener"><span class="uw-highlight">university of waterloo<img class="inline-logo no-square" src="/uwaterloo-logo.png" alt="" /></span></a>, making third spaces with <span style="white-space:nowrap"><a href="https://pillars.network" target="_blank" rel="noopener"><strong>pillars</strong><img class="inline-logo" src="/pillars-logo.png" alt="" /></a>;</span> i spent the last 6 months as an applied ai engineer at <a class="zown-peek" href="https://zown.ca" target="_blank" rel="noopener"><strong>zown</strong><img class="inline-logo" src="/zown-logo.png" alt="" /></a></p>
-      <canvas class="home-photo home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
-      <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-      <p class="now-close">in a previous life, i was homeschooled, moved around a lot, built computers, clothing brands, &amp; social media &amp; automation agencies</p>
-      <p class="now-close">success to me isn't number, it's a life lived that changes life for others</p>
-      <p class="now-close">i love meeting new people, pushing myself, coffee, travelling, and a good sparring sesh, so reach out!</p>
-      <div class="sign-row">
-        <img class="signature" src="/signature.png" alt="muhib" />
-        <span class="sign-links">
+
+    <div class="bio">
+      <p>i love meeting new people, pushing myself, coffee, travelling, and a good sparring sesh, so reach out!</p>
+    </div>
+
+    <div class="side-foot">
+      <span class="icons">
           <a class="sq-ic" href="https://x.com/muhibwqr" target="_blank" rel="noopener" aria-label="x" title="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45z"/></svg></a>
           <a class="sq-ic" href="https://linkedin.com/in/muhibwaqar" target="_blank" rel="noopener" aria-label="linkedin" title="linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"/></svg></a>
           <a class="sq-ic" href="https://github.com/muhibwqr" target="_blank" rel="noopener" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.38-3.37-1.38-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.94c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
           <a class="sq-ic copy-email" href="mailto:muhib.waqar@uwaterloo.ca" data-email="muhib.waqar@uwaterloo.ca" aria-label="copy email address" title="copy muhib.waqar@uwaterloo.ca"><svg class="ic-main" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><svg class="ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a>
-          <a class="sq-ic mem-open" href="#photos" aria-label="photos" title="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></a>
-        </span>
-      </div>
-    </article>
-  </div>
+      </span>
+      <img class="signature" src="/signature.png" alt="muhib" />
+    </div>
+    <img class="birds" src="/knot-stipple.png" alt="" />
+  </aside>
 
-  <div class="mem-hover" id="mem-hover" aria-hidden="true"></div>
-  <div class="mem-overlay" id="mem-overlay">
-    <button class="mem-close" id="mem-close" type="button" aria-label="close">✕</button>
-    <div class="mem-grid" id="mem-grid"></div>
+  <main>
+    <section data-tab="home">
+      <p class="lede">right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo<img class="ilogo flat" src="/uwaterloo-logo.png" alt="" /></a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars<img class="ilogo" src="/pillars-logo.png" alt="" /></a>. i&nbsp;spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown<img class="ilogo" src="/zown-logo.png" alt="" /></a>.</p>
+      <p class="lede">in the past, i was homeschooled, moved around a ton, built computers, clothing brands, &amp; social media &amp; automation agencies.</p>
+      <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
+      <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <p class="lede after">success to me isn't number, it's a life lived that changes life for others.</p>
+    </section>
+    <section data-tab="writing"><ul class="rows"></ul><img class="stage" src="/tree.png" alt="" /></section>
+    <section data-tab="projects"><ul class="rows"></ul><img class="stage" src="/rings.png" alt="" /></section>
+    <section data-tab="community"><iframe id="community-frame" title="community"></iframe></section>
+    <footer class="m-foot" hidden></footer>
+  </main>
+
+
+  <div class="reader" id="reader">
+    <iframe id="reader-frame" title="article"></iframe>
   </div>
 
   <script type="module" src="/site.js"></script>
   <script type="module" src="/shade.js"></script>
-  <script type="module">
-  </script>
-  <script type="module">
-    const memLink = document.querySelector(".mem-open");
-    const memHover = document.getElementById("mem-hover");
-    const memOv = document.getElementById("mem-overlay");
-    const memGrid = document.getElementById("mem-grid");
-    let memItems = null;
-    const loadMem = async () => {
-      if (memItems) return memItems;
-      try {
-        const data = await fetch("/photos/manifest.json").then((r) => r.json());
-        memItems = data.filter((i) => i.tag === "memories");
-      } catch {
-        memItems = [];
-      }
-      return memItems;
-    };
-    loadMem(); // prefetch
-
-    // page zoom scales fixed positioning, so map viewport px back to css px
-    const zoomK = () => {
-      const probe = document.createElement("div");
-      probe.style.cssText = "position:fixed;left:100px;top:0;width:0;height:0";
-      document.body.appendChild(probe);
-      const k = probe.getBoundingClientRect().left / 100 || 1;
-      probe.remove();
-      return k;
-    };
-    const placeHover = (r) => {
-      const k = zoomK();
-      memHover.style.left = `${(r.right + 12) / k}px`;
-      memHover.style.top = `${(r.top + r.height / 2) / k}px`;
-    };
-
-    // every line runs to the right edge: nudge word spacing until the last line fills, then justify it
-    const fitPara = (p) => {
-      p.style.wordSpacing = "";
-      p.style.textAlignLast = "";
-      const lastFill = () => {
-        const box = p.getBoundingClientRect();
-        const range = document.createRange();
-        range.selectNodeContents(p);
-        const rects = [...range.getClientRects()].filter((r) => r.width);
-        const lastTop = Math.max(...rects.map((r) => r.top));
-        const right = Math.max(...rects.filter((r) => r.top > lastTop - 4).map((r) => r.right));
-        return (right - box.left) / box.width;
-      };
-      let best = { ws: 0, fill: lastFill() };
-      for (let ws = -1.5; ws <= 3; ws += 0.25) {
-        p.style.wordSpacing = `${ws}px`;
-        const fill = lastFill();
-        if (fill > best.fill + 0.01 || (Math.abs(fill - best.fill) <= 0.01 && Math.abs(ws) < Math.abs(best.ws))) best = { ws, fill };
-      }
-      if (best.fill >= 0.72) {
-        p.style.wordSpacing = `${best.ws}px`;
-        p.style.textAlignLast = "justify";
-      } else p.style.wordSpacing = "";
-    };
-    const fitAll = () => document.querySelectorAll(".home-bio .now-close").forEach(fitPara);
-    document.fonts.ready.then(fitAll);
-    let fitT;
-    addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fitAll, 80); });
-
-    // hover previews: only the link currently hovered may open the strip, so late async/rAF callbacks can't reopen it
-    let hoverOwner = null;
-    const showHover = (owner) => requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (hoverOwner === owner) memHover.classList.add("in");
-    }));
-    const hideHover = () => {
-      hoverOwner = null;
-      memHover.classList.remove("in");
-    };
-
-    // hover — a strip of shots fans out right of the link, one by one
-    memLink.addEventListener("mouseenter", async () => {
-      hoverOwner = memLink;
-      const items = await loadMem();
-      if (hoverOwner !== memLink) return;
-      placeHover(memLink.getBoundingClientRect());
-      memHover.innerHTML = items.slice(0, 4).map((item, i) =>
-        `<img class="mem-peek" style="--i:${i}" src="${item.thumb || item.src}" alt="" loading="lazy" decoding="async" />`
-      ).join("");
-      showHover(memLink);
-    });
-    memLink.addEventListener("mouseleave", hideHover);
-
-    // hover zown — the rent rewards clip peeks right of the link
-    const zownLink = document.querySelector(".zown-peek");
-    zownLink?.addEventListener("mouseenter", () => {
-      hoverOwner = zownLink;
-      placeHover(zownLink.getBoundingClientRect());
-      memHover.style.transform = "translateY(-50%)";
-      memHover.innerHTML = `<video class="mem-peek mem-peek-vid" style="--i:0" src="/zown-rent-rewards.mp4" autoplay muted loop playsinline preload="auto"></video>`;
-      memHover.querySelectorAll("video").forEach((v) => v.play().catch(() => {}));
-      showHover(zownLink);
-    });
-    zownLink?.addEventListener("mouseleave", hideHover);
-    ["scroll", "blur", "pointerdown"].forEach((ev) => addEventListener(ev, hideHover, { passive: true }));
-    document.addEventListener("visibilitychange", hideHover);
-    memHover.addEventListener("transitionend", (e) => {
-      if (e.propertyName === "opacity" && !memHover.classList.contains("in")) memHover.innerHTML = "";
-    });
-
-    // click — full whoosh overlay
-    const openMem = async () => {
-      const items = await loadMem();
-      memGrid.innerHTML = items.map((item, i) => {
-        const src = item.thumb || item.src;
-        return item.type === "video"
-          ? `<video class="mem-cell" style="--i:${i}" src="${item.src}" autoplay muted loop playsinline preload="metadata"></video>`
-          : `<img class="mem-cell" style="--i:${i}" src="${src}" alt="${item.cap || ""}" loading="lazy" decoding="async" />`;
-      }).join("");
-      memOv.classList.add("open");
-      requestAnimationFrame(() => requestAnimationFrame(() => memOv.classList.add("in")));
-      document.body.style.overflow = "hidden";
-    };
-    const closeMem = () => {
-      memOv.classList.remove("open", "in");
-      document.body.style.overflow = "";
-    };
-    memLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      openMem();
-    });
-    document.getElementById("mem-close").addEventListener("click", closeMem);
-    addEventListener("keydown", (e) => { if (e.key === "Escape") closeMem(); });
-  </script>
+  <script type="module" src="/layout/layout.js"></script>
 </body>
 </html>
