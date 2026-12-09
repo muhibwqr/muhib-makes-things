@@ -7,7 +7,7 @@ const WRITING = [
 ];
 const PROJECTS = [
   { slug: "gpt2-latex", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "gpt-2 running in a pdf compiler" },
-  { slug: "zown", title: "zown", note: "applied ai", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a real estate agent in your texts" },
+  { slug: "zown", title: "zown", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a real estate agent in your texts" },
   { slug: "imit8", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent that runs my tasks on schedule" },
   { slug: "incinerator", title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit for heavy + duplicate files" },
   { slug: "duaos", title: "duaos", when: "mar 2026", href: "/work/duaos/", desc: "llm-aided semantic search across religious texts" },
@@ -32,7 +32,7 @@ const linkAttrs = (tab, it) => isExternal(it.href)
 for (const [tab, list] of Object.entries(LISTS)) {
   document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it) => `
     <li data-slug="${it.slug}">
-      <div class="row"><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}</a><span class="when">${it.when}</span>${it.desc ? `<p class="desc">${it.desc}</p>` : ""}</div>
+      <div class="row"><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</a><span class="when">${it.when}</span></div>
     </li>`).join("");
   document.querySelector(`.branch[data-tab="${tab}"] .kids`).innerHTML = list.map((it) =>
     `<li><a data-slug="${it.slug}" ${linkAttrs(tab, it)}>${it.title}</a></li>`).join("");

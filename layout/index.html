@@ -68,12 +68,10 @@
     body.reading main { visibility: hidden }
 
     .rows { list-style: none; margin: 0; padding: 0 }
-    .rows li { border-top: 1px solid #00000009 }
-    .rows li:last-child { border-bottom: 1px solid #00000009 }
-    .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; padding: 5px 0; transition: opacity .2s }
+    .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; padding: 5px 0; transition: opacity .2s }
     .row .when { font: 400 11.5px/1 ui-monospace, Menlo, monospace; color: #aaa69e; font-variant-numeric: tabular-nums }
     .row .when { white-space: nowrap }
-    .row .desc { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.45; color: #949088 }
+    .row .desc { margin-left: .7em; color: #a19c94 }
     .row > a { color: #1a1a1a; transition: transform .25s cubic-bezier(.22,1,.36,1) }
     .row > a { position: relative }
     .row > a::after { content: "→"; position: absolute; display: inline-block; margin-left: .4em; color: #949088; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s cubic-bezier(.22,1,.36,1) }
@@ -104,6 +102,7 @@
       .m-foot .bio { border: 0; padding: 0 }
       main { margin: 0; padding: 24px 24px 48px }
       section[data-tab="community"] { margin: -24px -24px -48px }
+      .row .desc { display: block; margin: 1px 0 0; font-size: 14px }
       #community-frame { height: calc(100vh - 50px) }
         section[data-tab="home"] { padding-top: 8px }
       .reader { inset: 0; border-radius: 0 }
