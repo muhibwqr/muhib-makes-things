@@ -80,7 +80,8 @@
     .rows li.on .row > a { transform: translateX(3px) }
     .rows:has(li.on) li:not(.on) .row { opacity: .4 }
     .rows .note { font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
-    .stage { display: block; width: 100%; aspect-ratio: 2.2 / 1; margin: 36px 0 0; padding: 4% 0; object-fit: contain; opacity: .9 }
+    section:is([data-tab="writing"], [data-tab="projects"]).here { display: flex; flex-direction: column; min-height: calc(100vh - 114px) }
+    .stage { display: block; width: 120px; height: auto; margin: auto 0 0; padding-top: 48px; opacity: .85 }
 
     .reader { position: fixed; top: 0; right: 0; bottom: 0; left: 328px; display: none; flex-direction: column; overflow: hidden; z-index: 10 }
     body.reading .reader { display: flex; animation: slide .35s cubic-bezier(.22,1,.36,1) }
@@ -112,6 +113,8 @@
       #community-frame { height: calc(100vh - 50px) }
         section[data-tab="home"] { padding-top: 8px }
       .reader { inset: 46px 0 0 0 }
+      section:is([data-tab="writing"], [data-tab="projects"]).here { min-height: 0 }
+      .stage { width: 96px }
     }
   </style>
 </head>
