@@ -87,6 +87,15 @@
     @keyframes slide { from { opacity: 0; transform: translateX(16px) } }
     .reader iframe { flex: 1; width: 100%; border: 0; background: transparent }
 
+    body.reading .side { top: 0; right: 0; bottom: auto; left: 0; width: auto; height: 46px; padding: 0 24px; flex-direction: row; align-items: center; border-radius: 0; box-shadow: 0 1px 0 #0000000f; overflow: visible; z-index: 11; background: var(--bar-bg, #fff); transition: background .3s }
+    body.reading .side :is(.bio, .side-foot, .birds), body.reading .kids { display: none !important }
+    body.reading .dir { margin: 0; gap: 0 16px }
+    body.reading .reader { inset: 46px 0 0 0 }
+    body.reading.dark-piece .side { box-shadow: 0 1px 0 #ffffff14 }
+    body.reading.dark-piece .morph-art { color: #f0f0ec }
+    body.reading.dark-piece .side .branch > a { color: #77746e }
+    body.reading.dark-piece .side .branch > a:hover, body.reading.dark-piece .side .branch.here > a { color: #f0f0ec }
+
     .home-ascii { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px }
     .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 

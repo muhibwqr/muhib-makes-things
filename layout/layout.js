@@ -59,7 +59,7 @@ const show = () => {
 };
 addEventListener("hashchange", show);
 
-// embedded pages sit on the layout's background, in its font, without their own nav or dark theme
+// community sits on the layout's background, in its font, without its own nav
 const EMBED_CSS = `header.masthead,body>nav,.wfmt-top,.wfmt-index,.wfmt-side,body>.bar,footer>.cta{display:none!important}
 html,body{background:transparent!important}body::before,body::after{display:none!important}
 html,body,.article-title,.article-meta,.article-prose,.kicker,.wheel-section{font-family:"Geist",system-ui,sans-serif!important}`;
@@ -75,7 +75,32 @@ const stripChrome = (extraCss = "") => (e) => {
   st.textContent = EMBED_CSS + extraCss;
   doc.head.append(font, st);
 };
-frame.addEventListener("load", stripChrome());
+
+// pieces keep their own design; only their links back to the old home go, and the bar takes their colour
+const PIECE_CSS = `header.masthead,body>nav,.wfmt-index,.wfmt-home,footer>.cta,body>.bar .logo,body>.bar .back{display:none!important}
+body.maker .wfmt-side{top:40px!important}.wfmt-top,body>.bar{justify-content:flex-end!important}`;
+const isDark = (rgb) => {
+  const [r, g, b] = (rgb.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
+  return 0.299 * r + 0.587 * g + 0.114 * b < 128;
+};
+const fitBar = () => {
+  const doc = frame.contentDocument;
+  if (!doc?.body) return;
+  let bg = getComputedStyle(doc.body).backgroundColor;
+  if (/rgba\(.*, 0\)|transparent/.test(bg)) bg = getComputedStyle(doc.documentElement).backgroundColor;
+  if (/rgba\(.*, 0\)|transparent/.test(bg)) bg = "rgb(255, 255, 255)";
+  document.body.style.setProperty("--bar-bg", bg);
+  document.body.classList.toggle("dark-piece", isDark(bg));
+};
+frame.addEventListener("load", () => {
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  const st = doc.createElement("style");
+  st.textContent = PIECE_CSS;
+  doc.head.append(st);
+  fitBar();
+  new MutationObserver(fitBar).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+});
 communityFrame.addEventListener("load", stripChrome(".content.post{border-top:0!important}.wheel-section{height:72vh!important;margin-top:9vh!important}.wheel,.wheel-label{left:42%!important}"));
 
 const closeReader = () => { location.hash = route().tab; };
