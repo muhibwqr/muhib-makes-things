@@ -22,8 +22,6 @@ const sections = [...document.querySelectorAll("main section")];
 const branches = [...document.querySelectorAll(".branch")];
 const frame = document.getElementById("reader-frame");
 const communityFrame = document.getElementById("community-frame");
-const full = document.getElementById("reader-full");
-const crumb = document.getElementById("crumb");
 
 const linkAttrs = (tab, it) => isExternal(it.href)
   ? `href="${it.href}" target="_blank" rel="noopener"`
@@ -54,8 +52,6 @@ const show = () => {
   document.body.classList.toggle("reading", !!item);
   if (tab === "community" && !communityFrame.src) communityFrame.src = "/community/";
   if (!item) return;
-  crumb.innerHTML = `${tab} / <b>${item.title}</b>`;
-  full.href = item.href;
   if (frame.dataset.page !== item.href) {
     frame.dataset.page = item.href;
     frame.src = item.href;
@@ -63,20 +59,26 @@ const show = () => {
 };
 addEventListener("hashchange", show);
 
-// embedded pages drop the site-wide dark test and their own nav
+// embedded pages sit on the layout's background, in its font, without their own nav or dark theme
+const EMBED_CSS = `header.masthead,body>nav,.wfmt-top,.wfmt-index,.wfmt-side,body>.bar,footer>.cta{display:none!important}
+html,body{background:transparent!important}body::before,body::after{display:none!important}
+html,body,.article-title,.article-meta,.article-prose,.kicker,.wheel-section{font-family:"Geist",system-ui,sans-serif!important}`;
 const stripChrome = (extraCss = "") => (e) => {
   const doc = e.target.contentDocument;
   if (!doc) return;
   doc.querySelectorAll("style").forEach((st) => st.textContent.includes("site-wide background test") && st.remove());
+  doc.body.classList.remove("dark");
+  const font = doc.createElement("link");
+  font.rel = "stylesheet";
+  font.href = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap";
   const st = doc.createElement("style");
-  st.textContent = `header.masthead,body>nav,.wfmt-top{display:none!important}${extraCss}`;
-  doc.head.appendChild(st);
+  st.textContent = EMBED_CSS + extraCss;
+  doc.head.append(font, st);
 };
 frame.addEventListener("load", stripChrome());
-communityFrame.addEventListener("load", stripChrome("body{background:transparent!important}.content.post{border-top:0!important}"));
+communityFrame.addEventListener("load", stripChrome(".content.post{border-top:0!important}.wheel-section{height:72vh!important;margin-top:9vh!important}.wheel,.wheel-label{left:42%!important}"));
 
 const closeReader = () => { location.hash = route().tab; };
-document.getElementById("reader-close").addEventListener("click", (e) => { e.preventDefault(); closeReader(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && route().item) closeReader(); });
 
 // hovering a row fades the others

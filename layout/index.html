@@ -7,17 +7,18 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=art2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box }
-    body { margin: 0; background: #f3f2ee; color: #1a1a1a; font: 400 14px/1.6 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+    body { margin: 0; background: #f3f2ee; color: #1a1a1a; font: 400 14px/1.6 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
     a { color: inherit; text-decoration: none }
     p { margin: 0 0 1rem; text-wrap: pretty }
     .dim { color: #949088 }
 
     .side { position: fixed; top: 14px; bottom: 14px; left: 14px; width: 300px; padding: 20px 18px; display: flex; flex-direction: column; border-radius: 14px; box-shadow: 0 1px 3px #0000000f, 1px 0 0 #00000008; overflow-y: auto; isolation: isolate;
       background: #fff }
-    .side .dim, .side .branch > a, .side .sq-ic { color: #6b6154 }
+    .side .dim, .side .sq-ic { color: #6b6154 }
+    .side .branch > a { color: #b3aea6 }
     .side .branch > a:hover, .side .branch.here > a, .side .sq-ic:hover { color: #1a1a1a }
     .side .sq-ic.is-copied { color: #1f8a4c }
     .dir { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-bottom: 16px }
@@ -30,9 +31,9 @@
     .branch > a { display: inline-block; padding: 1px 0 }
     .branch > a { color: #949088; transition: color .2s }
     .branch > a:hover, .branch.here > a { color: #1a1a1a }
-    .kids { order: 1; flex-basis: 100%; list-style: none; margin: 14px 0 0 1px; padding: 0 0 0 12px; border-left: 1px solid #00000022; display: none }
+    .kids { order: 1; flex-basis: 100%; list-style: none; margin: 18px 0 0; padding: 0; display: none }
     body.reading .branch.here .kids { display: block; animation: show .3s ease }
-    .kids a { display: block; font-size: 13px; color: #6b6154; padding: 1px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s }
+    .kids a { display: block; font-size: 13px; color: #a19c94; padding: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s }
     .kids a:hover { color: #3a3833 }
     .kids a.open { color: #1a1a1a }
 
@@ -69,7 +70,7 @@
 
     .rows { list-style: none; margin: 0; padding: 0 }
     .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; padding: 5px 0; transition: opacity .2s }
-    .row .when { font: 400 11.5px/1 ui-monospace, Menlo, monospace; color: #aaa69e; font-variant-numeric: tabular-nums }
+    .row .when { font: 400 11.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #aaa69e; font-variant-numeric: tabular-nums }
     .row .when { white-space: nowrap }
     .row .desc { margin-left: .7em; color: #a19c94 }
     .row > a { color: #1a1a1a; transition: transform .25s cubic-bezier(.22,1,.36,1) }
@@ -78,17 +79,13 @@
     .rows li.on .row > a::after { opacity: 1; transform: none }
     .rows li.on .row > a { transform: translateX(3px) }
     .rows:has(li.on) li:not(.on) .row { opacity: .4 }
-    .rows .note { font: 400 10.5px/1 ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
+    .rows .note { font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
     .stage { display: block; width: 100%; aspect-ratio: 2.2 / 1; margin: 36px 0 0; padding: 4% 0; object-fit: contain; opacity: .9 }
 
-    .reader { position: fixed; top: 14px; right: 14px; bottom: 14px; left: 330px; display: none; flex-direction: column; background: #fdfdfc; border-radius: 0 0 18px 0; box-shadow: 0 1px 3px #0000000f; overflow: hidden; z-index: 10 }
+    .reader { position: fixed; top: 0; right: 0; bottom: 0; left: 328px; display: none; flex-direction: column; overflow: hidden; z-index: 10 }
     body.reading .reader { display: flex; animation: slide .35s cubic-bezier(.22,1,.36,1) }
     @keyframes slide { from { opacity: 0; transform: translateX(16px) } }
-    .reader-bar { display: flex; gap: 14px; padding: 10px 16px; font-size: 13px; color: #949088; border-bottom: 1px solid #00000010 }
-    .reader-bar .crumb { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-    .reader-bar .crumb b { font-weight: 400; color: #1a1a1a }
-    .reader-bar a:hover { color: #1a1a1a }
-    .reader iframe { flex: 1; width: 100%; border: 0; background: #fff }
+    .reader iframe { flex: 1; width: 100%; border: 0; background: transparent }
 
     .home-ascii { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px }
     .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
@@ -102,10 +99,10 @@
       .m-foot .bio { border: 0; padding: 0 }
       main { margin: 0; padding: 24px 24px 48px }
       section[data-tab="community"] { margin: -24px -24px -48px }
-      .row .desc { display: block; margin: 1px 0 0; font-size: 14px }
+      .row .desc { display: block; margin: 2px 0 0; font-size: 14px; line-height: 1.45 }
       #community-frame { height: calc(100vh - 50px) }
         section[data-tab="home"] { padding-top: 8px }
-      .reader { inset: 0; border-radius: 0 }
+      .reader { inset: 46px 0 0 0 }
     }
   </style>
 </head>
@@ -151,11 +148,6 @@
 
 
   <div class="reader" id="reader">
-    <div class="reader-bar">
-      <span class="crumb" id="crumb"></span>
-      <a id="reader-full" href="#" target="_blank" rel="noopener">open full page ↗</a>
-      <a id="reader-close" href="#">close ✕</a>
-    </div>
     <iframe id="reader-frame" title="article"></iframe>
   </div>
 
