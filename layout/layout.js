@@ -57,7 +57,27 @@ const show = () => {
     frame.src = item.href;
   }
 };
-addEventListener("hashchange", () => (document.startViewTransition ? document.startViewTransition(show) : show()));
+// a piece loads before the page changes, so the switch is one fade instead of a blank frame then a flash
+const loadPiece = (href) => new Promise((resolve) => {
+  if (frame.dataset.page === href) return resolve();
+  frame.dataset.page = href;
+  const done = () => { clearTimeout(timer); resolve(); };
+  const timer = setTimeout(done, 1500);
+  frame.addEventListener("load", done, { once: true });
+  frame.src = href;
+});
+let navId = 0;
+const navigate = async () => {
+  const id = ++navId;
+  const { item } = route();
+  if (item) await loadPiece(item.href);
+  if (id !== navId) return;
+  if (!document.startViewTransition) return show();
+  const root = document.documentElement;
+  root.classList.toggle("vt-mode", !!item !== document.body.classList.contains("reading"));
+  document.startViewTransition(show).finished.finally(() => root.classList.remove("vt-mode"));
+};
+addEventListener("hashchange", navigate);
 
 // community sits on the layout's background, in its font, without its own nav
 const EMBED_CSS = `header.masthead,body>nav,.wfmt-top,.wfmt-index,.wfmt-side,body>.bar,footer>.cta{display:none!important}
