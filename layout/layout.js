@@ -237,8 +237,9 @@ const side = document.querySelector(".side");
 const mFoot = document.querySelector(".m-foot");
 const phone = matchMedia("(max-width: 860px)");
 const placeFoot = () => {
-  const into = phone.matches ? mFoot : side;
-  into.append(document.querySelector(".bio"), document.querySelector(".side-foot"));
+  const parts = [document.querySelector(".bio"), document.querySelector(".side-foot")];
+  if (phone.matches) mFoot.append(...parts);
+  else side.querySelector(".birds").before(...parts);
   mFoot.hidden = !phone.matches;
 };
 phone.addEventListener("change", placeFoot);
