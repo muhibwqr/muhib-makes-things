@@ -232,6 +232,18 @@ document.querySelectorAll(".rows").forEach((list) => {
   });
 });
 
+// phones: the sidebar is a top bar, so the bio and links move to the end of the page
+const side = document.querySelector(".side");
+const mFoot = document.querySelector(".m-foot");
+const phone = matchMedia("(max-width: 860px)");
+const placeFoot = () => {
+  const into = phone.matches ? mFoot : side;
+  into.append(document.querySelector(".bio"), document.querySelector(".side-foot"));
+  mFoot.hidden = !phone.matches;
+};
+phone.addEventListener("change", placeFoot);
+placeFoot();
+
 addEventListener("hashchange", mountStage);
 show();
 mountStage();
