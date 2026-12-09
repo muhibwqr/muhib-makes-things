@@ -6,14 +6,14 @@ const WRITING = [
   { slug: "attention", title: "attention is all you need", note: "interactive", when: "jun 2026", href: "/writing/attention/" },
 ];
 const PROJECTS = [
-  { slug: "gpt2-latex", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html" },
-  { slug: "zown", title: "zown", note: "applied ai", when: "sep 2026", href: "/writing/zown.html" },
-  { slug: "imit8", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8" },
-  { slug: "incinerator", title: "incinerator", when: "may 2026", href: "/work/incinerator/" },
-  { slug: "duaos", title: "duaos", when: "mar 2026", href: "/work/duaos/" },
-  { slug: "goosetype", title: "goosetype", when: "jan 2026", href: "/work/goosetype/" },
-  { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/work/scrollify/" },
-  { slug: "triageo", title: "triageo", when: "sep 2025", href: "/work/triageo/" },
+  { slug: "gpt2-latex", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "managed to get gpt-2 in a pdf compiler" },
+  { slug: "zown", title: "zown", note: "applied ai", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a tasteful personal real estate agent who lives across apps, whatsapp, and text messages" },
+  { slug: "imit8", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent using jev that i can use whenever and schedule tasks to take place on my computer" },
+  { slug: "incinerator", title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit where i could eliminate the heaviest + duplicate files on my computer" },
+  { slug: "duaos", title: "duaos", when: "mar 2026", href: "/work/duaos/", desc: "semantic search across different religious materials, aided by llms to help optimize search before jev & decision models came out" },
+  { slug: "goosetype", title: "goosetype", when: "jan 2026", href: "/work/goosetype/", desc: "monkeytype but for university students. banned once, 10k tests in two weeks" },
+  { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/work/scrollify/", desc: "a screen time agent/app that monitors you and calls someone if you're wasting time" },
+  { slug: "triageo", title: "triageo", when: "sep 2025", href: "/work/triageo/", desc: "monitors your siem dashboard for incidents and gives remediation suggestions" },
 ];
 const LISTS = { writing: WRITING, projects: PROJECTS };
 const isExternal = (href) => !href.startsWith("/");
@@ -32,7 +32,7 @@ const linkAttrs = (tab, it) => isExternal(it.href)
 for (const [tab, list] of Object.entries(LISTS)) {
   document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it) => `
     <li data-slug="${it.slug}">
-      <div class="row"><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}</a><span class="when">${it.when}</span></div>
+      <div class="row"><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}</a><span class="when">${it.when}</span>${it.desc ? `<p class="desc">${it.desc}</p>` : ""}</div>
     </li>`).join("");
   document.querySelector(`.branch[data-tab="${tab}"] .kids`).innerHTML = list.map((it) =>
     `<li><a data-slug="${it.slug}" ${linkAttrs(tab, it)}>${it.title}</a></li>`).join("");
