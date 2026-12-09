@@ -20,18 +20,17 @@
     .side .dim, .side .branch > a, .side .sq-ic { color: #6b6154 }
     .side .branch > a:hover, .side .branch.here > a, .side .sq-ic:hover { color: #1a1a1a }
     .side .sq-ic.is-copied { color: #1f8a4c }
-    .dir { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px }
-    .dir .branch { grid-column: 1 / -1 }
-    .home-link { display: block; margin: 0 0 16px; line-height: 0; opacity: .85; transition: opacity .2s; width: max-content }
+    .dir { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-bottom: 16px }
+    .dir .branch { display: contents }
+    .home-link { display: block; margin: 0 auto 0 0; line-height: 0; opacity: .85; transition: opacity .2s; width: max-content }
     .home-link:hover { opacity: 1 }
     .morph-art { margin: 0; font-family: ui-monospace, Menlo, Monaco, monospace; font-size: 3.2px; line-height: 1; white-space: pre; color: #1a1a1a }
 
-    .dir .name { margin-bottom: 16px; font-weight: 500; font-size: 14px; line-height: 1.2; letter-spacing: -.01em }
     .branch { margin: 0 }
     .branch > a { display: inline-block; padding: 1px 0 }
     .branch > a { color: #949088; transition: color .2s }
     .branch > a:hover, .branch.here > a { color: #1a1a1a }
-    .kids { list-style: none; margin: 4px 0 8px 1px; padding: 0 0 0 12px; border-left: 1px solid #00000022; display: none }
+    .kids { order: 1; flex-basis: 100%; list-style: none; margin: 14px 0 0 1px; padding: 0 0 0 12px; border-left: 1px solid #00000022; display: none }
     body.reading .branch.here .kids { display: block; animation: show .3s ease }
     .kids a { display: block; font-size: 13px; color: #6b6154; padding: 1px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s }
     .kids a:hover { color: #3a3833 }
@@ -95,8 +94,7 @@
     @media (max-width: 860px) {
       .side { position: sticky; top: 0; inset: auto 0 auto 0; width: auto; padding: 10px 18px; border-radius: 0; box-shadow: 0 1px 0 #0000000f; overflow: visible; z-index: 5 }
       .dir { display: flex; align-items: center; gap: 16px }
-      .home-link, .dir .name { margin: 0 }
-      .dir .name { margin-right: auto }
+      .dir { margin: 0 }
       .dir .kids, .side .birds { display: none !important }
       .m-foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid #0000000f }
       .m-foot .bio { border: 0; padding: 0 }
@@ -110,9 +108,9 @@
   <aside class="side">
     <nav class="dir" aria-label="directory">
       <a class="home-link" href="#home" aria-label="home"><span class="morph-mini-stage"><pre class="morph-art" id="morph-art"></pre></span></a>
-      <a class="name" href="#home">muhib waqar</a>
       <div class="branch" data-tab="writing"><a href="#writing">writing</a><ul class="kids"></ul></div>
       <div class="branch" data-tab="projects"><a href="#projects">projects</a><ul class="kids"></ul></div>
+      <div class="branch" data-tab="community"><a href="#community">community</a><ul class="kids"></ul></div>
     </nav>
 
 
@@ -142,6 +140,7 @@
     </section>
     <section data-tab="writing"><ul class="rows"></ul><img class="stage" src="/tree.png" alt="" /></section>
     <section data-tab="projects"><ul class="rows"></ul><img class="stage" src="/rings.png" alt="" /></section>
+    <section data-tab="community"><ul class="rows"></ul></section>
     <footer class="m-foot" hidden></footer>
   </main>
 

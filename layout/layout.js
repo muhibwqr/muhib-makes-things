@@ -16,7 +16,10 @@ const PROJECTS = [
   { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/work/scrollify/" },
   { slug: "triageo", title: "triageo", when: "sep 2025", href: "/work/triageo/" },
 ];
-const LISTS = { writing: WRITING, projects: PROJECTS };
+const COMMUNITY = [
+  { slug: "pillars", title: "pillars", note: "third spaces", when: "now", href: "https://pillars.network" },
+];
+const LISTS = { writing: WRITING, projects: PROJECTS, community: COMMUNITY };
 const isExternal = (href) => !href.startsWith("/");
 
 const sections = [...document.querySelectorAll("main section")];
