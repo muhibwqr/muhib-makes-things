@@ -62,9 +62,8 @@
     .sq-ic.is-copied { color: #1f8a4c }
     .signature { height: 26px; opacity: .8 }
 
-    main { margin-left: 330px; padding: 34px 48px 80px; max-width: 960px }
-    section { display: none; max-width: 550px }
-    section[data-tab="projects"] { max-width: 640px }
+    main { margin-left: 330px; padding: 34px 48px 80px }
+    section { display: none; width: min(620px, 100%); margin-inline: auto }
     section.here { display: block }
     @supports not (view-transition-name: none) { section.here { animation: show .35s ease } }
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.22,1,.36,1) }
@@ -89,7 +88,7 @@
       section.enter :is(.rows li, .stage) { animation: none }
     }
     section[data-tab="home"] { padding-top: 32px }
-    section[data-tab="community"] { max-width: none; margin: -34px -48px -80px }
+    section[data-tab="community"] { width: auto; margin: -34px -48px -80px }
     #community-frame { display: block; width: 100%; height: 100vh; border: 0 }
     main:has(section[data-tab="community"].here) { max-width: none }
     @keyframes show { from { opacity: 0; transform: translateY(4px) } }
@@ -127,6 +126,8 @@
       .win .glass::before { transition: background .35s }
       .win:is(:hover, :focus-visible) .glass::before { background: linear-gradient(180deg, #05060a40, #05060ad9) }
       .win:is(:hover, :focus-visible) .txt { text-shadow: 0 1px 10px #000c }
+      .cards li.rowish .row > a { flex-wrap: nowrap; min-width: 0 }
+      .cards li.rowish .row .desc { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
       .cards li.rowish .row .desc { opacity: 0; transform: translateX(-4px); transition: opacity .25s, transform .35s cubic-bezier(.22,1,.36,1) }
       .cards li.rowish:is(:hover, :focus-within) .row .desc { opacity: 1; transform: none }
     }
