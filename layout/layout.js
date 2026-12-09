@@ -9,11 +9,11 @@ const PROJECTS = [
   { slug: "gpt2-latex", media: "/gpt2/compiles.mp4", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "gpt-2 running in a pdf compiler" },
   { slug: "zown", media: "/zown/zoro.mp4", title: "zown", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a real estate agent in your texts" },
   { slug: "imit8", media: "/imit8-demo.m4v", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent that runs my tasks on schedule" },
-  { slug: "incinerator", media: "/incinerator-app.jpg", noPill: true, title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit for heavy + duplicate files" },
-  { slug: "duaos", media: "/duaos-banner.jpg", title: "duaos", when: "mar 2026", href: "/work/duaos/", desc: "llm-aided semantic search across religious texts" },
+  { slug: "incinerator", media: "/incinerator-app.jpg", title: "incinerator", when: "may 2026", href: "https://github.com/muhibwqr/incinerator", desc: "a firepit for heavy + duplicate files" },
+  { slug: "duaos", media: "/duaos-banner.jpg", title: "duaos", when: "mar 2026", href: "https://duaos.com", desc: "llm-aided semantic search across religious texts" },
   { slug: "goosetype", media: "/goosetype-demo.m4v", title: "goosetype", when: "jan 2026", href: "/layout/reel.html?p=goosetype", desc: "monkeytype for uni students. 10k tests in two weeks" },
-  { slug: "scrollify", media: "/scrollify-snow.jpg", title: "scrollify", when: "dec 2025", href: "/layout/reel.html?p=scrollify", desc: "calls someone when you're doomscrolling" },
-  { slug: "triageo", media: "/triageo-dash.jpg", title: "triageo", when: "sep 2025", href: "/work/triageo/", desc: "watches your siem and suggests fixes" },
+  { slug: "scrollify", media: "/scrollify-snow.jpg", title: "scrollify", when: "dec 2025", href: "/layout/reel.html?p=scrollify", desc: "calls someone when you're being productive" },
+  { slug: "triageo", media: "/triageo-dash.jpg", title: "triageo", when: "sep 2025", href: "https://github.com/muhibwqr/triageo", desc: "watches your siem and suggests fixes" },
 ];
 const LISTS = { writing: WRITING, projects: PROJECTS };
 const isExternal = (href) => !href.startsWith("/");
@@ -28,7 +28,7 @@ const linkAttrs = (tab, it) => isExternal(it.href)
   : `href="#${tab}/${it.slug}"`;
 
 const isVideo = (src) => /\.(mp4|m4v)$/.test(src);
-const pill = (href) => isExternal(href) ? "visit ↗" : href.includes("reel") ? "watch →" : "writeup →";
+const pill = (href) => href.includes("github.com") ? "github ↗" : isExternal(href) ? "visit ↗" : href.includes("reel") ? "watch →" : "writeup →";
 const card = (tab, it, i) => `
     <li data-slug="${it.slug}" style="--i:${i}">
       <a class="win" ${linkAttrs(tab, it)}>
