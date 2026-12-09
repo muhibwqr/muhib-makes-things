@@ -21,16 +21,6 @@
       "permanent": false
     },
     {
-      "source": "/projects",
-      "destination": "/#projects",
-      "permanent": false
-    },
-    {
-      "source": "/projects/",
-      "destination": "/#projects",
-      "permanent": false
-    },
-    {
       "source": "/about",
       "destination": "/my-purpose/",
       "permanent": true
@@ -42,12 +32,12 @@
     },
     {
       "source": "/work",
-      "destination": "/#projects",
+      "destination": "/projects",
       "permanent": true
     },
     {
       "source": "/work/",
-      "destination": "/#projects",
+      "destination": "/projects",
       "permanent": true
     },
     {
@@ -72,22 +62,22 @@
     },
     {
       "source": "/work/nanovsm",
-      "destination": "/#projects",
+      "destination": "/projects",
       "permanent": true
     },
     {
       "source": "/work/nanovsm/",
-      "destination": "/#projects",
+      "destination": "/projects",
       "permanent": true
     },
     {
       "source": "/work/shepherd",
-      "destination": "/#projects",
+      "destination": "/projects",
       "permanent": true
     },
     {
       "source": "/work/shepherd/",
-      "destination": "/#projects",
+      "destination": "/projects",
       "permanent": true
     }
   ],
@@ -99,6 +89,18 @@
     {
       "source": "/resume/",
       "destination": "/resume.pdf"
+    },
+    {
+      "source": "/:tab(writing|projects|community)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:tab(writing|projects|community)/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:tab(writing|projects)/:slug",
+      "destination": "/index.html"
     }
   ],
   "headers": [

@@ -16,7 +16,6 @@ const pages = [
   ...html("stills"),
   ...html("timeline"),
   ...html("my-purpose"),
-  ...html("projects"),
   ...html("layout"),
   ...html("community"),
   ...html("books"),

@@ -3,7 +3,7 @@ const WRITING = [
   { slug: "first-year-at-waterloo", title: "my first year at waterloo, ummahhacks", when: "oct 2026", href: "/writing/first-year-at-waterloo.html" },
   { slug: "zown", title: "applied ai engineering, zown", when: "sep 2026", href: "/writing/zown.html" },
   { slug: "backpropagation", title: "backpropagation, ambition, and injustice", when: "aug 2026", href: "/writing/backpropagation-ambition-and-injustice.html" },
-  { slug: "attention", title: "attention is all you need", note: "interactive", when: "jun 2026", href: "/writing/attention/" },
+  { slug: "attention-is-all-you-need", title: "attention is all you need", note: "interactive", when: "jun 2026", href: "/writing/attention/" },
 ];
 const PROJECTS = [
   { slug: "long-horizon-harnesses", media: "/photos/goldfish.mp4", fish: true, title: "long horizon harnesses", when: "nov 2026", href: "/writing/long-horizon-harnesses.html", desc: "keeping an agent's promise true for months" },
@@ -26,7 +26,7 @@ const communityFrame = document.getElementById("community-frame");
 
 const linkAttrs = (tab, it) => isExternal(it.href)
   ? `href="${it.href}" target="_blank" rel="noopener"`
-  : `href="#${tab}/${it.slug}"`;
+  : `href="/${tab}/${it.slug}"`;
 
 const isVideo = (src) => /\.(mp4|m4v)$/.test(src);
 const media = (it) => it.fish
@@ -52,9 +52,9 @@ for (const [tab, list] of Object.entries(LISTS)) {
     `<li><a data-slug="${it.slug}" ${linkAttrs(tab, it)}>${it.title}</a></li>`).join("");
 }
 
-// hash is "#tab" or "#tab/slug"
+// path is "/tab" or "/tab/slug"
 const route = () => {
-  const [tab, slug] = location.hash.slice(1).split("/");
+  const [tab, slug] = location.pathname.split("/").filter(Boolean);
   if (tab === "community") return { tab };
   if (!LISTS[tab]) return { tab: "home" };
   return { tab, item: LISTS[tab].find((it) => it.slug === slug && !isExternal(it.href)) };
@@ -67,7 +67,7 @@ const show = () => {
   document.querySelectorAll(".kids a").forEach((a) => a.classList.toggle("open", !!item && a.closest(".branch").dataset.tab === tab && a.dataset.slug === item.slug));
   document.body.classList.toggle("reading", !!item);
   document.body.dataset.tab = tab;
-  if (tab === "community" && !communityFrame.src) communityFrame.src = "/community/";
+  if (tab === "community" && !communityFrame.src) communityFrame.src = "/community/wheel.html";
   if (!item) return;
   if (frame.dataset.page !== item.href) {
     frame.dataset.page = item.href;
@@ -83,6 +83,10 @@ const loadPiece = (href) => new Promise((resolve) => {
   frame.addEventListener("load", done, { once: true });
   frame.src = href;
 });
+// old "#tab/slug" links move to the matching path
+if (/^#(home|writing|projects|community)/.test(location.hash)) {
+  history.replaceState(null, "", location.hash === "#home" ? "/" : `/${location.hash.slice(1)}`);
+}
 let navId = 0;
 let lastTab = route().tab;
 const VT_KINDS = ["vt-open", "vt-close", "vt-switch"];
@@ -137,7 +141,16 @@ const navigate = async () => {
   root.classList.add(kind);
   document.startViewTransition(update).finished.finally(() => root.classList.remove(kind));
 };
-addEventListener("hashchange", navigate);
+const go = (path) => { history.pushState(null, "", path); navigate(); };
+const isRoute = (a) => a.origin === location.origin && !a.target
+  && /^\/((writing|projects|community)(\/[\w-]+)?)?\/?$/.test(a.pathname);
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !isRoute(a)) return;
+  e.preventDefault();
+  if (a.pathname.replace(/\/$/, "") !== location.pathname.replace(/\/$/, "")) go(a.pathname);
+});
+addEventListener("popstate", navigate);
 
 // community sits on the layout's background, in its font, without its own nav
 const EMBED_CSS = `header.masthead,body>nav,.wfmt-top,.wfmt-index,.wfmt-side,body>.bar,footer>.cta{display:none!important}
@@ -202,7 +215,7 @@ communityFrame.addEventListener("load", () => {
 });
 communityFrame.addEventListener("load", stripChrome("html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}.content.post{border-top:0!important}.wheel-chip:not(.wheel-chip-link),.collage-stats{display:none!important}@media(min-width:721px){.wheel-section{--h:min(72vh,calc(78vw - 346px));height:var(--h)!important;margin-top:max(24px,calc((100vh - var(--h))/2 - 24px))!important}.wheel,.wheel-label{left:calc(66% - 135px)!important}.wheel-title{left:5%!important;max-width:27%!important;font-size:clamp(22px,2.6vw,34px)!important;line-height:1.2}.wheel-index{position:fixed!important;top:62px!important;right:48px!important}}@media(min-width:721px) and (max-width:999px){.wheel-section{--h:min(72vh,calc(114vw - 330px))}.wheel,.wheel-label{left:calc(50% - 120px)!important}.wheel-title{left:auto!important;right:24px;top:auto;bottom:calc(14% + 40px);transform:none;max-width:42%!important;text-align:right;font-size:22px!important}}@media(max-width:720px){.wheel-section{height:min(calc(100vh - 150px),calc(114vw - 40px))!important;margin-top:max(24px,calc(50vh - 57vw - 60px))!important}.wheel-title{top:auto!important;bottom:14px;transform:translateX(-50%)!important}}"));
 
-const closeReader = () => { location.hash = route().tab; };
+const closeReader = () => go(route().tab === "home" ? "/" : `/${route().tab}`);
 addEventListener("keydown", (e) => { if (e.key === "Escape" && route().item) closeReader(); });
 
 // hovering a row fades the others
