@@ -19,7 +19,7 @@ const PROJECTS = [
 const LISTS = { writing: WRITING, projects: PROJECTS };
 
 const EVENTS = [
-  { name: "ummahhacks 26", when: "jan 24", url: "https://luma.com/otrho3gh", poster: "/events/ummahhacks.webp", recap: "/events/thumbs/ummahhacks-community.mp4" },
+  { name: "ummahhacks 26", when: "jan 24", url: "https://luma.com/otrho3gh", poster: "/events/ummahhacks.webp", recap: "/events/thumbs/ummahhacks-community.mp4", focus: "50% 0%" },
   { name: "using ai without losing direction", when: "may 21", url: "https://luma.com/o0przvpl", poster: "/events/using-ai.webp", recap: "/events/thumbs/using-ai-community.mp4" },
   { name: "maghrib & majlis", when: "jun 2", url: "https://luma.com/ogrdj5uw", poster: "/events/maghrib-majlis.webp", recap: "/events/thumbs/maghrib-majlis-group.jpg" },
   { name: "how to build a personal brand with intention & impact", when: "jul 4", url: "https://luma.com/qdbafeld", poster: "/events/personal-brand.webp", recap: "/events/thumbs/personal-brand-community.jpg" },
@@ -69,7 +69,7 @@ document.querySelector('section[data-tab="community"] .cards').innerHTML = EVENT
     </li>` : `
     <li style="--i:${i}">
       <a class="evl" href="${e.url}" target="_blank" rel="noopener" aria-label="${e.name} on luma">
-        <span class="win ev">${isVideo(e.recap) ? `<video src="${e.recap}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${e.recap}" alt="" loading="lazy" decoding="async" />`}</span>
+        <span class="win ev">${isVideo(e.recap) ? `<video src="${e.recap}"${e.focus ? ` style="object-position:${e.focus};transform-origin:${e.focus}"` : ""} autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${e.recap}" alt="" loading="lazy" decoding="async" />`}</span>
         <span class="ecap"><span class="t">${e.name}</span><span class="when">${e.when}</span></span>
       </a>
     </li>`).join("") + `
