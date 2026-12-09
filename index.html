@@ -76,10 +76,12 @@
     html.vt-close::view-transition-old(root) { z-index: 1; animation: vt-shrink .5s cubic-bezier(.7,0,.25,1) both }
     @keyframes vt-grow { from { clip-path: circle(0 at var(--vx, 50%) var(--vy, 50%)) } to { clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 50%)) } }
     @keyframes vt-shrink { from { clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 50%)) } to { clip-path: circle(0 at var(--vx, 50%) var(--vy, 50%)) } }
-    html.vt-switch::view-transition-old(root) { animation: vt-blur-out .22s ease-in both }
-    html.vt-switch::view-transition-new(root) { animation: vt-blur-in .5s cubic-bezier(.22,1,.36,1) .08s both }
-    @keyframes vt-blur-out { to { opacity: 0; filter: blur(6px) } }
-    @keyframes vt-blur-in { from { opacity: 0; filter: blur(10px); transform: scale(.985) } }
+    html.vt-switch :is(body:not(.reading) section.here, body.reading .reader) { view-transition-name: page }
+    html.vt-switch::view-transition-old(root), html.vt-switch::view-transition-new(root), ::view-transition-group(page) { animation: none }
+    ::view-transition-old(page) { animation: vt-out .18s ease-in both }
+    ::view-transition-new(page) { animation: vt-in .42s cubic-bezier(.22,1,.36,1) .06s both }
+    @keyframes vt-out { to { opacity: 0 } }
+    @keyframes vt-in { from { opacity: 0; transform: translateY(6px) } }
     section.enter .rows li { animation: row-in .5s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 40ms + 120ms) both }
     section.enter .stage { animation: row-in .7s cubic-bezier(.22,1,.36,1) .35s both }
     @keyframes row-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px) } }
@@ -179,6 +181,12 @@
       main { position: fixed; inset: 14px 14px 14px 314px; margin: 0; overflow-y: auto; background: #f3f2ee; border-radius: 0 14px 14px 0; scrollbar-width: thin; scrollbar-color: #0000001f transparent }
       body:not(.reading) .side { box-shadow: 1px 0 0 #00000012; background: #e7ebe1 }
       section:is([data-tab="writing"], [data-tab="projects"], [data-tab="community"]).here { min-height: calc(100vh - 142px) }
+      .side .birds { aspect-ratio: 720 / 630; object-fit: cover; object-position: top; box-sizing: content-box }
+      body.reading .side { top: 14px; right: 14px; left: 14px; border-radius: 14px 14px 0 0 }
+      body.reading .reader { inset: 60px 14px 14px 14px; border-radius: 0 0 14px 14px }
+      body.reading.dark-piece .side { box-shadow: 0 0 0 1px #ffffff1a }
+      body.reading.dark-piece .reader { box-shadow: 0 0 0 1px #ffffff1a }
+      html:has(body.reading.dark-piece), body.reading.dark-piece { background: #0b0b0c }
     }
     @media (max-width: 860px) {
       .cards, .cards.events { grid-template-columns: 1fr; gap: 14px }

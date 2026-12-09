@@ -25,7 +25,6 @@ const EVENTS = [
   { name: "how to build a personal brand with intention & impact", when: "jul 4", url: "https://luma.com/qdbafeld", poster: "/events/personal-brand.webp", recap: "/events/thumbs/personal-brand-community.jpg" },
   { name: "brothers' charity basketball run", when: "jul 16", url: "https://luma.com/nc129qcx", poster: "/events/charity-basketball.webp" },
   { name: "how can muslims build the systems society needs?", when: "aug 5", url: "https://luma.com/jgfwskfl", poster: "/events/systems-society.webp" },
-  { name: "brothers' basketball run", when: "aug 26", url: "https://luma.com/z74klokb", poster: "/events/basketball-run.webp" },
   { name: "reframing your perception of time", when: "sep 8", url: "https://luma.com/lg8m6jdc", poster: "/events/reframing-time.webp" },
 ];
 const isExternal = (href) => !href.startsWith("/");
