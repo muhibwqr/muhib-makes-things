@@ -1,0 +1,211 @@
+import { DIAGRAMS } from "./diagrams.js";
+
+const WRITING = [
+  { slug: "long-horizon-harnesses", title: "how to create long horizon harnesses", when: "nov 2026", href: "/writing/long-horizon-harnesses.html", media: "/photos/goldfish.mp4" },
+  { slug: "first-year-at-waterloo", title: "my first year at waterloo, ummahhacks", when: "oct 2026", href: "/writing/first-year-at-waterloo.html", media: "/events/ummahhacks/recap.mp4" },
+  { slug: "zown", title: "applied ai engineering, zown", when: "sep 2026", href: "/writing/zown.html", media: "/zown-rent-rewards.mp4" },
+  { slug: "backpropagation", title: "backpropagation, ambition, and injustice", when: "aug 2026", href: "/writing/backpropagation-ambition-and-injustice.html" },
+  { slug: "attention", title: "attention is all you need", note: "interactive", when: "jun 2026", href: "/writing/attention/", media: "/spider-web.mp4" },
+];
+const PROJECTS = [
+  { slug: "long-horizon-harnesses", title: "long horizon harnesses", when: "nov 2026", href: "/writing/long-horizon-harnesses.html", art: "harness" },
+  { slug: "gpt2-latex", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", art: "gpt2" },
+  { slug: "zown", title: "zown", note: "applied ai", when: "sep 2026", href: "/writing/zown.html", art: "zown" },
+  { slug: "imit8", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", art: "imit8" },
+  { slug: "incinerator", title: "incinerator", when: "may 2026", href: "/work/incinerator/", art: "incinerator" },
+  { slug: "duaos", title: "duaos", when: "mar 2026", href: "/work/duaos/", art: "duaos" },
+  { slug: "goosetype", title: "goosetype", when: "jan 2026", href: "/work/goosetype/", art: "goosetype" },
+  { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/work/scrollify/", art: "scrollify" },
+  { slug: "triageo", title: "triageo", when: "sep 2025", href: "/work/triageo/", art: "triageo" },
+];
+const LISTS = { writing: WRITING, projects: PROJECTS };
+const isExternal = (href) => !href.startsWith("/");
+
+const sections = [...document.querySelectorAll("main section")];
+const branches = [...document.querySelectorAll(".branch")];
+const title = document.getElementById("title");
+const frame = document.getElementById("reader-frame");
+const full = document.getElementById("reader-full");
+const crumb = document.getElementById("crumb");
+
+const linkAttrs = (tab, it) => isExternal(it.href)
+  ? `href="${it.href}" target="_blank" rel="noopener"`
+  : `href="#${tab}/${it.slug}"`;
+
+for (const [tab, list] of Object.entries(LISTS)) {
+  document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it) => `
+    <li data-slug="${it.slug}"${it.media ? ` data-media="${it.media}"` : ""}${it.art ? ` data-art="${it.art}"` : ""}>
+      <div class="row"><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}</a><span class="when">${it.when}</span></div>
+      ${it.media || it.art ? `<div class="drop"><div></div></div>` : ""}
+    </li>`).join("");
+  document.querySelector(`.branch[data-tab="${tab}"] .kids`).innerHTML = list.map((it) =>
+    `<li><a data-slug="${it.slug}" ${linkAttrs(tab, it)}>${it.title}</a></li>`).join("");
+}
+
+// hash is "#tab" or "#tab/slug"
+const route = () => {
+  const [tab, slug] = location.hash.slice(1).split("/");
+  if (!LISTS[tab]) return { tab: "home" };
+  return { tab, item: LISTS[tab].find((it) => it.slug === slug && !isExternal(it.href)) };
+};
+
+const show = () => {
+  const { tab, item } = route();
+  sections.forEach((s) => {
+    const on = s.dataset.tab === tab;
+    s.classList.toggle("here", on);
+    if (on) title.textContent = s.dataset.title;
+  });
+  branches.forEach((b) => b.classList.toggle("here", b.dataset.tab === tab));
+  document.querySelectorAll(".kids a").forEach((a) => a.classList.toggle("open", !!item && a.closest(".branch").dataset.tab === tab && a.dataset.slug === item.slug));
+  document.body.classList.toggle("reading", !!item);
+  closePreview();
+  if (!item) return;
+  crumb.innerHTML = `${tab} / <b>${item.title}</b>`;
+  full.href = item.href;
+  if (frame.dataset.page !== item.href) {
+    frame.dataset.page = item.href;
+    frame.src = item.href;
+  }
+};
+addEventListener("hashchange", show);
+
+// pages in the reader drop the site-wide dark test and their own nav
+frame.addEventListener("load", () => {
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  doc.querySelectorAll("style").forEach((st) => st.textContent.includes("site-wide background test") && st.remove());
+  const st = doc.createElement("style");
+  st.textContent = "header.masthead,body>nav,.wfmt-top{display:none!important}";
+  doc.head.appendChild(st);
+});
+
+const closeReader = () => { location.hash = route().tab; };
+document.getElementById("reader-close").addEventListener("click", (e) => { e.preventDefault(); closeReader(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && route().item) closeReader(); });
+
+// hover preview: opens under the title; videos as gold pixels, projects as ascii diagrams
+const cv = document.createElement("canvas");
+const ctx = cv.getContext("2d");
+const sc = document.createElement("canvas");
+const sx = sc.getContext("2d", { willReadFrequently: true });
+const vid = document.getElementById("pix-video");
+const img = new Image();
+const CELL = 5, DOT = 3.8;
+let active = null, box = null, raf = 0, started = 0, diagram = null, src = null;
+
+const fit = () => {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = r.width * dpr;
+  cv.height = r.height * dpr;
+  sc.width = Math.ceil(r.width / CELL);
+  sc.height = Math.ceil(r.height / CELL);
+  box = { w: r.width, h: r.height, dpr };
+};
+
+const sampleLuma = (cols, rows) => {
+  const vw = src.videoWidth || src.naturalWidth, vh = src.videoHeight || src.naturalHeight;
+  const k = Math.max(cols / vw, rows / vh), cw = cols / k, ch = rows / k;
+  sx.drawImage(src, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, cols, rows);
+  const px = sx.getImageData(0, 0, cols, rows).data;
+  const L = new Float32Array(cols * rows);
+  let lo = 1, hi = 0;
+  for (let i = 0; i < L.length; i++) {
+    const v = (0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2]) / 255;
+    L[i] = v; lo = Math.min(lo, v); hi = Math.max(hi, v);
+  }
+  return L.map((v) => Math.pow(Math.max(0, (v - lo) / Math.max(hi - lo, 1e-3)), 1.6));
+};
+
+const drawPixels = () => {
+  const { w, h } = box, cols = sc.width, rows = sc.height;
+  ctx.fillStyle = "#1e1e20";
+  ctx.fillRect(0, 0, w, h);
+  const ready = src === vid ? vid.readyState >= 2 : img.complete && img.naturalWidth;
+  const A = ready ? sampleLuma(cols, rows) : null;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    ctx.fillStyle = "rgba(255,255,255,0.07)";
+    ctx.fillRect(c * CELL, r * CELL, DOT, DOT);
+    if (!A) continue;
+    const a = A[r * cols + c];
+    ctx.fillStyle = `rgba(255,${(150 + 70 * a) | 0},${(40 + 60 * a * a) | 0},${(a * 0.98).toFixed(3)})`;
+    ctx.fillRect(c * CELL, r * CELL, DOT, DOT);
+  }
+};
+
+const FLOW = /[─│▶◀▼▲┌┐└┘├┤┬┴┼]/;
+const NOISE = ".:-=+*#";
+const noiseAt = (x, y) => ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1;
+
+const drawDiagram = (t) => {
+  const { w, h } = box, { cells, cols, rows, accent } = diagram;
+  ctx.fillStyle = "#faf9f5";
+  ctx.fillRect(0, 0, w, h);
+  const fs = Math.min(11, (w - 28) / (cols * 0.6), (h - 24) / (rows * 1.35));
+  ctx.font = `${fs}px ui-monospace, Menlo, "DejaVu Sans Mono", monospace`;
+  ctx.textBaseline = "top";
+  const cw = fs * 0.6, lh = fs * 1.35;
+  const x0 = (w - cols * cw) / 2, y0 = (h - rows * lh) / 2;
+  for (const { x, y, ch, hot } of cells) {
+    const reveal = x * 9 + y * 14 + noiseAt(x, y) * 260;
+    if (t < reveal - 160) continue;
+    let glyph = ch, color = hot ? accent : "#2b2a27";
+    if (t < reveal) {
+      glyph = NOISE[(Math.random() * NOISE.length) | 0];
+      color = "#c4c0b6";
+    } else if (FLOW.test(ch)) {
+      const wave = (((x + y * 2 - t / 45) % 30) + 30) % 30;
+      color = wave < 3 ? accent : "#8f8b82";
+    }
+    ctx.fillStyle = color;
+    ctx.fillText(glyph, x0 + x * cw, y0 + y * lh);
+  }
+};
+
+const frameLoop = (now) => {
+  raf = 0;
+  if (!active) return;
+  ctx.setTransform(box.dpr, 0, 0, box.dpr, 0, 0);
+  if (diagram) drawDiagram(now - started);
+  else drawPixels();
+  raf = requestAnimationFrame(frameLoop);
+};
+
+const closePreview = () => {
+  if (!active) return;
+  active.classList.remove("on");
+  active = null;
+  vid.pause();
+};
+
+const openPreview = (li) => {
+  if (active === li) return;
+  closePreview();
+  active = li;
+  diagram = li.dataset.art ? DIAGRAMS[li.dataset.art] : null;
+  cv.className = diagram ? "art" : "px";
+  if (!diagram && /\.(mp4|m4v)$/.test(li.dataset.media)) {
+    if (!vid.src.endsWith(li.dataset.media)) vid.src = li.dataset.media;
+    vid.play().catch(() => {});
+    src = vid;
+  } else if (!diagram) {
+    if (!img.src.endsWith(li.dataset.media)) img.src = li.dataset.media;
+    src = img;
+  }
+  li.querySelector(".drop > div").appendChild(cv);
+  li.classList.add("on");
+  fit();
+  started = performance.now();
+  if (!raf) raf = requestAnimationFrame(frameLoop);
+};
+
+// small hover intent so rows don't jump while the pointer passes over them
+let timer = 0;
+const later = (fn) => { clearTimeout(timer); timer = setTimeout(fn, 110); };
+document.querySelectorAll(".rows").forEach((list) => {
+  list.querySelectorAll("li").forEach((li) => li.addEventListener("mouseenter", () =>
+    later(() => (li.querySelector(".drop") ? openPreview(li) : closePreview()))));
+  list.addEventListener("mouseleave", () => later(closePreview));
+});
+
+show();

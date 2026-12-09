@@ -16,16 +16,22 @@
     .dim { color: #949088 }
 
     .side { position: fixed; top: 14px; bottom: 14px; left: 14px; width: 300px; padding: 20px 18px; display: flex; flex-direction: column; background: #eeece7; border-radius: 0 0 0 18px; box-shadow: 0 1px 3px #0000000f, 1px 0 0 #00000008; overflow-y: auto }
-    .side nav { display: flex; flex-direction: column; align-items: flex-start; gap: 2px }
-    .side nav a { color: #949088; transition: color .2s }
-    .side nav a:hover, .side nav a.here { color: #1a1a1a }
-    .home-link { display: block; margin: 0 0 6px; line-height: 0; opacity: .7; transition: opacity .2s }
-    .home-link:hover, .home-link.here { opacity: 1 }
+    .home-link { display: block; margin: 0 0 18px; line-height: 0; opacity: .7; transition: opacity .2s; width: max-content }
+    .home-link:hover { opacity: 1 }
     .morph-art { margin: 0; font-family: ui-monospace, Menlo, Monaco, monospace; font-size: 3.2px; line-height: 1; white-space: pre; color: #1a1a1a }
 
-    .who { margin: 56px 0 44px }
-    .who b { display: block; font-weight: 500; font-size: 17px; letter-spacing: -.01em }
-    .bio { color: #3a3833 }
+    .dir .name { display: block; font-weight: 500; font-size: 17px; letter-spacing: -.01em; margin-bottom: 4px }
+    .branch { margin-left: 22px }
+    .branch > a { color: #949088; transition: color .2s }
+    .branch > a:hover, .branch.here > a { color: #1a1a1a }
+    .kids { list-style: none; margin: 4px 0 8px 2px; padding: 0 0 0 12px; border-left: 1px solid #0000001a; display: none }
+    body.reading .branch.here .kids { display: block; animation: show .3s ease }
+    .kids a { display: block; font-size: 13px; color: #aaa69e; padding: 1px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s }
+    .kids a:hover { color: #3a3833 }
+    .kids a.open { color: #1a1a1a }
+
+    .bio { margin-top: 48px; color: #3a3833 }
+    body.reading .bio { display: none }
     .bio a { text-decoration: underline; text-decoration-color: #bdb9b0; text-underline-offset: 2px; transition: text-decoration-color .2s }
     .bio a:hover { text-decoration-color: #1a1a1a }
     .side-foot { margin-top: auto; padding-top: 2rem; display: flex; align-items: flex-end; justify-content: space-between }
@@ -44,57 +50,54 @@
     section { display: none; max-width: 550px }
     section.here { display: block; animation: show .35s ease }
     @keyframes show { from { opacity: 0; transform: translateY(4px) } }
+    body.reading main { visibility: hidden }
 
     .rows { list-style: none; margin: 0; padding: 0 }
-    .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 3px 0 }
-    .rows li > :first-child { color: #3a3833; transition: color .2s }
-    .rows:has(li.on) li:not(.on) > :first-child { color: #aaa69e }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 3px 0 }
+    .row > :first-child { color: #3a3833; transition: color .2s }
+    .rows:has(li.on) li:not(.on) .row > :first-child { color: #aaa69e }
     .rows .note { color: #aaa69e; margin-left: .45em }
     .rows .when { color: #949088; white-space: nowrap; font-variant-numeric: tabular-nums }
-    .pop { position: fixed; left: 0; top: 0; width: 320px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #1e1e20; box-shadow: 0 10px 30px #0000001f, 0 1px 3px #00000014; opacity: 0; transform: translateY(4px) scale(.97); transform-origin: left center; transition: opacity .18s ease, transform .25s cubic-bezier(.22,1,.36,1), top .25s cubic-bezier(.22,1,.36,1); pointer-events: none; z-index: 20 }
-    .pop.in { opacity: 1; transform: none }
-    .pop canvas { display: block; width: 100%; height: 100% }
+    .drop { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(.22,1,.36,1), opacity .25s ease }
+    li.on .drop { grid-template-rows: 1fr; opacity: 1 }
+    .drop > div { overflow: hidden }
+    .drop canvas { display: block; width: 360px; max-width: 100%; aspect-ratio: 16 / 9; margin: 8px 0 14px; border-radius: 5px }
+    .drop canvas.px { background: #1e1e20 }
+    .drop canvas.art { background: #faf9f5; box-shadow: inset 0 0 0 1px #0000000d }
     .pix-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
-    .rows li a { cursor: pointer }
-    .rows li.open > :first-child { color: #1a1a1a }
 
-    .reader { position: fixed; top: 14px; right: 14px; bottom: 14px; left: 0; display: none; flex-direction: column; background: #fdfdfc; border-radius: 0 0 18px 0; box-shadow: 0 1px 3px #0000000f, -1px 0 0 #00000008; overflow: hidden; z-index: 10 }
+    .reader { position: fixed; top: 14px; right: 14px; bottom: 14px; left: 330px; display: none; flex-direction: column; background: #fdfdfc; border-radius: 0 0 18px 0; box-shadow: 0 1px 3px #0000000f; overflow: hidden; z-index: 10 }
     body.reading .reader { display: flex; animation: slide .35s cubic-bezier(.22,1,.36,1) }
     @keyframes slide { from { opacity: 0; transform: translateX(16px) } }
-    .reader-bar { display: flex; justify-content: flex-end; gap: 14px; padding: 10px 16px; font-size: 13px; color: #949088; border-bottom: 1px solid #00000010 }
+    .reader-bar { display: flex; gap: 14px; padding: 10px 16px; font-size: 13px; color: #949088; border-bottom: 1px solid #00000010 }
+    .reader-bar .crumb { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .reader-bar .crumb b { font-weight: 400; color: #1a1a1a }
     .reader-bar a:hover { color: #1a1a1a }
     .reader iframe { flex: 1; width: 100%; border: 0; background: #fff }
-    body.reading main section { max-width: 330px }
-    body.reading .rows .when { display: none }
 
     .home-ascii { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px }
     .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 
     @media (max-width: 860px) {
-      .reader { inset: 0 !important; border-radius: 0 }
-      body.reading main section { max-width: none }
       .side { position: static; width: auto; margin: 12px; border-radius: 0 0 0 16px }
-      .side nav { flex-direction: row; align-items: center; gap: 16px }
-      .who { margin: 28px 0 22px }
+      .bio { margin-top: 28px }
       main { margin: 0; padding: 28px 24px 60px }
       main h1 { margin-bottom: 24px }
+      .reader { inset: 0; border-radius: 0 }
     }
   </style>
 </head>
 <body>
   <aside class="side">
-    <nav aria-label="primary">
+    <nav class="dir" aria-label="directory">
       <a class="home-link" href="#home" aria-label="home"><span class="morph-mini-stage"><pre class="morph-art" id="morph-art"></pre></span></a>
-      <a href="#writing">writing</a>
-      <a href="#projects">projects</a>
+      <a class="name" href="#home">muhib waqar</a>
+      <div class="branch" data-tab="writing"><a href="#writing">writing</a><ul class="kids"></ul></div>
+      <div class="branch" data-tab="projects"><a href="#projects">projects</a><ul class="kids"></ul></div>
     </nav>
 
-    <div class="who">
-      <b>muhib waqar</b>
-      <span class="dim">toronto, 19</span>
-    </div>
-
     <div class="bio">
+      <p class="dim">toronto, 19</p>
       <p>right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo</a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars</a>. i spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown</a>.</p>
       <p>in a previous life, i was homeschooled, moved around a lot, built computers, clothing brands, &amp; social media &amp; automation agencies.</p>
       <p>success to me isn't number, it's a life lived that changes life for others.</p>
@@ -114,42 +117,19 @@
 
   <main>
     <h1 id="title"></h1>
-
     <section data-tab="home" data-title="">
       <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
       <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     </section>
-
-    <section data-tab="writing" data-title="writing">
-      <ul class="rows">
-          <li data-media="/photos/goldfish.mp4"><a href="/writing/long-horizon-harnesses.html">how to create long horizon harnesses</a><span class="when">nov 2026</span></li>
-          <li data-media="/events/ummahhacks/recap.mp4"><a href="/writing/first-year-at-waterloo.html">my first year at waterloo, ummahhacks</a><span class="when">oct 2026</span></li>
-          <li data-media="/zown-rent-rewards.mp4"><a href="/writing/zown.html">applied ai engineering, zown</a><span class="when">sep 2026</span></li>
-          <li><a href="/writing/backpropagation-ambition-and-injustice.html">backpropagation, ambition, and injustice</a><span class="when">aug 2026</span></li>
-          <li data-media="/spider-web.mp4"><a href="/writing/attention/">attention is all you need<span class="note">interactive</span></a><span class="when">jun 2026</span></li>
-        </ul>
-    </section>
-
-    <section data-tab="projects" data-title="projects">
-      <ul class="rows">
-          <li data-media="/photos/goldfish.mp4"><span><a href="/writing/long-horizon-harnesses.html">long horizon harnesses</a></span><span class="when">nov 2026</span></li>
-          <li data-media="/gpt2/compiles.mp4"><span><a href="/writing/gpt2-latex.html">gpt-2 in latex</a></span><span class="when">nov 2026</span></li>
-          <li data-media="/zown/zoro.mp4"><span><a href="/writing/zown.html">zown</a><span class="note">applied ai</span></span><span class="when">sep 2026</span></li>
-          <li data-media="/imit8-demo.m4v"><span><a href="https://github.com/muhibwqr/imit8" target="_blank" rel="noopener">imit8</a></span><span class="when">sep 2026</span></li>
-          <li data-media="/incinerator-app.jpg"><span><a href="/work/incinerator/">incinerator</a></span><span class="when">may 2026</span></li>
-          <li data-media="/duaos-banner.jpg"><span><a href="/work/duaos/">duaos</a></span><span class="when">mar 2026</span></li>
-          <li data-media="/goosetype-demo.m4v"><span><a href="/work/goosetype/">goosetype</a></span><span class="when">jan 2026</span></li>
-          <li data-media="/scrollify-demo.m4v"><span><a href="/work/scrollify/">scrollify</a></span><span class="when">dec 2025</span></li>
-          <li data-media="/triageo-dash.jpg"><span><a href="/work/triageo/">triageo</a></span><span class="when">sep 2025</span></li>
-        </ul>
-    </section>
+    <section data-tab="writing" data-title="writing"><ul class="rows"></ul></section>
+    <section data-tab="projects" data-title="projects"><ul class="rows"></ul></section>
   </main>
 
-  <div class="pop" id="pop" aria-hidden="true"><canvas></canvas></div>
   <video class="pix-src" id="pix-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
 
   <div class="reader" id="reader">
     <div class="reader-bar">
+      <span class="crumb" id="crumb"></span>
       <a id="reader-full" href="#" target="_blank" rel="noopener">open full page ↗</a>
       <a id="reader-close" href="#">close ✕</a>
     </div>
@@ -158,153 +138,6 @@
 
   <script type="module" src="/site.js"></script>
   <script type="module" src="/shade.js"></script>
-  <script type="module">
-    const links = [...document.querySelectorAll(".side nav a")];
-    const sections = [...document.querySelectorAll("main section")];
-    const title = document.getElementById("title");
-    const reader = document.getElementById("reader");
-    const frame = document.getElementById("reader-frame");
-    const full = document.getElementById("reader-full");
-    const main = document.querySelector("main");
-
-    // hash is "#tab" or "#tab:/path/to/page"
-    const route = () => {
-      const [tab, page] = location.hash.slice(1).split(":");
-      return { tab: sections.some((s) => s.dataset.tab === tab) ? tab : "home", page: page || "" };
-    };
-    const show = () => {
-      const { tab, page } = route();
-      sections.forEach((s) => {
-        const on = s.dataset.tab === tab;
-        s.classList.toggle("here", on);
-        if (on) title.textContent = s.dataset.title;
-      });
-      links.forEach((a) => a.classList.toggle("here", a.hash === `#${tab}`));
-      document.querySelectorAll(".rows li").forEach((li) => li.classList.toggle("open", !!page && li.querySelector("a")?.getAttribute("href") === page));
-      document.body.classList.toggle("reading", !!page);
-      if (!page) return;
-      reader.style.left = `${main.getBoundingClientRect().left + 40 + 330 + 40}px`;
-      full.href = page;
-      if (frame.dataset.page !== page) { frame.dataset.page = page; frame.src = page; }
-      hidePop();
-    };
-    addEventListener("hashchange", show);
-    addEventListener("resize", () => document.body.classList.contains("reading") && show());
-
-    // pages in the reader drop the site-wide dark test and their own nav
-    frame.addEventListener("load", () => {
-      const doc = frame.contentDocument;
-      if (!doc) return;
-      doc.querySelectorAll("style").forEach((st) => st.textContent.includes("site-wide background test") && st.remove());
-      const st = doc.createElement("style");
-      st.textContent = "header.masthead,.wfmt-top{display:none!important}";
-      doc.head.appendChild(st);
-    });
-
-    document.querySelectorAll(".rows li a").forEach((a) => {
-      const href = a.getAttribute("href");
-      if (!href.startsWith("/")) return;
-      a.addEventListener("click", (e) => {
-        if (e.metaKey || e.ctrlKey) return;
-        e.preventDefault();
-        location.hash = `${route().tab}:${href}`;
-      });
-    });
-    document.getElementById("reader-close").addEventListener("click", (e) => {
-      e.preventDefault();
-      location.hash = route().tab;
-    });
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && route().page) location.hash = route().tab; });
-
-    // hover: the row's video pops up beside the list, drawn as gold pixels
-    const pop = document.getElementById("pop");
-    const cv = pop.querySelector("canvas");
-    const ctx = cv.getContext("2d");
-    const sc = document.createElement("canvas");
-    const sx = sc.getContext("2d", { willReadFrequently: true });
-    const vid = document.getElementById("pix-video");
-    const img = new Image();
-    const P = 5, C = 3.8;
-    let src = null, raf = 0, shown = false;
-    const fit = () => {
-      const r = pop.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = r.width * dpr; cv.height = r.height * dpr;
-      sc.width = Math.ceil(r.width / P); sc.height = Math.ceil(r.height / P);
-      return { w: r.width, h: r.height, dpr };
-    };
-    let box = null;
-    const draw = () => {
-      raf = 0;
-      if (!shown || !box) return;
-      const ready = src === vid ? vid.readyState >= 2 : img.complete && img.naturalWidth;
-      const { w, h, dpr } = box, cols = sc.width, rows = sc.height;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#1e1e20"; ctx.fillRect(0, 0, w, h);
-      let L = null, lo = 1, hi = 0;
-      if (ready) {
-        const vw = src.videoWidth || src.naturalWidth, vh = src.videoHeight || src.naturalHeight;
-        const k = Math.max(cols / vw, rows / vh), cw = cols / k, ch = rows / k;
-        sx.drawImage(src, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, cols, rows);
-        const px = sx.getImageData(0, 0, cols, rows).data;
-        L = new Float32Array(cols * rows);
-        for (let i = 0; i < L.length; i++) {
-          const x = (0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2]) / 255;
-          L[i] = x; lo = Math.min(lo, x); hi = Math.max(hi, x);
-        }
-      }
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fillRect(c * P, r * P, C, C);
-        if (!L) continue;
-        const a = Math.pow(Math.max(0, (L[r * cols + c] - lo) / Math.max(hi - lo, 1e-3)), 1.6);
-        ctx.fillStyle = `rgba(255,${(150 + 70 * a) | 0},${(40 + 60 * a * a) | 0},${(a * 0.98).toFixed(3)})`;
-        ctx.fillRect(c * P, r * P, C, C);
-      }
-      if (src === vid || !ready) raf = requestAnimationFrame(draw);
-    };
-    const hidePop = () => {
-      shown = false;
-      pop.classList.remove("in");
-      vid.pause();
-    };
-    const showPop = (li) => {
-      if (document.body.classList.contains("reading") || matchMedia("(hover: none)").matches) return;
-      const media = li.dataset.media;
-      if (/\.(mp4|m4v)$/.test(media)) {
-        if (!vid.src.endsWith(media)) vid.src = media;
-        vid.play().catch(() => {});
-        src = vid;
-      } else {
-        if (!img.src.endsWith(media)) img.src = media;
-        src = img;
-      }
-      const list = li.closest(".rows").getBoundingClientRect(), row = li.getBoundingClientRect();
-      const h = pop.offsetHeight;
-      const top = Math.max(14, Math.min(innerHeight - h - 14, row.top + row.height / 2 - h / 2));
-      pop.style.left = `${list.right + 36}px`;
-      pop.style.top = `${top}px`;
-      if (!shown) box = fit();
-      shown = true;
-      pop.classList.add("in");
-      if (!raf) raf = requestAnimationFrame(draw);
-    };
-
-    document.querySelectorAll(".rows").forEach((list) => {
-      const items = [...list.querySelectorAll("li[data-media]")];
-      items.forEach((li) => li.addEventListener("mouseenter", () => {
-        items.forEach((x) => x.classList.toggle("on", x === li));
-        showPop(li);
-      }));
-      list.querySelectorAll("li:not([data-media])").forEach((li) => li.addEventListener("mouseenter", () => {
-        items.forEach((x) => x.classList.remove("on"));
-        hidePop();
-      }));
-      list.addEventListener("mouseleave", () => {
-        items.forEach((x) => x.classList.remove("on"));
-        hidePop();
-      });
-    });
-    addEventListener("scroll", hidePop, { passive: true });
-    show();
-  </script>
+  <script type="module" src="./layout.js"></script>
 </body>
 </html>
