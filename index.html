@@ -88,7 +88,8 @@
       section.enter :is(.rows li, .stage) { animation: none }
     }
     section[data-tab="home"] { padding-top: 32px }
-    .cards.events { grid-template-columns: repeat(2, 1fr) }
+    .cards.events { grid-template-columns: repeat(2, 1fr); gap: 12px }
+    .win.ev { aspect-ratio: 2 / 1 }
     .win.ev > :is(img, video) { filter: sepia(.18) saturate(.82) contrast(1.06) brightness(.96) }
     .win.ev::after { content: ""; position: absolute; inset: -50%; z-index: 2; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .5; mix-blend-mode: overlay; animation: grain .9s steps(6) infinite }
     @keyframes grain { 0% { transform: translate(0, 0) } 20% { transform: translate(-6%, 4%) } 40% { transform: translate(5%, -7%) } 60% { transform: translate(-3%, 8%) } 80% { transform: translate(7%, 2%) } 100% { transform: translate(-5%, -4%) } }
@@ -168,6 +169,7 @@
 
     @media (max-width: 860px) {
       .cards, .cards.events { grid-template-columns: 1fr; gap: 14px }
+      .win.ev { aspect-ratio: 2 / 1 }
       .win .glass { padding: 14px; gap: 12px }
       .win .t { font-size: 15px }
       .win .cap { font-size: 12px; -webkit-line-clamp: 3 }
