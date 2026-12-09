@@ -127,6 +127,8 @@
       .win .glass::before { transition: background .35s }
       .win:is(:hover, :focus-visible) .glass::before { background: linear-gradient(180deg, #05060a40, #05060ad9) }
       .win:is(:hover, :focus-visible) .txt { text-shadow: 0 1px 10px #000c }
+      .cards li.rowish .row .desc { opacity: 0; transform: translateX(-4px); transition: opacity .25s, transform .35s cubic-bezier(.22,1,.36,1) }
+      .cards li.rowish:is(:hover, :focus-within) .row .desc { opacity: 1; transform: none }
     }
     .ctrls { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; gap: 6px; opacity: 0; transition: opacity .2s }
     .cards li:hover .ctrls, .ctrls:focus-within { opacity: 1 }
