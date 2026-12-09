@@ -6,14 +6,15 @@ const WRITING = [
   { slug: "attention", title: "attention is all you need", note: "interactive", when: "jun 2026", href: "/writing/attention/" },
 ];
 const PROJECTS = [
-  { slug: "gpt2-latex", media: "/gpt2/compiles.mp4", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "gpt-2 running in a pdf compiler" },
-  { slug: "zown", media: "/zown/zoro.mp4", title: "zown", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a real estate agent in your texts" },
-  { slug: "imit8", media: "/imit8-demo.m4v", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent that runs my tasks on schedule" },
-  { slug: "incinerator", media: "/incinerator-app.jpg", title: "incinerator", when: "may 2026", href: "https://github.com/muhibwqr/incinerator", desc: "a firepit for heavy + duplicate files" },
-  { slug: "duaos", media: "/duaos-banner.jpg", title: "duaos", when: "mar 2026", href: "https://duaos.com", desc: "llm-aided semantic search across religious texts" },
-  { slug: "goosetype", media: "/goosetype-demo.m4v", title: "goosetype", when: "jan 2026", href: "/layout/reel.html?p=goosetype", desc: "monkeytype for uni students. 10k tests in two weeks" },
-  { slug: "scrollify", media: "/scrollify-snow.jpg", title: "scrollify", when: "dec 2025", href: "/layout/reel.html?p=scrollify", desc: "calls someone when you're being productive" },
-  { slug: "triageo", media: "/triageo-dash.jpg", title: "triageo", when: "sep 2025", href: "https://github.com/muhibwqr/triageo", desc: "watches your siem and suggests fixes" },
+  { slug: "long-horizon-harnesses", media: "/photos/goldfish.mp4", fish: true, title: "long horizon harnesses", when: "nov 2026", href: "/writing/long-horizon-harnesses.html", desc: "keeping an agent's promise true for months" },
+  { slug: "gpt2-latex", media: "/gpt2/compiles.mp4", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "all 124M parameters running inside pdflatex. every compile writes one more word" },
+  { slug: "zown", media: "/zown/zoro.mp4", title: "zown", when: "september 2026", href: "/writing/zown.html", desc: "engineer #5 on the team" },
+  { slug: "imit8", media: "/imit8-demo.m4v", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a jev based computer use tool that reacts based on habits in your routine" },
+  { slug: "duaos", media: "/duaos-banner.jpg", title: "duaos", when: "march 2026", href: "https://duaos.com", desc: "match an intention to scripture by meaning, not keywords." },
+  { slug: "goosetype", media: "/goosetype-demo.m4v", title: "goosetype", when: "jan 2026", href: "/layout/reel.html?p=goosetype", desc: "university typing leaderboards" },
+  { slug: "triageo", title: "triageo", when: "sep 2025", href: "https://github.com/muhibwqr/triageo", desc: "slack based security bot that analyzes siem tools for incidents you can address" },
+  { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/layout/reel.html?p=scrollify", desc: "a swift ui that makes sure you doomscroll" },
+  { slug: "incinerator", title: "incinerator", when: "may 2026", href: "https://github.com/muhibwqr/incinerator", desc: "scan, rank the junk, and drag it into a floating oven." },
 ];
 const LISTS = { writing: WRITING, projects: PROJECTS };
 const isExternal = (href) => !href.startsWith("/");
@@ -28,21 +29,24 @@ const linkAttrs = (tab, it) => isExternal(it.href)
   : `href="#${tab}/${it.slug}"`;
 
 const isVideo = (src) => /\.(mp4|m4v)$/.test(src);
-const pill = (href) => href.includes("github.com") ? "github ↗" : isExternal(href) ? "visit ↗" : href.includes("reel") ? "watch →" : "writeup →";
+const media = (it) => it.fish
+  ? `<canvas class="fish" role="img" aria-label="goldfish swimming, drawn as gold pixels"></canvas><video class="fish-src" src="${it.media}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>`
+  : isVideo(it.media)
+    ? `<video src="${it.media}" autoplay muted loop playsinline preload="metadata"></video>`
+    : `<img src="${it.media}" alt="" loading="lazy" decoding="async" />`;
 const card = (tab, it, i) => `
     <li data-slug="${it.slug}" style="--i:${i}">
       <a class="win" ${linkAttrs(tab, it)}>
-        ${isVideo(it.media)
-          ? `<video src="${it.media}#t=0.1" muted loop playsinline preload="metadata"></video>`
-          : `<img src="${it.media}" alt="" loading="lazy" />`}
-        <span class="glass"><span class="txt"><span class="t">${it.title}</span><span class="cap">${it.desc}</span><span class="when">${it.when}</span></span>${it.noPill ? "" : `<span class="pill">${pill(it.href)}</span>`}</span>
+        ${media(it)}
+        <span class="glass"><span class="txt"><span class="t">${it.title}</span><span class="cap">${it.desc}</span><span class="when">${it.when}</span></span>${it.href.startsWith("/writing/") ? `<span class="pill">writeup →</span>` : ""}</span>
       </a>
+      ${isVideo(it.media) && !it.fish ? `<div class="ctrls"><button type="button" data-act="pause">pause</button><button type="button" data-act="mute">unmute</button></div>` : ""}
     </li>`;
 
 for (const [tab, list] of Object.entries(LISTS)) {
   document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it, i) => it.media ? card(tab, it, i) : `
-    <li data-slug="${it.slug}" style="--i:${i}">
-      <div class="row"><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</a><span class="when">${it.when}</span></div>
+    <li data-slug="${it.slug}" style="--i:${i}"${tab === "projects" ? ` class="rowish"` : ""}>
+      <div class="row"><a ${linkAttrs(tab, it)}>${tab === "projects" ? `<span class="t">${it.title}</span>` : it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</a><span class="when">${it.when}</span></div>
     </li>`).join("");
   document.querySelector(`.branch[data-tab="${tab}"] .kids`).innerHTML = list.map((it) =>
     `<li><a data-slug="${it.slug}" ${linkAttrs(tab, it)}>${it.title}</a></li>`).join("");
@@ -205,13 +209,47 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && route().item) clo
 document.querySelectorAll(".rows").forEach((list) => {
   list.querySelectorAll("li").forEach((li) => li.addEventListener("mouseenter", () => {
     list.querySelectorAll("li").forEach((x) => x.classList.toggle("on", x === li));
-    li.querySelector("video")?.play().catch(() => {});
   }));
-  list.querySelectorAll("li").forEach((li) => li.addEventListener("mouseleave", () => li.querySelector("video")?.pause()));
   list.addEventListener("mouseleave", () => {
     list.querySelectorAll("li").forEach((x) => x.classList.remove("on"));
   });
 });
+
+document.querySelectorAll(".ctrls button").forEach((b) => b.addEventListener("click", () => {
+  const v = b.closest("li").querySelector("video");
+  if (b.dataset.act === "pause") { v.paused ? v.play().catch(() => {}) : v.pause(); b.textContent = v.paused ? "play" : "pause"; }
+  else { v.muted = !v.muted; b.textContent = v.muted ? "unmute" : "mute"; }
+}));
+
+// the goldfish video drawn as a grid of gold pixels
+const fishCanvas = document.querySelector(".win .fish"), fishVideo = document.querySelector(".win .fish-src");
+if (fishCanvas && fishVideo) {
+  const ctx = fishCanvas.getContext("2d"), sc = document.createElement("canvas"), sx = sc.getContext("2d", { willReadFrequently: true });
+  const P = 6, C = 4.5;
+  let cols = 0, rows = 0, dpr = 1, w = 0, h = 0, on = false, raf = 0;
+  const size = () => {
+    const r = fishCanvas.parentElement.getBoundingClientRect(); w = r.width; h = r.height;
+    dpr = Math.min(devicePixelRatio || 1, 2); fishCanvas.width = w * dpr; fishCanvas.height = h * dpr;
+    cols = Math.ceil(w / P); rows = Math.ceil(h / P); sc.width = cols; sc.height = rows;
+  };
+  const draw = () => {
+    if (fishVideo.readyState >= 2 && cols) {
+      const vw = fishVideo.videoWidth, vh = fishVideo.videoHeight, s = Math.max(cols / vw, rows / vh), cw = cols / s, ch = rows / s;
+      sx.drawImage(fishVideo, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, cols, rows);
+      const px = sx.getImageData(0, 0, cols, rows).data, L = new Float32Array(cols * rows); let lo = 1, hi = 0;
+      for (let i = 0; i < L.length; i++) { const x = (0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2]) / 255; L[i] = x; lo = Math.min(lo, x); hi = Math.max(hi, x); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#1e1e20"; ctx.fillRect(0, 0, w, h);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const a = Math.pow(Math.max(0, (L[r * cols + c] - lo) / Math.max(hi - lo, 1e-3)), 1.6);
+        ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fillRect(c * P, r * P, C, C);
+        ctx.fillStyle = `rgba(255,${(150 + 70 * a) | 0},${(40 + 60 * a * a) | 0},${(a * 0.98).toFixed(3)})`; ctx.fillRect(c * P, r * P, C, C);
+      }
+    }
+    raf = on ? requestAnimationFrame(draw) : 0;
+  };
+  new ResizeObserver(size).observe(fishCanvas.parentElement);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; on ? fishVideo.play().catch(() => {}) : fishVideo.pause(); if (on && !raf) raf = requestAnimationFrame(draw); }).observe(fishCanvas);
+}
 
 // phones: the sidebar is a top bar, so the bio and links move to the end of the page
 const side = document.querySelector(".side");

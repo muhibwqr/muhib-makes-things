@@ -64,7 +64,7 @@
 
     main { margin-left: 330px; padding: 34px 48px 80px; max-width: 960px }
     section { display: none; max-width: 550px }
-    section[data-tab="projects"] { max-width: 600px }
+    section[data-tab="projects"] { max-width: 640px }
     section.here { display: block }
     @supports not (view-transition-name: none) { section.here { animation: show .35s ease } }
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.22,1,.36,1) }
@@ -106,20 +106,32 @@
     .rows li.on .row > a::after { opacity: 1; transform: none }
     .rows li.on .row > a { transform: translateX(3px) }
     .rows:has(li.on) li:not(.on) .row { opacity: .4 }
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; max-width: none; margin: 0 }
-    .win { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: #16161a; color: #fff; box-shadow: 0 1px 2px #0000000f, 0 8px 24px -16px #00000040; transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1), opacity .3s; -webkit-mask-image: -webkit-radial-gradient(white, black) }
-    .win > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22,1,.36,1) }
-    .win:hover { transform: translateY(-4px); box-shadow: 0 2px 4px #0000000f, 0 22px 40px -20px #00000066 }
-    .win:hover > :is(img, video) { transform: scale(1.04) }
-    .rows:has(li.on) li:not(.on) .win { opacity: .78 }
-    .win .glass { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 16px 14px 14px; isolation: isolate }
-    .win .glass::before { content: ""; position: absolute; inset: -30% 0 0 0; z-index: -1; -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); background: linear-gradient(180deg, transparent 10%, #05060a8c); -webkit-mask-image: linear-gradient(transparent, #000 50%); mask-image: linear-gradient(transparent, #000 50%) }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 }
+    .cards li { position: relative }
+    .win { position: relative; display: block; aspect-ratio: 6 / 4; overflow: hidden; border-radius: 10px; background: linear-gradient(160deg, #1b1d24, #0d0e12); color: #fff; transition: transform .3s cubic-bezier(.34,1.4,.5,1), opacity .3s; -webkit-mask-image: -webkit-radial-gradient(white, black) }
+    .win:active { transform: scale(.965); transition-duration: .08s }
+    .win > :is(img, video, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.001); transition: transform .6s cubic-bezier(.22,1,.36,1) }
+    .win:hover > :is(img, video, canvas) { transform: scale(1.045) }
+    .win > .fish-src { width: 1px; height: 1px; opacity: 0; pointer-events: none }
+    .win .glass { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 16px; isolation: isolate }
+    .win .glass::before { content: ""; position: absolute; inset: -20% 0 0 0; z-index: -1; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); background: linear-gradient(180deg, transparent 20%, #05060a73); -webkit-mask-image: linear-gradient(transparent, #000 55%); mask-image: linear-gradient(transparent, #000 55%) }
     .win .txt { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
-    .win .t { font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-shadow: 0 1px 8px #0006 }
-    .win .cap { font-size: 12.5px; line-height: 1.4; color: #ffffffd9; text-shadow: 0 1px 8px #0006 }
-    .win .when { margin-top: 3px; font-size: 12px; color: #ffffffa6 }
-    .win .pill { flex: 0 0 auto; padding: 8px 14px; border-radius: 11px; background: #46464a99; -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); font-size: 12.5px; font-weight: 500; white-space: nowrap; transition: background .2s }
-    .win:hover .pill { background: #2c2c30cc }
+    .win .t { font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em }
+    .win .cap { font-size: 12px; line-height: 1.45; color: #ffffffb8 }
+    .win .when { font-size: 10.5px; color: #ffffff73 }
+    .win .pill { flex: 0 0 auto; padding: 9px 16px; border-radius: 12px; background: #46464a99; -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); font-size: 12px; font-weight: 500; transition: background .15s }
+    .win:hover .pill { background: #323236bf }
+    .ctrls { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; gap: 6px; opacity: 0; transition: opacity .2s }
+    .cards li:hover .ctrls, .ctrls:focus-within { opacity: 1 }
+    .ctrls button { -webkit-appearance: none; appearance: none; border: 1px solid #ffffff2e; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 11px; line-height: 1.4; color: #fff; background: #19191c73; -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); cursor: pointer }
+    .cards li.rowish { grid-column: 1 / -1; border-top: 1px solid #00000024 }
+    .cards li.rowish:first-of-type, .cards li:not(.rowish) + li.rowish { margin-top: 8px }
+    .cards li.rowish:last-child { border-bottom: 1px solid #00000024 }
+    .cards li.rowish .row { padding: 10px 2px }
+    .cards li.rowish .row > a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px }
+    .cards li.rowish .row .t { flex: 0 0 auto; min-width: 92px; font-weight: 500 }
+    .cards li.rowish .row .desc { flex: 1 1 200px; margin: 0; color: #6f6b64 }
+    .cards li.rowish .row > a::after { display: none }
     .rows .note { font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
     section:is([data-tab="writing"], [data-tab="projects"]).here { display: flex; flex-direction: column; min-height: calc(100vh - 114px); padding-top: 32px }
     .stage { display: block; width: 120px; height: auto; margin: auto auto 0; padding-top: 48px; opacity: .85 }
@@ -142,7 +154,7 @@
 
     @media (max-width: 860px) {
       .cards { grid-template-columns: 1fr; gap: 14px }
-      .win { aspect-ratio: 16 / 10 }
+      .cards li.rowish .row .desc { display: block; flex-basis: 100%; font-size: 14px }
       .side { position: sticky; top: 0; inset: auto 0 auto 0; width: auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); border-radius: 0; box-shadow: 0 1px 0 #0000000f; overflow: visible; z-index: 5 }
       .dir { display: flex; align-items: center; gap: 16px }
       .dir { margin: 0 }
