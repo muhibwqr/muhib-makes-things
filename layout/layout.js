@@ -22,7 +22,7 @@ const EVENTS = [
   { name: "ummahhacks 26", when: "jan 24", url: "https://luma.com/otrho3gh", poster: "/events/ummahhacks.webp", recap: "/events/thumbs/ummahhacks-muhib.mp4" },
   { name: "using ai without losing direction", when: "may 21", url: "https://luma.com/o0przvpl", poster: "/events/using-ai.webp", recap: "/events/thumbs/using-ai-C6941.mp4" },
   { name: "maghrib & majlis", when: "jun 2", url: "https://luma.com/ogrdj5uw", poster: "/events/maghrib-majlis.webp", recap: "/events/thumbs/maghrib-majlis-group.jpg" },
-  { name: "how to build a personal brand with intention & impact", when: "jul 4", url: "https://luma.com/qdbafeld", poster: "/events/personal-brand.webp", recap: "/events/thumbs/personal-brand-2.jpg" },
+  { name: "how to build a personal brand with intention & impact", when: "jul 4", url: "https://luma.com/qdbafeld", poster: "/events/personal-brand.webp", recap: "/events/thumbs/personal-brand-1.jpg" },
   { name: "brothers' charity basketball run", when: "jul 16", url: "https://luma.com/nc129qcx", poster: "/events/charity-basketball.webp" },
   { name: "how can muslims build the systems society needs?", when: "aug 5", url: "https://luma.com/jgfwskfl", poster: "/events/systems-society.webp" },
   { name: "brothers' basketball run", when: "aug 26", url: "https://luma.com/z74klokb", poster: "/events/basketball-run.webp" },
@@ -72,7 +72,8 @@ document.querySelector('section[data-tab="community"] .cards').innerHTML = EVENT
         ${isVideo(e.recap) ? `<video src="${e.recap}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${e.recap}" alt="" loading="lazy" decoding="async" />`}
         <span class="glass"><span class="txt"><span class="t">${e.name}</span><span class="when">${e.when}</span></span></span>
       </a>
-    </li>`).join("");
+    </li>`).join("") + `
+    <li class="rowish"><div class="row"><a href="https://luma.com/user/muhibwqr" target="_blank" rel="noopener"><span class="t">many more ↗</span></a></div></li>`;
 
 // path is "/tab" or "/tab/slug"
 const route = () => {
