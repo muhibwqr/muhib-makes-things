@@ -19,10 +19,10 @@ const PROJECTS = [
 const LISTS = { writing: WRITING, projects: PROJECTS };
 
 const EVENTS = [
-  { name: "ummahhacks 26", when: "jan 24", url: "https://luma.com/otrho3gh", poster: "/events/ummahhacks.webp", reel: ["/events/thumbs/ummahhacks-C3048.mp4", "/events/thumbs/ummahhacks-C3073.mp4", "/events/thumbs/ummahhacks-C3033.mp4", "/events/thumbs/ummahhacks-C2988.mp4"] },
-  { name: "using ai without losing direction", when: "may 21", url: "https://luma.com/o0przvpl", poster: "/events/using-ai.webp", reel: ["/events/thumbs/using-ai-C6941.mp4", "/events/thumbs/using-ai-C6993.mp4", "/events/thumbs/using-ai-C6961.mp4", "/events/thumbs/using-ai-C6930.mp4"] },
-  { name: "maghrib & majlis", when: "jun 2", url: "https://luma.com/ogrdj5uw", poster: "/events/maghrib-majlis.webp", reel: ["/events/thumbs/maghrib-majlis-11.jpg", "/events/thumbs/maghrib-majlis-5.jpg", "/events/thumbs/maghrib-majlis-8.jpg", "/events/thumbs/maghrib-majlis-14.jpg", "/events/thumbs/maghrib-majlis-9.jpg"] },
-  { name: "how to build a personal brand with intention & impact", when: "jul 4", url: "https://luma.com/qdbafeld", poster: "/events/personal-brand.webp", reel: ["/events/thumbs/personal-brand-2.jpg", "/events/thumbs/personal-brand-4.jpg", "/events/thumbs/personal-brand-9.jpg", "/events/thumbs/personal-brand-1.jpg"] },
+  { name: "ummahhacks 26", when: "jan 24", url: "https://luma.com/otrho3gh", poster: "/events/ummahhacks.webp", recap: "/events/thumbs/ummahhacks-muhib.mp4" },
+  { name: "using ai without losing direction", when: "may 21", url: "https://luma.com/o0przvpl", poster: "/events/using-ai.webp", recap: "/events/thumbs/using-ai-C6941.mp4" },
+  { name: "maghrib & majlis", when: "jun 2", url: "https://luma.com/ogrdj5uw", poster: "/events/maghrib-majlis.webp", recap: "/events/thumbs/maghrib-majlis-group.jpg" },
+  { name: "how to build a personal brand with intention & impact", when: "jul 4", url: "https://luma.com/qdbafeld", poster: "/events/personal-brand.webp", recap: "/events/thumbs/personal-brand-2.jpg" },
   { name: "brothers' charity basketball run", when: "jul 16", url: "https://luma.com/nc129qcx", poster: "/events/charity-basketball.webp" },
   { name: "how can muslims build the systems society needs?", when: "aug 5", url: "https://luma.com/jgfwskfl", poster: "/events/systems-society.webp" },
   { name: "brothers' basketball run", when: "aug 26", url: "https://luma.com/z74klokb", poster: "/events/basketball-run.webp" },
@@ -62,46 +62,17 @@ for (const [tab, list] of Object.entries(LISTS)) {
     `<li><a data-slug="${it.slug}" ${linkAttrs(tab, it)}>${it.title}</a></li>`).join("");
 }
 
-// each event card plays a short recap of its clips and photos; hovering shows the poster
-const slide = (src, i) => isVideo(src)
-  ? `<video class="slide${i ? "" : " on"}" data-src="${src}" muted playsinline preload="none"></video>`
-  : `<img class="slide${i ? "" : " on"}" data-src="${src}" alt="" decoding="async" />`;
-document.querySelector('section[data-tab="community"] .cards').innerHTML = EVENTS.map((e, i) => !e.reel ? `
+// events with footage get a card of one moment from the day; the rest are text rows
+document.querySelector('section[data-tab="community"] .cards').innerHTML = EVENTS.map((e, i) => !e.recap ? `
     <li style="--i:${i}" class="rowish">
       <div class="row"><a href="${e.url}" target="_blank" rel="noopener"><span class="t">${e.name}</span></a><span class="when">${e.when}</span></div>
     </li>` : `
     <li style="--i:${i}">
       <a class="win ev" href="${e.url}" target="_blank" rel="noopener" aria-label="${e.name} on luma">
-        ${e.reel.map(slide).join("")}
-        <span class="poster" style="--p:url('${e.poster}')"><img src="${e.poster}" alt="" loading="lazy" decoding="async" /></span>
+        ${isVideo(e.recap) ? `<video src="${e.recap}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${e.recap}" alt="" loading="lazy" decoding="async" />`}
         <span class="glass"><span class="txt"><span class="t">${e.name}</span><span class="when">${e.when}</span></span></span>
       </a>
     </li>`).join("");
-document.querySelectorAll(".win.ev").forEach((card) => {
-  const slides = [...card.querySelectorAll(".slide")];
-  const load = (el) => { if (!el.src) el.src = el.dataset.src; };
-  let i = 0, timer = 0, live = false;
-  const play = () => {
-    clearTimeout(timer);
-    const el = slides[i];
-    load(el);
-    load(slides[(i + 1) % slides.length]);
-    slides.forEach((s) => { s.classList.toggle("on", s === el); if (s !== el) s.pause?.(); });
-    const next = () => { if (live && slides[i] === el) { i = (i + 1) % slides.length; play(); } };
-    if (el.tagName !== "VIDEO") { if (slides.length > 1) timer = setTimeout(next, 2600); return; }
-    el.loop = slides.length < 2;
-    el.currentTime = 0;
-    el.play().catch(() => {});
-    el.onended = next;
-    timer = setTimeout(next, 6000);
-  };
-  new IntersectionObserver(([en]) => {
-    live = en.isIntersecting;
-    if (live) return play();
-    clearTimeout(timer);
-    slides.forEach((s) => s.pause?.());
-  }).observe(card);
-});
 
 // path is "/tab" or "/tab/slug"
 const route = () => {
