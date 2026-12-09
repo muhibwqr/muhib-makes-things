@@ -68,9 +68,9 @@ document.querySelector('section[data-tab="community"] .cards').innerHTML = EVENT
       <div class="row"><a href="${e.url}" target="_blank" rel="noopener"><span class="t">${e.name}</span></a><span class="when">${e.when}</span></div>
     </li>` : `
     <li style="--i:${i}">
-      <a class="win ev" href="${e.url}" target="_blank" rel="noopener" aria-label="${e.name} on luma">
-        ${isVideo(e.recap) ? `<video src="${e.recap}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${e.recap}" alt="" loading="lazy" decoding="async" />`}
-        <span class="veil"><i></i><i></i><i></i><i></i></span><span class="lbl"><span class="t">${e.name}</span><span class="when">${e.when}</span></span>
+      <a class="evl" href="${e.url}" target="_blank" rel="noopener" aria-label="${e.name} on luma">
+        <span class="win ev">${isVideo(e.recap) ? `<video src="${e.recap}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${e.recap}" alt="" loading="lazy" decoding="async" />`}</span>
+        <span class="ecap"><span class="t">${e.name}</span><span class="when">${e.when}</span></span>
       </a>
     </li>`).join("") + `
     <li class="rowish"><div class="row"><a href="https://luma.com/user/muhibwqr" target="_blank" rel="noopener"><span class="t">many more ↗</span></a></div></li>`;

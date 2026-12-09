@@ -88,21 +88,18 @@
       section.enter :is(.rows li, .stage) { animation: none }
     }
     section[data-tab="home"] { padding-top: 32px }
-    .cards.events { grid-template-columns: repeat(2, 1fr); gap: 12px }
+    .cards.events { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px }
     .win.ev { aspect-ratio: 2 / 1 }
     .win.ev > :is(img, video) { filter: sepia(.18) saturate(.82) contrast(1.06) brightness(.96) }
     .win.ev::after { content: ""; position: absolute; inset: -50%; z-index: 2; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .5; mix-blend-mode: overlay; animation: grain .9s steps(6) infinite }
     @keyframes grain { 0% { transform: translate(0, 0) } 20% { transform: translate(-6%, 4%) } 40% { transform: translate(5%, -7%) } 60% { transform: translate(-3%, 8%) } 80% { transform: translate(7%, 2%) } 100% { transform: translate(-5%, -4%) } }
     @media (prefers-reduced-motion: reduce) { .win.ev::after { animation: none } }
-    .win.ev .veil { position: absolute; inset: auto 0 0 0; height: 50%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #0000 0%, #00000008 18%, #0000001f 36%, #00000042 54%, #0000006b 72%, #0000008c 88%, #00000099 100%) }
-    .win.ev .veil i { position: absolute; inset: 0 }
-    .win.ev .veil i:nth-child(1) { -webkit-backdrop-filter: blur(.6px); backdrop-filter: blur(.6px); -webkit-mask-image: linear-gradient(#0000 0%, #000 15%, #000 40%, #0000 55%); mask-image: linear-gradient(#0000 0%, #000 15%, #000 40%, #0000 55%) }
-    .win.ev .veil i:nth-child(2) { -webkit-backdrop-filter: blur(1.6px); backdrop-filter: blur(1.6px); -webkit-mask-image: linear-gradient(#0000 15%, #000 40%, #000 60%, #0000 75%); mask-image: linear-gradient(#0000 15%, #000 40%, #000 60%, #0000 75%) }
-    .win.ev .veil i:nth-child(3) { -webkit-backdrop-filter: blur(3.5px); backdrop-filter: blur(3.5px); -webkit-mask-image: linear-gradient(#0000 40%, #000 60%, #000 80%, #0000 95%); mask-image: linear-gradient(#0000 40%, #000 60%, #000 80%, #0000 95%) }
-    .win.ev .veil i:nth-child(4) { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: linear-gradient(#0000 60%, #000 85%); mask-image: linear-gradient(#0000 60%, #000 85%) }
-    .win.ev .lbl { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 3; display: flex; flex-direction: column; gap: 3px; text-shadow: 0 1px 12px #00000059 }
-    .win.ev .t { font-size: 13px; font-weight: 600; line-height: 1.25; letter-spacing: -.012em }
-    .win.ev .when { font-size: 10px; color: #ffffffa6; letter-spacing: .01em }
+    .evl { display: block; color: #1a1a1a }
+    .evl:hover .win > :is(img, video) { transform: scale(1.045) }
+    .ecap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 2px 0; font-size: 13px; line-height: 1.4; letter-spacing: -.01em }
+    .ecap .t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .ecap .when { flex: none; font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #aaa69e; font-variant-numeric: tabular-nums }
+    .cards.events > li { min-width: 0 }
     .stage.circle { width: 150px; opacity: 1 }
     @keyframes show { from { opacity: 0; transform: translateY(4px) } }
     body.reading main { visibility: hidden }
@@ -153,7 +150,8 @@
     .cards li.rowish .row .when { font-size: 10.5px }
     .cards li.rowish .row > a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 12px }
     .cards li.rowish .row > a { min-width: 0 }
-    .cards li.rowish .row .t { flex: 0 1 auto; min-width: 78px; font-weight: 500 }
+    .cards li.rowish .row .t { flex: 0 1 auto; min-width: 78px }
+    .cards li:is(:hover, :focus-within) :is(.ecap, .row) .t { font-weight: 500 }
     .cards li.rowish .row .desc { flex: 1 1 200px; margin: 0; color: #6f6b64 }
     .cards li.rowish .row > a::after { display: none }
     .rows .note { font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
@@ -179,8 +177,6 @@
     @media (max-width: 860px) {
       .cards, .cards.events { grid-template-columns: 1fr; gap: 14px }
       .win.ev { aspect-ratio: 2 / 1 }
-      .win.ev .t { font-size: 15px }
-      .win.ev .lbl { left: 16px; bottom: 14px }
       .win .glass { padding: 14px; gap: 12px }
       .win .t { font-size: 15px }
       .win .cap { font-size: 12px; -webkit-line-clamp: 3 }
