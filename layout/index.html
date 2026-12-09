@@ -45,8 +45,8 @@
     .sq-ic.is-copied { color: #1f8a4c }
     .signature { height: 26px; opacity: .8 }
 
-    main { margin-left: 330px; padding: 170px 40px 80px; max-width: 960px }
-    main h1 { margin: 0 0 64px; font-size: 17px; font-weight: 500; line-height: 1.6; letter-spacing: -.01em; min-height: 1.6em }
+    main { margin-left: 330px; padding: 120px 40px 80px; max-width: 960px }
+    main h1 { margin: 0 0 28px; font-size: 17px; font-weight: 500; line-height: 1.6; letter-spacing: -.01em; min-height: 1.6em }
     section { display: none; max-width: 550px }
     section.here { display: block; animation: show .35s ease }
     @keyframes show { from { opacity: 0; transform: translateY(4px) } }
@@ -58,12 +58,9 @@
     .rows:has(li.on) li:not(.on) .row > :first-child { color: #aaa69e }
     .rows .note { color: #aaa69e; margin-left: .45em }
     .rows .when { color: #949088; white-space: nowrap; font-variant-numeric: tabular-nums }
-    .drop { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(.22,1,.36,1), opacity .25s ease }
-    li.on .drop { grid-template-rows: 1fr; opacity: 1 }
-    .drop > div { overflow: hidden }
-    .drop canvas { display: block; width: 360px; max-width: 100%; aspect-ratio: 16 / 9; margin: 8px 0 14px; border-radius: 5px }
-    .drop canvas.px { background: #1e1e20 }
-    .drop canvas.art { background: #faf9f5; box-shadow: inset 0 0 0 1px #0000000d }
+    .stage { position: relative; width: 100%; aspect-ratio: 2.4 / 1; margin: 0 0 28px; border-radius: 6px; overflow: hidden; background: #faf9f5; box-shadow: inset 0 0 0 1px #0000000d }
+    .stage canvas { display: block; width: 100%; height: 100%; transition: opacity .16s ease }
+    .stage.swap canvas { opacity: 0 }
     .pix-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 
     .reader { position: fixed; top: 14px; right: 14px; bottom: 14px; left: 330px; display: none; flex-direction: column; background: #fdfdfc; border-radius: 0 0 18px 0; box-shadow: 0 1px 3px #0000000f; overflow: hidden; z-index: 10 }
@@ -121,8 +118,8 @@
       <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
       <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     </section>
-    <section data-tab="writing" data-title="writing"><ul class="rows"></ul></section>
-    <section data-tab="projects" data-title="projects"><ul class="rows"></ul></section>
+    <section data-tab="writing" data-title="writing"><div class="stage"></div><ul class="rows"></ul></section>
+    <section data-tab="projects" data-title="projects"><div class="stage"></div><ul class="rows"></ul></section>
   </main>
 
   <video class="pix-src" id="pix-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
