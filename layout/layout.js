@@ -1,5 +1,4 @@
 import { DIAGRAMS } from "./diagrams.js";
-import { createBlob } from "./blob.js";
 
 const WRITING = [
   { slug: "long-horizon-harnesses", title: "how to create long horizon harnesses", when: "nov 2026", href: "/writing/long-horizon-harnesses.html", media: "/photos/goldfish.mp4" },
@@ -90,7 +89,6 @@ const sc = document.createElement("canvas");
 const sx = sc.getContext("2d", { willReadFrequently: true });
 const vid = document.getElementById("pix-video");
 const img = new Image();
-const blob = createBlob();
 const CELL = 5, DOT = 3.8;
 let mode = "idle", hovered = null, box = null, raf = 0, started = 0, diagram = null, src = null;
 
@@ -102,7 +100,6 @@ const fit = () => {
   sc.width = Math.ceil(r.width / CELL);
   sc.height = Math.ceil(r.height / CELL);
   box = { w: r.width, h: r.height, dpr };
-  blob.fit(r.width, r.height, dpr);
 };
 
 const sampleLuma = (cols, rows) => {
@@ -175,7 +172,7 @@ const frameLoop = (now) => {
   ctx.setTransform(box.dpr, 0, 0, box.dpr, 0, 0);
   if (mode === "art") drawDiagram(now - started);
   else if (mode === "px") drawPixels();
-  else { ctx.clearRect(0, 0, box.w, box.h); blob.draw(now); }
+  else clear();
   raf = requestAnimationFrame(frameLoop);
 };
 const run = () => { if (!raf) raf = requestAnimationFrame(frameLoop); };
@@ -201,7 +198,6 @@ const setMode = (li) => {
       src = img;
     }
     started = performance.now();
-    stage.classList.toggle("idle", mode === "idle");
     stage.classList.remove("swap");
   }, 160);
 };
@@ -209,7 +205,7 @@ const setMode = (li) => {
 const mountStage = () => {
   const stage = document.querySelector("section.here .stage");
   if (!stage) return;
-  if (cv.parentElement !== stage) stage.append(blob.canvas, cv);
+  if (cv.parentElement !== stage) stage.appendChild(cv);
   hovered = undefined;
   setMode(null);
   fit();
