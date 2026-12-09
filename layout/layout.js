@@ -93,6 +93,7 @@ const navigate = async () => {
   if (item) await loadPiece(item.href);
   if (id !== navId) return;
   const kind = transitionKind(item, tab);
+  if (lastTab === "community" && tab !== "community") resetWheel();
   const update = () => { show(); if (!item) replayRows(tab); lastTab = tab; };
   if (!document.startViewTransition || !kind) return update();
   const root = document.documentElement;
@@ -145,7 +146,25 @@ frame.addEventListener("load", () => {
   new MutationObserver(fitBar).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
   doc.body.addEventListener("transitionend", (e) => e.target === doc.body && fitBar());
 });
-communityFrame.addEventListener("load", stripChrome(".content.post{border-top:0!important}@media(min-width:721px){.wheel-section{--h:min(72vh,calc(78vw - 346px));height:var(--h)!important;margin-top:max(24px,calc((100vh - var(--h))/2 - 24px))!important}.wheel,.wheel-label{left:calc(66% - 135px)!important}.wheel-title{left:5%!important;max-width:27%!important;font-size:clamp(22px,2.6vw,34px)!important;line-height:1.2}.wheel-index{right:24px!important}}@media(min-width:721px) and (max-width:999px){.wheel-section{--h:min(72vh,calc(114vw - 330px))}.wheel,.wheel-label{left:calc(50% - 120px)!important}.wheel-title{display:none!important}}@media(max-width:720px){.wheel-section{height:min(calc(100vh - 150px),calc(114vw - 40px))!important;margin-top:max(24px,calc(50vh - 57vw - 60px))!important}.wheel-title{top:calc(50% - 50vw - 6px)!important}}"));
+// posters open their luma page directly; leaving community spins the drum back to the ring
+const resetWheel = () => {
+  const win = communityFrame.contentWindow;
+  const stage = communityFrame.contentDocument?.querySelector(".wheel-stage");
+  stage?.dispatchEvent(new win.WheelEvent("wheel", { deltaY: -1e7, cancelable: true }));
+};
+communityFrame.addEventListener("load", () => {
+  const doc = communityFrame.contentDocument;
+  if (!doc) return;
+  doc.addEventListener("pointerup", () => {
+    const collage = doc.getElementById("collage");
+    if (!collage?.classList.contains("open")) return;
+    const href = collage.querySelector(".collage-btn.primary")?.href;
+    doc.getElementById("collage-close")?.click();
+    if (href) communityFrame.contentWindow.open(href, "_blank", "noopener");
+  });
+  doc.addEventListener("visibilitychange", () => doc.hidden && resetWheel());
+});
+communityFrame.addEventListener("load", stripChrome(".content.post{border-top:0!important}.wheel-chip:not(.wheel-chip-link),.collage-stats{display:none!important}@media(min-width:721px){.wheel-section{--h:min(72vh,calc(78vw - 346px));height:var(--h)!important;margin-top:max(24px,calc((100vh - var(--h))/2 - 24px))!important}.wheel,.wheel-label{left:calc(66% - 135px)!important}.wheel-title{left:5%!important;max-width:27%!important;font-size:clamp(22px,2.6vw,34px)!important;line-height:1.2}.wheel-index{right:24px!important}}@media(min-width:721px) and (max-width:999px){.wheel-section{--h:min(72vh,calc(114vw - 330px))}.wheel,.wheel-label{left:calc(50% - 120px)!important}.wheel-title{left:auto!important;right:24px;top:auto;bottom:calc(14% + 40px);transform:none;max-width:42%!important;text-align:right;font-size:22px!important}}@media(max-width:720px){.wheel-section{height:min(calc(100vh - 150px),calc(114vw - 40px))!important;margin-top:max(24px,calc(50vh - 57vw - 60px))!important}.wheel-title{top:auto!important;bottom:14px;transform:translateX(-50%)!important}}"));
 
 const closeReader = () => { location.hash = route().tab; };
 addEventListener("keydown", (e) => { if (e.key === "Escape" && route().item) closeReader(); });

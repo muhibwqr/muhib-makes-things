@@ -47,8 +47,9 @@
     .lede.after { margin: 24px 0 0 }
     .lede a { text-decoration: underline; text-decoration-color: #bdb9b0; text-underline-offset: 2px; transition: text-decoration-color .2s }
     .lede a:hover { text-decoration-color: #1a1a1a }
-    .lede .ilogo { width: 16px; height: 16px; margin-left: 4px; vertical-align: -3px; border-radius: 3px; object-fit: contain }
-    .lede .ilogo.flat { border-radius: 0; mix-blend-mode: multiply }
+    .lede .ilogo { display: inline-block; width: 16px; height: 16px; margin: 0 1px 0 4px; vertical-align: -3px; border-radius: 4px; object-fit: contain; mix-blend-mode: multiply }
+    .lede .ilogo.flat { border-radius: 0 }
+    .lede .ilogo[src*=zown] { width: 22px; height: 22px; margin: 0 -2px 0 1px; vertical-align: -6px }
     .side-foot { padding-top: 16px; display: flex; align-items: flex-end; justify-content: space-between }
     .icons { display: flex; margin-left: -7px }
     .sq-ic { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: #949088; transition: color .15s }
@@ -169,7 +170,7 @@
 
   <main>
     <section data-tab="home">
-      <p class="lede">right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo<img class="ilogo flat" src="/uwaterloo-logo.png" alt="" /></a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars<img class="ilogo" src="/pillars-logo.png" alt="" /></a>. i spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown<img class="ilogo" src="/zown-logo.png" alt="" /></a>.</p>
+      <p class="lede">right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo<img class="ilogo flat" src="/uwaterloo-logo.png" alt="" /></a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars<img class="ilogo" src="/pillars-logo.png" alt="" /></a>. i&nbsp;spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown<img class="ilogo" src="/zown-logo.png" alt="" /></a>.</p>
       <p class="lede">in the past, i was homeschooled, moved around a ton, built computers, clothing brands, &amp; social media &amp; automation agencies.</p>
       <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
       <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
