@@ -9,7 +9,7 @@ const PROJECTS = [
   { slug: "gpt2-latex", media: "/gpt2/compiles.mp4", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "gpt-2 running in a pdf compiler" },
   { slug: "zown", media: "/zown/zoro.mp4", title: "zown", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a real estate agent in your texts" },
   { slug: "imit8", media: "/imit8-demo.m4v", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent that runs my tasks on schedule" },
-  { slug: "incinerator", media: "/incinerator-app.jpg", title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit for heavy + duplicate files" },
+  { slug: "incinerator", media: "/incinerator-app.jpg", noPill: true, title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit for heavy + duplicate files" },
   { slug: "duaos", media: "/duaos-banner.jpg", title: "duaos", when: "mar 2026", href: "/work/duaos/", desc: "llm-aided semantic search across religious texts" },
   { slug: "goosetype", media: "/goosetype-demo.m4v", title: "goosetype", when: "jan 2026", href: "/layout/reel.html?p=goosetype", desc: "monkeytype for uni students. 10k tests in two weeks" },
   { slug: "scrollify", media: "/scrollify-snow.jpg", title: "scrollify", when: "dec 2025", href: "/layout/reel.html?p=scrollify", desc: "calls someone when you're doomscrolling" },
@@ -35,7 +35,7 @@ const card = (tab, it, i) => `
         ${isVideo(it.media)
           ? `<video src="${it.media}#t=0.1" muted loop playsinline preload="metadata"></video>`
           : `<img src="${it.media}" alt="" loading="lazy" />`}
-        <span class="glass"><span class="txt"><span class="t">${it.title}</span><span class="cap">${it.desc}</span><span class="when">${it.when}</span></span><span class="pill">${pill(it.href)}</span></span>
+        <span class="glass"><span class="txt"><span class="t">${it.title}</span><span class="cap">${it.desc}</span><span class="when">${it.when}</span></span>${it.noPill ? "" : `<span class="pill">${pill(it.href)}</span>`}</span>
       </a>
     </li>`;
 
