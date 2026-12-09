@@ -60,7 +60,11 @@
 
     main { margin-left: 330px; padding: 34px 48px 80px; max-width: 960px }
     section { display: none; max-width: 550px }
-    section.here { display: block; animation: show .35s ease }
+    section.here { display: block }
+    @supports not (view-transition-name: none) { section.here { animation: show .35s ease } }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.22,1,.36,1) }
+    .side { view-transition-name: side }
+    ::view-transition-group(side) { animation-duration: .4s; animation-timing-function: cubic-bezier(.22,1,.36,1) }
     section[data-tab="home"] { padding-top: 32px }
     section[data-tab="community"] { max-width: none; margin: -34px -48px -80px }
     #community-frame { display: block; width: 100%; height: 100vh; border: 0 }
@@ -80,12 +84,11 @@
     .rows li.on .row > a { transform: translateX(3px) }
     .rows:has(li.on) li:not(.on) .row { opacity: .4 }
     .rows .note { font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
-    section:is([data-tab="writing"], [data-tab="projects"]).here { display: flex; flex-direction: column; min-height: calc(100vh - 114px) }
-    .stage { display: block; width: 120px; height: auto; margin: auto 0 0; padding-top: 48px; opacity: .85 }
+    section:is([data-tab="writing"], [data-tab="projects"]).here { display: flex; flex-direction: column; min-height: calc(100vh - 114px); padding-top: 32px }
+    .stage { display: block; width: 120px; height: auto; margin: auto auto 0; padding-top: 48px; opacity: .85 }
 
     .reader { position: fixed; top: 0; right: 0; bottom: 0; left: 328px; display: none; flex-direction: column; overflow: hidden; z-index: 10 }
-    body.reading .reader { display: flex; animation: slide .35s cubic-bezier(.22,1,.36,1) }
-    @keyframes slide { from { opacity: 0; transform: translateX(16px) } }
+    body.reading .reader { display: flex }
     .reader iframe { flex: 1; width: 100%; border: 0; background: transparent }
 
     body.reading .side { top: 0; right: 0; bottom: auto; left: 0; width: auto; height: 46px; padding: 0 24px; flex-direction: row; align-items: center; border-radius: 0; box-shadow: 0 1px 0 #0000000f; overflow: visible; z-index: 11; background: var(--bar-bg, #fff); transition: background .3s }
@@ -113,7 +116,7 @@
       #community-frame { height: calc(100vh - 50px) }
         section[data-tab="home"] { padding-top: 8px }
       .reader { inset: 46px 0 0 0 }
-      section:is([data-tab="writing"], [data-tab="projects"]).here { min-height: 0 }
+      section:is([data-tab="writing"], [data-tab="projects"]).here { min-height: 0; padding-top: 16px }
       .stage { width: 96px }
     }
   </style>

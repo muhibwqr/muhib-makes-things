@@ -57,7 +57,7 @@ const show = () => {
     frame.src = item.href;
   }
 };
-addEventListener("hashchange", show);
+addEventListener("hashchange", () => (document.startViewTransition ? document.startViewTransition(show) : show()));
 
 // community sits on the layout's background, in its font, without its own nav
 const EMBED_CSS = `header.masthead,body>nav,.wfmt-top,.wfmt-index,.wfmt-side,body>.bar,footer>.cta{display:none!important}
@@ -101,7 +101,7 @@ frame.addEventListener("load", () => {
   fitBar();
   new MutationObserver(fitBar).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
 });
-communityFrame.addEventListener("load", stripChrome(".content.post{border-top:0!important}.wheel-section{height:72vh!important;margin-top:9vh!important}.wheel,.wheel-label{left:42%!important}"));
+communityFrame.addEventListener("load", stripChrome(".content.post{border-top:0!important}.wheel-section{height:72vh!important;margin-top:9vh!important}.wheel,.wheel-label{left:52%!important}.wheel-title{left:5%!important;max-width:27%!important;font-size:clamp(22px,2.6vw,34px)!important;line-height:1.2}.wheel-index{right:24px!important}"));
 
 const closeReader = () => { location.hash = route().tab; };
 addEventListener("keydown", (e) => { if (e.key === "Escape" && route().item) closeReader(); });
