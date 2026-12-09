@@ -61,6 +61,9 @@
     section { display: none; max-width: 550px }
     section.here { display: block; animation: show .35s ease }
     section[data-tab="home"] { padding-top: 32px }
+    section[data-tab="community"] { max-width: none; margin: -34px -48px -80px }
+    #community-frame { display: block; width: 100%; height: 100vh; border: 0 }
+    main:has(section[data-tab="community"].here) { max-width: none }
     @keyframes show { from { opacity: 0; transform: translateY(4px) } }
     body.reading main { visibility: hidden }
 
@@ -99,6 +102,8 @@
       .m-foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid #0000000f }
       .m-foot .bio { border: 0; padding: 0 }
       main { margin: 0; padding: 24px 24px 48px }
+      section[data-tab="community"] { margin: -24px -24px -48px }
+      #community-frame { height: calc(100vh - 50px) }
         section[data-tab="home"] { padding-top: 8px }
       .reader { inset: 0; border-radius: 0 }
     }
@@ -140,7 +145,7 @@
     </section>
     <section data-tab="writing"><ul class="rows"></ul><img class="stage" src="/tree.png" alt="" /></section>
     <section data-tab="projects"><ul class="rows"></ul><img class="stage" src="/rings.png" alt="" /></section>
-    <section data-tab="community"><ul class="rows"></ul></section>
+    <section data-tab="community"><iframe id="community-frame" title="community"></iframe></section>
     <footer class="m-foot" hidden></footer>
   </main>
 

@@ -6,7 +6,6 @@ const WRITING = [
   { slug: "attention", title: "attention is all you need", note: "interactive", when: "jun 2026", href: "/writing/attention/" },
 ];
 const PROJECTS = [
-  { slug: "long-horizon-harnesses", title: "long horizon harnesses", when: "nov 2026", href: "/writing/long-horizon-harnesses.html" },
   { slug: "gpt2-latex", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html" },
   { slug: "zown", title: "zown", note: "applied ai", when: "sep 2026", href: "/writing/zown.html" },
   { slug: "imit8", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8" },
@@ -16,15 +15,13 @@ const PROJECTS = [
   { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/work/scrollify/" },
   { slug: "triageo", title: "triageo", when: "sep 2025", href: "/work/triageo/" },
 ];
-const COMMUNITY = [
-  { slug: "pillars", title: "pillars", note: "third spaces", when: "now", href: "https://pillars.network" },
-];
-const LISTS = { writing: WRITING, projects: PROJECTS, community: COMMUNITY };
+const LISTS = { writing: WRITING, projects: PROJECTS };
 const isExternal = (href) => !href.startsWith("/");
 
 const sections = [...document.querySelectorAll("main section")];
 const branches = [...document.querySelectorAll(".branch")];
 const frame = document.getElementById("reader-frame");
+const communityFrame = document.getElementById("community-frame");
 const full = document.getElementById("reader-full");
 const crumb = document.getElementById("crumb");
 
@@ -44,6 +41,7 @@ for (const [tab, list] of Object.entries(LISTS)) {
 // hash is "#tab" or "#tab/slug"
 const route = () => {
   const [tab, slug] = location.hash.slice(1).split("/");
+  if (tab === "community") return { tab };
   if (!LISTS[tab]) return { tab: "home" };
   return { tab, item: LISTS[tab].find((it) => it.slug === slug && !isExternal(it.href)) };
 };
@@ -54,6 +52,7 @@ const show = () => {
   branches.forEach((b) => b.classList.toggle("here", b.dataset.tab === tab));
   document.querySelectorAll(".kids a").forEach((a) => a.classList.toggle("open", !!item && a.closest(".branch").dataset.tab === tab && a.dataset.slug === item.slug));
   document.body.classList.toggle("reading", !!item);
+  if (tab === "community" && !communityFrame.src) communityFrame.src = "/community/";
   if (!item) return;
   crumb.innerHTML = `${tab} / <b>${item.title}</b>`;
   full.href = item.href;
@@ -64,15 +63,17 @@ const show = () => {
 };
 addEventListener("hashchange", show);
 
-// pages in the reader drop the site-wide dark test and their own nav
-frame.addEventListener("load", () => {
-  const doc = frame.contentDocument;
+// embedded pages drop the site-wide dark test and their own nav
+const stripChrome = (extraCss = "") => (e) => {
+  const doc = e.target.contentDocument;
   if (!doc) return;
   doc.querySelectorAll("style").forEach((st) => st.textContent.includes("site-wide background test") && st.remove());
   const st = doc.createElement("style");
-  st.textContent = "header.masthead,body>nav,.wfmt-top{display:none!important}";
+  st.textContent = `header.masthead,body>nav,.wfmt-top{display:none!important}${extraCss}`;
   doc.head.appendChild(st);
-});
+};
+frame.addEventListener("load", stripChrome());
+communityFrame.addEventListener("load", stripChrome("body{background:transparent!important}.content.post{border-top:0!important}"));
 
 const closeReader = () => { location.hash = route().tab; };
 document.getElementById("reader-close").addEventListener("click", (e) => { e.preventDefault(); closeReader(); });
