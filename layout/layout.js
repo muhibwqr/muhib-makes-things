@@ -1,4 +1,5 @@
 import { DIAGRAMS } from "./diagrams.js";
+import { createBlob } from "./blob.js";
 
 const WRITING = [
   { slug: "long-horizon-harnesses", title: "how to create long horizon harnesses", when: "nov 2026", href: "/writing/long-horizon-harnesses.html", media: "/photos/goldfish.mp4" },
@@ -89,6 +90,7 @@ const sc = document.createElement("canvas");
 const sx = sc.getContext("2d", { willReadFrequently: true });
 const vid = document.getElementById("pix-video");
 const img = new Image();
+const blob = createBlob();
 const CELL = 5, DOT = 3.8;
 let mode = "idle", hovered = null, box = null, raf = 0, started = 0, diagram = null, src = null;
 
@@ -100,6 +102,7 @@ const fit = () => {
   sc.width = Math.ceil(r.width / CELL);
   sc.height = Math.ceil(r.height / CELL);
   box = { w: r.width, h: r.height, dpr };
+  blob.fit(r.width, r.height, dpr);
 };
 
 const sampleLuma = (cols, rows) => {
@@ -166,69 +169,13 @@ const drawDiagram = (t) => {
   }
 };
 
-// resting state: a slowly turning ascii infinity, shaded like a tube
-const RAMP = ".,-:;=+*";
-const SEG = 360, RING = 22, TUBE = 0.17;
-const lemniscate = (t) => {
-  const d = 1 + Math.sin(t) ** 2;
-  return [Math.cos(t) / d, (Math.sin(t) * Math.cos(t)) / d, 0.22 * Math.sin(t)];
-};
-const TUBE_PTS = (() => {
-  const pts = [];
-  for (let i = 0; i < SEG; i++) {
-    const t = (i / SEG) * Math.PI * 2;
-    const c = lemniscate(t), n = lemniscate(t + 0.01);
-    const T = c.map((v, k) => n[k] - v), tl = Math.hypot(...T);
-    T.forEach((_, k) => { T[k] /= tl; });
-    let N = [T[1], -T[0], 0];
-    const nl = Math.hypot(...N) || 1;
-    N = N.map((v) => v / nl);
-    const B = [T[1] * N[2] - T[2] * N[1], T[2] * N[0] - T[0] * N[2], T[0] * N[1] - T[1] * N[0]];
-    for (let j = 0; j < RING; j++) {
-      const v = (j / RING) * Math.PI * 2, cv_ = Math.cos(v), sv = Math.sin(v);
-      const nrm = [0, 1, 2].map((k) => cv_ * N[k] + sv * B[k]);
-      pts.push([...c.map((x, k) => x + TUBE * nrm[k]), ...nrm]);
-    }
-  }
-  return pts;
-})();
-
-const drawIdle = (t) => {
-  const { w, h } = box, fs = 9, cw = fs * 0.6, lh = fs * 1.2;
-  clear();
-  ctx.font = `${fs}px ${MONO}`;
-  ctx.textBaseline = "top";
-  const cols = Math.floor(w / cw), rows = Math.floor(h / lh);
-  const zbuf = new Float32Array(cols * rows).fill(-1e9), lum = new Float32Array(cols * rows);
-  const a = t / 4200, ca = Math.cos(a), sa = Math.sin(a), tilt = 0.28, ct = Math.cos(tilt), st = Math.sin(tilt);
-  const scale = Math.min(w * 0.27, h * 0.6);
-  for (const [x, y, z, nx, ny, nz] of TUBE_PTS) {
-    const x1 = x * ca + z * sa, z1 = -x * sa + z * ca;
-    const y2 = y * ct - z1 * st, z2 = y * st + z1 * ct;
-    const nx1 = nx * ca + nz * sa, nz1 = -nx * sa + nz * ca;
-    const ny2 = ny * ct - nz1 * st, nz2 = ny * st + nz1 * ct;
-    const c = Math.round(cols / 2 + (x1 * scale) / cw), r = Math.round(rows / 2 - (y2 * scale) / lh);
-    if (c < 0 || c >= cols || r < 0 || r >= rows) continue;
-    const i = r * cols + c;
-    if (z2 <= zbuf[i]) continue;
-    zbuf[i] = z2;
-    lum[i] = Math.max(0, nx1 * -0.35 + ny2 * 0.55 + nz2 * 0.75);
-  }
-  for (let i = 0; i < lum.length; i++) {
-    if (zbuf[i] === -1e9) continue;
-    const L = lum[i];
-    ctx.fillStyle = `rgba(70,66,60,${(0.14 + 0.5 * L).toFixed(3)})`;
-    ctx.fillText(RAMP[Math.min(RAMP.length - 1, (L * RAMP.length) | 0)], (i % cols) * cw, ((i / cols) | 0) * lh);
-  }
-};
-
 const frameLoop = (now) => {
   raf = 0;
   if (!box || !cv.isConnected || document.body.classList.contains("reading")) return;
   ctx.setTransform(box.dpr, 0, 0, box.dpr, 0, 0);
   if (mode === "art") drawDiagram(now - started);
   else if (mode === "px") drawPixels();
-  else drawIdle(now);
+  else { ctx.clearRect(0, 0, box.w, box.h); blob.draw(now); }
   raf = requestAnimationFrame(frameLoop);
 };
 const run = () => { if (!raf) raf = requestAnimationFrame(frameLoop); };
@@ -254,6 +201,7 @@ const setMode = (li) => {
       src = img;
     }
     started = performance.now();
+    stage.classList.toggle("idle", mode === "idle");
     stage.classList.remove("swap");
   }, 160);
 };
@@ -261,7 +209,7 @@ const setMode = (li) => {
 const mountStage = () => {
   const stage = document.querySelector("section.here .stage");
   if (!stage) return;
-  if (cv.parentElement !== stage) stage.appendChild(cv);
+  if (cv.parentElement !== stage) stage.append(blob.canvas, cv);
   hovered = undefined;
   setMode(null);
   fit();
