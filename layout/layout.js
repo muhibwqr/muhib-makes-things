@@ -6,14 +6,14 @@ const WRITING = [
   { slug: "attention", title: "attention is all you need", note: "interactive", when: "jun 2026", href: "/writing/attention/" },
 ];
 const PROJECTS = [
-  { slug: "gpt2-latex", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "gpt-2 running in a pdf compiler" },
-  { slug: "zown", title: "zown", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a real estate agent in your texts" },
-  { slug: "imit8", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent that runs my tasks on schedule" },
-  { slug: "incinerator", title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit for heavy + duplicate files" },
-  { slug: "duaos", title: "duaos", when: "mar 2026", href: "/work/duaos/", desc: "llm-aided semantic search across religious texts" },
-  { slug: "goosetype", title: "goosetype", when: "jan 2026", href: "/layout/reel.html?p=goosetype", desc: "monkeytype for uni students. 10k tests in two weeks" },
-  { slug: "scrollify", title: "scrollify", when: "dec 2025", href: "/layout/reel.html?p=scrollify", desc: "calls someone when you're doomscrolling" },
-  { slug: "triageo", title: "triageo", when: "sep 2025", href: "/work/triageo/", desc: "watches your siem and suggests fixes" },
+  { slug: "gpt2-latex", media: "/gpt2/compiles.mp4", title: "gpt-2 in latex", when: "nov 2026", href: "/writing/gpt2-latex.html", desc: "gpt-2 running in a pdf compiler" },
+  { slug: "zown", media: "/zown/zoro.mp4", title: "zown", when: "sep 2026", href: "/writing/zown.html", desc: "zoro, a real estate agent in your texts" },
+  { slug: "imit8", media: "/imit8-demo.m4v", title: "imit8", when: "sep 2026", href: "https://github.com/muhibwqr/imit8", desc: "a computer use agent that runs my tasks on schedule" },
+  { slug: "incinerator", media: "/incinerator-app.jpg", title: "incinerator", when: "may 2026", href: "/work/incinerator/", desc: "a firepit for heavy + duplicate files" },
+  { slug: "duaos", media: "/duaos-banner.jpg", title: "duaos", when: "mar 2026", href: "/work/duaos/", desc: "llm-aided semantic search across religious texts" },
+  { slug: "goosetype", media: "/goosetype-demo.m4v", title: "goosetype", when: "jan 2026", href: "/layout/reel.html?p=goosetype", desc: "monkeytype for uni students. 10k tests in two weeks" },
+  { slug: "scrollify", media: "/scrollify-snow.jpg", title: "scrollify", when: "dec 2025", href: "/layout/reel.html?p=scrollify", desc: "calls someone when you're doomscrolling" },
+  { slug: "triageo", media: "/triageo-dash.jpg", title: "triageo", when: "sep 2025", href: "/work/triageo/", desc: "watches your siem and suggests fixes" },
 ];
 const LISTS = { writing: WRITING, projects: PROJECTS };
 const isExternal = (href) => !href.startsWith("/");
@@ -27,8 +27,20 @@ const linkAttrs = (tab, it) => isExternal(it.href)
   ? `href="${it.href}" target="_blank" rel="noopener"`
   : `href="#${tab}/${it.slug}"`;
 
+const isVideo = (src) => /\.(mp4|m4v)$/.test(src);
+const card = (tab, it, i) => `
+    <li data-slug="${it.slug}" style="--i:${i}">
+      <a class="win" ${linkAttrs(tab, it)}>
+        <span class="bar"><i></i><i></i><i></i><span class="t">${it.title}</span></span>
+        <span class="pane">${isVideo(it.media)
+          ? `<video src="${it.media}#t=0.1" muted loop playsinline preload="metadata"></video>`
+          : `<img src="${it.media}" alt="" loading="lazy" />`}</span>
+        <span class="cap">${it.desc}<span class="when">${it.when}</span></span>
+      </a>
+    </li>`;
+
 for (const [tab, list] of Object.entries(LISTS)) {
-  document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it, i) => `
+  document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it, i) => it.media ? card(tab, it, i) : `
     <li data-slug="${it.slug}" style="--i:${i}">
       <div class="row"><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</a><span class="when">${it.when}</span></div>
     </li>`).join("");
@@ -193,7 +205,9 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && route().item) clo
 document.querySelectorAll(".rows").forEach((list) => {
   list.querySelectorAll("li").forEach((li) => li.addEventListener("mouseenter", () => {
     list.querySelectorAll("li").forEach((x) => x.classList.toggle("on", x === li));
+    li.querySelector("video")?.play().catch(() => {});
   }));
+  list.querySelectorAll("li").forEach((li) => li.addEventListener("mouseleave", () => li.querySelector("video")?.pause()));
   list.addEventListener("mouseleave", () => {
     list.querySelectorAll("li").forEach((x) => x.classList.remove("on"));
   });

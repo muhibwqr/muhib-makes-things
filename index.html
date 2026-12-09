@@ -16,7 +16,7 @@
     p { margin: 0 0 1rem; text-wrap: pretty }
     .dim { color: #949088 }
 
-    .side { position: fixed; top: 14px; bottom: 14px; left: 14px; width: 300px; padding: 20px 18px; display: flex; flex-direction: column; border-radius: 14px; box-shadow: 0 1px 3px #0000000f, 1px 0 0 #00000008; overflow-y: auto; isolation: isolate;
+    .side { position: fixed; top: 14px; bottom: 14px; left: 14px; width: 300px; padding: 20px 18px; display: flex; flex-direction: column; border-radius: 14px 0 0 14px; box-shadow: 0 1px 3px #0000000f, 1px 0 0 #00000008; overflow-y: auto; isolation: isolate;
       background: #fff }
     .side .dim, .side .sq-ic { color: #6b6154 }
     .side .branch > a { color: #b3aea6 }
@@ -105,6 +105,18 @@
     .rows li.on .row > a::after { opacity: 1; transform: none }
     .rows li.on .row > a { transform: translateX(3px) }
     .rows:has(li.on) li:not(.on) .row { opacity: .4 }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; max-width: 760px; margin: 0 }
+    .win { display: block; background: #fff; border: 1px solid #0000001a; border-radius: 4px; overflow: hidden; color: #1a1a1a; box-shadow: 0 1px 2px #0000000a; transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s, opacity .2s }
+    .win:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -14px #00000047 }
+    .rows:has(li.on) li:not(.on) .win { opacity: .55 }
+    .win .bar { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-bottom: 1px solid #0000000f }
+    .win .bar i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #0000001c }
+    .win:hover .bar i:nth-child(1) { background: #ff5f57 } .win:hover .bar i:nth-child(2) { background: #febc2e } .win:hover .bar i:nth-child(3) { background: #28c840 }
+    .win .bar .t { margin-left: 6px; font-size: 12.5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+    .win .cap .when { display: block; margin-top: 6px; font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #aaa69e }
+    .win .pane { display: block; aspect-ratio: 16 / 10; background: #16161a }
+    .win .pane :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover }
+    .win .cap { display: block; padding: 9px 10px 11px; font-size: 13px; line-height: 1.4; color: #79756d }
     .rows .note { font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
     section:is([data-tab="writing"], [data-tab="projects"]).here { display: flex; flex-direction: column; min-height: calc(100vh - 114px); padding-top: 32px }
     .stage { display: block; width: 120px; height: auto; margin: auto auto 0; padding-top: 48px; opacity: .85 }
@@ -126,6 +138,8 @@
     .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 
     @media (max-width: 860px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+      .win .cap { font-size: 12px; padding: 8px 9px 10px }
       .side { position: sticky; top: 0; inset: auto 0 auto 0; width: auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); border-radius: 0; box-shadow: 0 1px 0 #0000000f; overflow: visible; z-index: 5 }
       .dir { display: flex; align-items: center; gap: 16px }
       .dir { margin: 0 }
@@ -180,7 +194,7 @@
       <p class="lede after">success to me isn't number, it's a life lived that changes life for others.</p>
     </section>
     <section data-tab="writing"><ul class="rows"></ul><img class="stage" src="/tree.png" alt="" /></section>
-    <section data-tab="projects"><ul class="rows"></ul><img class="stage" src="/rings.png" alt="" /></section>
+    <section data-tab="projects"><ul class="rows cards"></ul><img class="stage" src="/rings.png" alt="" /></section>
     <section data-tab="community"><iframe id="community-frame" title="community"></iframe></section>
     <footer class="m-foot" hidden></footer>
   </main>
