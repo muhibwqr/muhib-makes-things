@@ -106,24 +106,24 @@
     .rows li.on .row > a::after { opacity: 1; transform: none }
     .rows li.on .row > a { transform: translateX(3px) }
     .rows:has(li.on) li:not(.on) .row { opacity: .4 }
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 }
     .cards li { position: relative }
     .win { position: relative; display: block; aspect-ratio: 6 / 4; overflow: hidden; border-radius: 10px; background: linear-gradient(160deg, #1b1d24, #0d0e12); color: #fff; transition: transform .3s cubic-bezier(.34,1.4,.5,1), opacity .3s; -webkit-mask-image: -webkit-radial-gradient(white, black) }
     .win:active { transform: scale(.965); transition-duration: .08s }
     .win > :is(img, video, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.001); transition: transform .6s cubic-bezier(.22,1,.36,1) }
     .win:hover > :is(img, video, canvas) { transform: scale(1.045) }
     .win > .fish-src { width: 1px; height: 1px; opacity: 0; pointer-events: none }
-    .win .glass { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 16px; isolation: isolate }
+    .win .glass { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 10px; isolation: isolate }
     .win .glass::before { content: ""; position: absolute; inset: -20% 0 0 0; z-index: -1; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); background: linear-gradient(180deg, transparent 20%, #05060a73); -webkit-mask-image: linear-gradient(transparent, #000 55%); mask-image: linear-gradient(transparent, #000 55%) }
-    .win .txt { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
-    .win .t { font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em }
-    .win .cap { font-size: 12px; line-height: 1.45; color: #ffffffb8 }
-    .win .when { font-size: 10.5px; color: #ffffff73 }
-    .win .pill { flex: 0 0 auto; padding: 9px 16px; border-radius: 12px; background: #46464a99; -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); font-size: 12px; font-weight: 500; transition: background .15s }
+    .win .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+    .win .t { font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em }
+    .win .cap { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 11px; line-height: 1.35; color: #ffffffb8 }
+    .win .when { font-size: 9.5px; color: #ffffff73 }
+    .win .pill { flex: 0 0 auto; padding: 5px 9px; border-radius: 8px; background: #46464a99; -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); font-size: 10.5px; font-weight: 500; transition: background .15s }
     .win:hover .pill { background: #323236bf }
-    .ctrls { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; gap: 6px; opacity: 0; transition: opacity .2s }
+    .ctrls { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; gap: 6px; opacity: 0; transition: opacity .2s }
     .cards li:hover .ctrls, .ctrls:focus-within { opacity: 1 }
-    .ctrls button { -webkit-appearance: none; appearance: none; border: 1px solid #ffffff2e; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 11px; line-height: 1.4; color: #fff; background: #19191c73; -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); cursor: pointer }
+    .ctrls button { -webkit-appearance: none; appearance: none; border: 1px solid #ffffff2e; border-radius: 999px; padding: 2px 7px; font: inherit; font-size: 10px; line-height: 1.4; color: #fff; background: #19191c73; -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); cursor: pointer }
     .cards li.rowish { grid-column: 1 / -1; border-top: 1px solid #00000024 }
     .cards li.rowish:first-of-type, .cards li:not(.rowish) + li.rowish { margin-top: 8px }
     .cards li.rowish:last-child { border-bottom: 1px solid #00000024 }
@@ -154,6 +154,11 @@
 
     @media (max-width: 860px) {
       .cards { grid-template-columns: 1fr; gap: 14px }
+      .win .glass { padding: 14px; gap: 12px }
+      .win .t { font-size: 15px }
+      .win .cap { font-size: 12px; -webkit-line-clamp: 3 }
+      .win .when { font-size: 10.5px }
+      .win .pill { padding: 8px 14px; border-radius: 11px; font-size: 12px }
       .cards li.rowish .row .desc { display: block; flex-basis: 100%; font-size: 14px }
       .side { position: sticky; top: 0; inset: auto 0 auto 0; width: auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); border-radius: 0; box-shadow: 0 1px 0 #0000000f; overflow: visible; z-index: 5 }
       .dir { display: flex; align-items: center; gap: 16px }
