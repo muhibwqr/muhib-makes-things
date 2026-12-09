@@ -21,7 +21,6 @@ const isExternal = (href) => !href.startsWith("/");
 
 const sections = [...document.querySelectorAll("main section")];
 const branches = [...document.querySelectorAll(".branch")];
-const title = document.getElementById("title");
 const frame = document.getElementById("reader-frame");
 const full = document.getElementById("reader-full");
 const crumb = document.getElementById("crumb");
@@ -48,11 +47,7 @@ const route = () => {
 
 const show = () => {
   const { tab, item } = route();
-  sections.forEach((s) => {
-    const on = s.dataset.tab === tab;
-    s.classList.toggle("here", on);
-    if (on) title.textContent = s.dataset.title || "";
-  });
+  sections.forEach((s) => s.classList.toggle("here", s.dataset.tab === tab));
   branches.forEach((b) => b.classList.toggle("here", b.dataset.tab === tab));
   document.querySelectorAll(".kids a").forEach((a) => a.classList.toggle("open", !!item && a.closest(".branch").dataset.tab === tab && a.dataset.slug === item.slug));
   document.body.classList.toggle("reading", !!item);

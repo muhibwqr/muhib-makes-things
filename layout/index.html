@@ -20,13 +20,13 @@
     .side .dim, .side .branch > a, .side .sq-ic { color: #6b6154 }
     .side .branch > a:hover, .side .branch.here > a, .side .sq-ic:hover { color: #1a1a1a }
     .side .sq-ic.is-copied { color: #1f8a4c }
-    .dir { display: grid; grid-template-columns: auto 1fr; align-items: center }
+    .dir { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px }
     .dir .branch { grid-column: 1 / -1 }
-    .home-link { display: block; margin: 0 0 22px; line-height: 0; opacity: .85; transition: opacity .2s; width: max-content }
+    .home-link { display: block; margin: 0 0 16px; line-height: 0; opacity: .85; transition: opacity .2s; width: max-content }
     .home-link:hover { opacity: 1 }
     .morph-art { margin: 0; font-family: ui-monospace, Menlo, Monaco, monospace; font-size: 3.2px; line-height: 1; white-space: pre; color: #1a1a1a }
 
-    .dir .name { justify-self: end; margin-bottom: 22px; font-weight: 500; font-size: 15px; line-height: 1.2; letter-spacing: -.01em }
+    .dir .name { margin-bottom: 16px; font-weight: 500; font-size: 14px; line-height: 1.2; letter-spacing: -.01em }
     .branch { margin: 0 }
     .branch > a { display: inline-block; padding: 1px 0 }
     .branch > a { color: #949088; transition: color .2s }
@@ -59,8 +59,6 @@
     .signature { height: 26px; opacity: .8 }
 
     main { margin-left: 330px; padding: 34px 48px 80px; max-width: 960px }
-    main h1 { display: flex; align-items: baseline; justify-content: space-between; max-width: 550px; margin: 0 0 20px; font-size: 17px; font-weight: 500; line-height: 1.6; letter-spacing: -.01em }
-    main h1:empty { display: none }
     section { display: none; max-width: 550px }
     section.here { display: block; animation: show .35s ease }
     section[data-tab="home"] { padding-top: 32px }
@@ -68,9 +66,9 @@
     body.reading main { visibility: hidden }
 
     .rows { list-style: none; margin: 0; padding: 0 }
-    .rows li { border-top: 1px solid #0000000f }
-    .rows li:last-child { border-bottom: 1px solid #0000000f }
-    .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px; padding: 9px 0; transition: opacity .2s }
+    .rows li { border-top: 1px solid #00000009 }
+    .rows li:last-child { border-bottom: 1px solid #00000009 }
+    .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px; padding: 5px 0; transition: opacity .2s }
     .row .when { font: 400 11.5px/1 ui-monospace, Menlo, monospace; color: #aaa69e; font-variant-numeric: tabular-nums }
     .row .when { white-space: nowrap }
     .row > a { color: #1a1a1a; transition: transform .25s cubic-bezier(.22,1,.36,1) }
@@ -103,8 +101,7 @@
       .m-foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid #0000000f }
       .m-foot .bio { border: 0; padding: 0 }
       main { margin: 0; padding: 24px 24px 48px }
-      main h1 { margin-bottom: 24px }
-      section[data-tab="home"] { padding-top: 8px }
+        section[data-tab="home"] { padding-top: 8px }
       .reader { inset: 0; border-radius: 0 }
     }
   </style>
@@ -136,16 +133,15 @@
   </aside>
 
   <main>
-    <h1 id="title"></h1>
-    <section data-tab="home" data-title="">
+    <section data-tab="home">
       <p class="lede">right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo</a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars</a>. i spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown</a>.</p>
       <p class="lede">in the past, i was homeschooled, moved around a ton, built computers, clothing brands, &amp; social media &amp; automation agencies.</p>
       <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
       <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <p class="lede after">success to me isn't number, it's a life lived that changes life for others.</p>
     </section>
-    <section data-tab="writing" data-title="writing"><ul class="rows"></ul><img class="stage" src="/tree.png" alt="" /></section>
-    <section data-tab="projects" data-title="projects"><ul class="rows"></ul><img class="stage" src="/rings.png" alt="" /></section>
+    <section data-tab="writing"><ul class="rows"></ul><img class="stage" src="/tree.png" alt="" /></section>
+    <section data-tab="projects"><ul class="rows"></ul><img class="stage" src="/rings.png" alt="" /></section>
     <footer class="m-foot" hidden></footer>
   </main>
 
