@@ -80,14 +80,7 @@
     .rows li.on .row > a { transform: translateX(3px) }
     .rows:has(li.on) li:not(.on) .row { opacity: .4 }
     .rows .note { font: 400 10.5px/1 ui-monospace, Menlo, monospace; color: #949088; margin-left: .6em; padding: 2px 5px; border: 1px solid #0000001a; border-radius: 3px; vertical-align: 1px }
-    .stage { position: relative; width: 100%; aspect-ratio: 2.2 / 1; margin: 0 0 22px; border-radius: 4px; overflow: hidden }
-    .stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: opacity .16s ease }
-    .stage.swap canvas, .stage.swap .cap { opacity: 0 }
-    .stage .idle-art { position: absolute; z-index: 1; inset: 10% 0; width: 100%; height: 80%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity .3s ease }
-    .stage.idle .idle-art { opacity: .9 }
-    .stage .cap { position: absolute; left: 10px; bottom: 8px; font: 400 10.5px/1.4 ui-monospace, Menlo, monospace; color: #ffffffb3; text-shadow: 0 1px 2px #0006; pointer-events: none; transition: opacity .16s ease }
-    .stage .cap.light { color: #949088; text-shadow: none }
-    .pix-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+    .stage { display: block; width: 100%; aspect-ratio: 2.2 / 1; margin: 36px 0 0; padding: 4% 0; object-fit: contain; opacity: .9 }
 
     .reader { position: fixed; top: 14px; right: 14px; bottom: 14px; left: 330px; display: none; flex-direction: column; background: #fdfdfc; border-radius: 0 0 18px 0; box-shadow: 0 1px 3px #0000000f; overflow: hidden; z-index: 10 }
     body.reading .reader { display: flex; animation: slide .35s cubic-bezier(.22,1,.36,1) }
@@ -151,12 +144,11 @@
       <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <p class="lede after">success to me isn't number, it's a life lived that changes life for others.</p>
     </section>
-    <section data-tab="writing" data-title="writing"><div class="stage idle"><img class="idle-art" src="/tree.png" alt="" /><span class="cap"></span></div><ul class="rows"></ul></section>
-    <section data-tab="projects" data-title="projects"><div class="stage idle"><img class="idle-art" src="/rings.png" alt="" /><span class="cap"></span></div><ul class="rows"></ul></section>
+    <section data-tab="writing" data-title="writing"><ul class="rows"></ul><img class="stage" src="/tree.png" alt="" /></section>
+    <section data-tab="projects" data-title="projects"><ul class="rows"></ul><img class="stage" src="/rings.png" alt="" /></section>
     <footer class="m-foot" hidden></footer>
   </main>
 
-  <video class="pix-src" id="pix-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
 
   <div class="reader" id="reader">
     <div class="reader-bar">
