@@ -98,7 +98,7 @@ const stripChrome = (extraCss = "") => (e) => {
 
 // pieces keep their own design; only their links back to the old home go, and the bar takes their colour
 const PIECE_CSS = `header.masthead,body>nav,.wfmt-index,.wfmt-home,footer>.cta,body>.bar .logo,body>.bar .back{display:none!important}
-body.maker .wfmt-side{top:40px!important}.wfmt-top,body>.bar{justify-content:flex-end!important}`;
+html,body{overflow-x:clip!important}body.maker .wfmt-side{top:40px!important}.wfmt-top,body>.bar{justify-content:flex-end!important}`;
 const isDark = (rgb) => {
   const [r, g, b] = (rgb.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
   return 0.299 * r + 0.587 * g + 0.114 * b < 128;
@@ -120,8 +120,9 @@ frame.addEventListener("load", () => {
   doc.head.append(st);
   fitBar();
   new MutationObserver(fitBar).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+  doc.body.addEventListener("transitionend", (e) => e.target === doc.body && fitBar());
 });
-communityFrame.addEventListener("load", stripChrome(".content.post{border-top:0!important}.wheel-section{height:72vh!important;margin-top:9vh!important}.wheel,.wheel-label{left:52%!important}.wheel-title{left:5%!important;max-width:27%!important;font-size:clamp(22px,2.6vw,34px)!important;line-height:1.2}.wheel-index{right:24px!important}"));
+communityFrame.addEventListener("load", stripChrome(".content.post{border-top:0!important}@media(min-width:721px){.wheel-section{--h:min(72vh,calc(78vw - 346px));height:var(--h)!important;margin-top:max(24px,calc((100vh - var(--h))/2 - 24px))!important}.wheel,.wheel-label{left:calc(66% - 135px)!important}.wheel-title{left:5%!important;max-width:27%!important;font-size:clamp(22px,2.6vw,34px)!important;line-height:1.2}.wheel-index{right:24px!important}}@media(min-width:721px) and (max-width:999px){.wheel-section{--h:min(72vh,calc(114vw - 330px))}.wheel,.wheel-label{left:calc(50% - 120px)!important}.wheel-title{display:none!important}}@media(max-width:720px){.wheel-section{height:min(calc(100vh - 150px),calc(114vw - 40px))!important;margin-top:max(24px,calc(50vh - 57vw - 60px))!important}.wheel-title{top:calc(50% - 50vw - 6px)!important}}"));
 
 const closeReader = () => { location.hash = route().tab; };
 addEventListener("keydown", (e) => { if (e.key === "Escape" && route().item) closeReader(); });
