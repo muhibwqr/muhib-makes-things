@@ -51,14 +51,28 @@
     .rows:has(li.on) li:not(.on) > :first-child { color: #aaa69e }
     .rows .note { color: #aaa69e; margin-left: .45em }
     .rows .when { color: #949088; white-space: nowrap; font-variant-numeric: tabular-nums }
-    .peek { margin: 1.6rem 0 0; aspect-ratio: 16 / 9; background: #e8e6e0; overflow: hidden; border-radius: 3px }
-    .peek:empty { display: none }
-    .peek :is(video, img) { display: block; width: 100%; height: 100%; object-fit: cover; animation: show .3s ease }
+    .pop { position: fixed; left: 0; top: 0; width: 320px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #1e1e20; box-shadow: 0 10px 30px #0000001f, 0 1px 3px #00000014; opacity: 0; transform: translateY(4px) scale(.97); transform-origin: left center; transition: opacity .18s ease, transform .25s cubic-bezier(.22,1,.36,1), top .25s cubic-bezier(.22,1,.36,1); pointer-events: none; z-index: 20 }
+    .pop.in { opacity: 1; transform: none }
+    .pop canvas { display: block; width: 100%; height: 100% }
+    .pix-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+    .rows li a { cursor: pointer }
+    .rows li.open > :first-child { color: #1a1a1a }
+
+    .reader { position: fixed; top: 14px; right: 14px; bottom: 14px; left: 0; display: none; flex-direction: column; background: #fdfdfc; border-radius: 0 0 18px 0; box-shadow: 0 1px 3px #0000000f, -1px 0 0 #00000008; overflow: hidden; z-index: 10 }
+    body.reading .reader { display: flex; animation: slide .35s cubic-bezier(.22,1,.36,1) }
+    @keyframes slide { from { opacity: 0; transform: translateX(16px) } }
+    .reader-bar { display: flex; justify-content: flex-end; gap: 14px; padding: 10px 16px; font-size: 13px; color: #949088; border-bottom: 1px solid #00000010 }
+    .reader-bar a:hover { color: #1a1a1a }
+    .reader iframe { flex: 1; width: 100%; border: 0; background: #fff }
+    body.reading main section { max-width: 330px }
+    body.reading .rows .when { display: none }
 
     .home-ascii { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px }
     .ascii-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 
     @media (max-width: 860px) {
+      .reader { inset: 0 !important; border-radius: 0 }
+      body.reading main section { max-width: none }
       .side { position: static; width: auto; margin: 12px; border-radius: 0 0 0 16px }
       .side nav { flex-direction: row; align-items: center; gap: 16px }
       .who { margin: 28px 0 22px }
@@ -114,7 +128,6 @@
           <li><a href="/writing/backpropagation-ambition-and-injustice.html">backpropagation, ambition, and injustice</a><span class="when">aug 2026</span></li>
           <li data-media="/spider-web.mp4"><a href="/writing/attention/">attention is all you need<span class="note">interactive</span></a><span class="when">jun 2026</span></li>
         </ul>
-      <figure class="peek"></figure>
     </section>
 
     <section data-tab="projects" data-title="projects">
@@ -129,9 +142,19 @@
           <li data-media="/scrollify-demo.m4v"><span><a href="/work/scrollify/">scrollify</a></span><span class="when">dec 2025</span></li>
           <li data-media="/triageo-dash.jpg"><span><a href="/work/triageo/">triageo</a></span><span class="when">sep 2025</span></li>
         </ul>
-      <figure class="peek"></figure>
     </section>
   </main>
+
+  <div class="pop" id="pop" aria-hidden="true"><canvas></canvas></div>
+  <video class="pix-src" id="pix-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+
+  <div class="reader" id="reader">
+    <div class="reader-bar">
+      <a id="reader-full" href="#" target="_blank" rel="noopener">open full page ↗</a>
+      <a id="reader-close" href="#">close ✕</a>
+    </div>
+    <iframe id="reader-frame" title="article"></iframe>
+  </div>
 
   <script type="module" src="/site.js"></script>
   <script type="module" src="/shade.js"></script>
@@ -139,33 +162,149 @@
     const links = [...document.querySelectorAll(".side nav a")];
     const sections = [...document.querySelectorAll("main section")];
     const title = document.getElementById("title");
+    const reader = document.getElementById("reader");
+    const frame = document.getElementById("reader-frame");
+    const full = document.getElementById("reader-full");
+    const main = document.querySelector("main");
+
+    // hash is "#tab" or "#tab:/path/to/page"
+    const route = () => {
+      const [tab, page] = location.hash.slice(1).split(":");
+      return { tab: sections.some((s) => s.dataset.tab === tab) ? tab : "home", page: page || "" };
+    };
     const show = () => {
-      const id = sections.some((s) => `#${s.dataset.tab}` === location.hash) ? location.hash.slice(1) : "home";
+      const { tab, page } = route();
       sections.forEach((s) => {
-        const on = s.dataset.tab === id;
+        const on = s.dataset.tab === tab;
         s.classList.toggle("here", on);
         if (on) title.textContent = s.dataset.title;
       });
-      links.forEach((a) => a.classList.toggle("here", a.hash === `#${id}`));
+      links.forEach((a) => a.classList.toggle("here", a.hash === `#${tab}`));
+      document.querySelectorAll(".rows li").forEach((li) => li.classList.toggle("open", !!page && li.querySelector("a")?.getAttribute("href") === page));
+      document.body.classList.toggle("reading", !!page);
+      if (!page) return;
+      reader.style.left = `${main.getBoundingClientRect().left + 40 + 330 + 40}px`;
+      full.href = page;
+      if (frame.dataset.page !== page) { frame.dataset.page = page; frame.src = page; }
+      hidePop();
     };
     addEventListener("hashchange", show);
-    show();
+    addEventListener("resize", () => document.body.classList.contains("reading") && show());
 
-    const tag = (src) => /\.(mp4|m4v)$/.test(src)
-      ? `<video src="${src}" autoplay muted loop playsinline preload="auto"></video>`
-      : `<img src="${src}" alt="" />`;
-    document.querySelectorAll(".rows").forEach((list) => {
-      const peek = list.nextElementSibling;
-      const items = [...list.querySelectorAll("li[data-media]")];
-      const pick = (li) => {
-        if (li.classList.contains("on")) return;
-        items.forEach((x) => x.classList.toggle("on", x === li));
-        peek.innerHTML = tag(li.dataset.media);
-      };
-      items.forEach((li) => ["mouseenter", "focusin"].forEach((ev) => li.addEventListener(ev, () => pick(li))));
-      list.addEventListener("mouseleave", () => items.forEach((x) => x.classList.remove("on")));
-      if (items[0]) peek.innerHTML = tag(items[0].dataset.media);
+    // pages in the reader drop the site-wide dark test and their own nav
+    frame.addEventListener("load", () => {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      doc.querySelectorAll("style").forEach((st) => st.textContent.includes("site-wide background test") && st.remove());
+      const st = doc.createElement("style");
+      st.textContent = "header.masthead,.wfmt-top{display:none!important}";
+      doc.head.appendChild(st);
     });
+
+    document.querySelectorAll(".rows li a").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (!href.startsWith("/")) return;
+      a.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        location.hash = `${route().tab}:${href}`;
+      });
+    });
+    document.getElementById("reader-close").addEventListener("click", (e) => {
+      e.preventDefault();
+      location.hash = route().tab;
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && route().page) location.hash = route().tab; });
+
+    // hover: the row's video pops up beside the list, drawn as gold pixels
+    const pop = document.getElementById("pop");
+    const cv = pop.querySelector("canvas");
+    const ctx = cv.getContext("2d");
+    const sc = document.createElement("canvas");
+    const sx = sc.getContext("2d", { willReadFrequently: true });
+    const vid = document.getElementById("pix-video");
+    const img = new Image();
+    const P = 5, C = 3.8;
+    let src = null, raf = 0, shown = false;
+    const fit = () => {
+      const r = pop.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      sc.width = Math.ceil(r.width / P); sc.height = Math.ceil(r.height / P);
+      return { w: r.width, h: r.height, dpr };
+    };
+    let box = null;
+    const draw = () => {
+      raf = 0;
+      if (!shown || !box) return;
+      const ready = src === vid ? vid.readyState >= 2 : img.complete && img.naturalWidth;
+      const { w, h, dpr } = box, cols = sc.width, rows = sc.height;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#1e1e20"; ctx.fillRect(0, 0, w, h);
+      let L = null, lo = 1, hi = 0;
+      if (ready) {
+        const vw = src.videoWidth || src.naturalWidth, vh = src.videoHeight || src.naturalHeight;
+        const k = Math.max(cols / vw, rows / vh), cw = cols / k, ch = rows / k;
+        sx.drawImage(src, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, cols, rows);
+        const px = sx.getImageData(0, 0, cols, rows).data;
+        L = new Float32Array(cols * rows);
+        for (let i = 0; i < L.length; i++) {
+          const x = (0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2]) / 255;
+          L[i] = x; lo = Math.min(lo, x); hi = Math.max(hi, x);
+        }
+      }
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fillRect(c * P, r * P, C, C);
+        if (!L) continue;
+        const a = Math.pow(Math.max(0, (L[r * cols + c] - lo) / Math.max(hi - lo, 1e-3)), 1.6);
+        ctx.fillStyle = `rgba(255,${(150 + 70 * a) | 0},${(40 + 60 * a * a) | 0},${(a * 0.98).toFixed(3)})`;
+        ctx.fillRect(c * P, r * P, C, C);
+      }
+      if (src === vid || !ready) raf = requestAnimationFrame(draw);
+    };
+    const hidePop = () => {
+      shown = false;
+      pop.classList.remove("in");
+      vid.pause();
+    };
+    const showPop = (li) => {
+      if (document.body.classList.contains("reading") || matchMedia("(hover: none)").matches) return;
+      const media = li.dataset.media;
+      if (/\.(mp4|m4v)$/.test(media)) {
+        if (!vid.src.endsWith(media)) vid.src = media;
+        vid.play().catch(() => {});
+        src = vid;
+      } else {
+        if (!img.src.endsWith(media)) img.src = media;
+        src = img;
+      }
+      const list = li.closest(".rows").getBoundingClientRect(), row = li.getBoundingClientRect();
+      const h = pop.offsetHeight;
+      const top = Math.max(14, Math.min(innerHeight - h - 14, row.top + row.height / 2 - h / 2));
+      pop.style.left = `${list.right + 36}px`;
+      pop.style.top = `${top}px`;
+      if (!shown) box = fit();
+      shown = true;
+      pop.classList.add("in");
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+
+    document.querySelectorAll(".rows").forEach((list) => {
+      const items = [...list.querySelectorAll("li[data-media]")];
+      items.forEach((li) => li.addEventListener("mouseenter", () => {
+        items.forEach((x) => x.classList.toggle("on", x === li));
+        showPop(li);
+      }));
+      list.querySelectorAll("li:not([data-media])").forEach((li) => li.addEventListener("mouseenter", () => {
+        items.forEach((x) => x.classList.remove("on"));
+        hidePop();
+      }));
+      list.addEventListener("mouseleave", () => {
+        items.forEach((x) => x.classList.remove("on"));
+        hidePop();
+      });
+    });
+    addEventListener("scroll", hidePop, { passive: true });
+    show();
   </script>
 </body>
 </html>
