@@ -28,13 +28,14 @@ const linkAttrs = (tab, it) => isExternal(it.href)
   : `href="#${tab}/${it.slug}"`;
 
 const isVideo = (src) => /\.(mp4|m4v)$/.test(src);
+const pill = (href) => isExternal(href) ? "visit ↗" : href.includes("reel") ? "watch →" : "writeup →";
 const card = (tab, it, i) => `
     <li data-slug="${it.slug}" style="--i:${i}">
       <a class="win" ${linkAttrs(tab, it)}>
         ${isVideo(it.media)
           ? `<video src="${it.media}#t=0.1" muted loop playsinline preload="metadata"></video>`
           : `<img src="${it.media}" alt="" loading="lazy" />`}
-        <span class="glass"><span class="t">${it.title}<span class="when">${it.when}</span></span><span class="cap">${it.desc}</span></span>
+        <span class="glass"><span class="txt"><span class="t">${it.title}</span><span class="cap">${it.desc}</span><span class="when">${it.when}</span></span><span class="pill">${pill(it.href)}</span></span>
       </a>
     </li>`;
 
