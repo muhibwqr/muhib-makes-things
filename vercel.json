@@ -73,6 +73,10 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/layout/index.html"
+    },
+    {
       "source": "/resume",
       "destination": "/resume.pdf"
     },
