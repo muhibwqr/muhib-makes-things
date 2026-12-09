@@ -28,8 +28,8 @@ const linkAttrs = (tab, it) => isExternal(it.href)
   : `href="#${tab}/${it.slug}"`;
 
 for (const [tab, list] of Object.entries(LISTS)) {
-  document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it) => `
-    <li data-slug="${it.slug}">
+  document.querySelector(`section[data-tab="${tab}"] .rows`).innerHTML = list.map((it, i) => `
+    <li data-slug="${it.slug}" style="--i:${i}">
       <div class="row"><a ${linkAttrs(tab, it)}>${it.title}${it.note ? `<span class="note">${it.note}</span>` : ""}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</a><span class="when">${it.when}</span></div>
     </li>`).join("");
   document.querySelector(`.branch[data-tab="${tab}"] .kids`).innerHTML = list.map((it) =>
@@ -67,15 +67,38 @@ const loadPiece = (href) => new Promise((resolve) => {
   frame.src = href;
 });
 let navId = 0;
+let lastTab = route().tab;
+const VT_KINDS = ["vt-open", "vt-close", "vt-switch"];
+// opening a piece grows it as a circle from the click; leaving shrinks it back; other pages fade in from a blur
+const transitionKind = (item, tab) => {
+  const reading = document.body.classList.contains("reading");
+  if (item && !reading) return "vt-open";
+  if (!item && reading) return "vt-close";
+  return tab !== lastTab || item ? "vt-switch" : "";
+};
+addEventListener("pointerdown", (e) => {
+  document.documentElement.style.setProperty("--vx", `${e.clientX}px`);
+  document.documentElement.style.setProperty("--vy", `${e.clientY}px`);
+}, true);
+const replayRows = (tab) => {
+  const section = sections.find((s) => s.dataset.tab === tab);
+  if (!section || tab === lastTab) return;
+  section.classList.remove("enter");
+  void section.offsetWidth;
+  section.classList.add("enter");
+};
 const navigate = async () => {
   const id = ++navId;
-  const { item } = route();
+  const { tab, item } = route();
   if (item) await loadPiece(item.href);
   if (id !== navId) return;
-  if (!document.startViewTransition) return show();
+  const kind = transitionKind(item, tab);
+  const update = () => { show(); if (!item) replayRows(tab); lastTab = tab; };
+  if (!document.startViewTransition || !kind) return update();
   const root = document.documentElement;
-  root.classList.toggle("vt-mode", !!item !== document.body.classList.contains("reading"));
-  document.startViewTransition(show).finished.finally(() => root.classList.remove("vt-mode"));
+  root.classList.remove(...VT_KINDS);
+  root.classList.add(kind);
+  document.startViewTransition(update).finished.finally(() => root.classList.remove(kind));
 };
 addEventListener("hashchange", navigate);
 

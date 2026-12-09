@@ -76,11 +76,24 @@
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.22,1,.36,1) }
     .side { view-transition-name: side }
     ::view-transition-group(side) { animation-duration: .4s; animation-timing-function: cubic-bezier(.22,1,.36,1) }
-    html.vt-mode .side { view-transition-name: none }
-    html.vt-mode::view-transition-old(root) { animation: vt-out .16s ease-out both }
-    html.vt-mode::view-transition-new(root) { animation: vt-in .42s cubic-bezier(.22,1,.36,1) .06s both }
-    @keyframes vt-out { to { opacity: 0 } }
-    @keyframes vt-in { from { opacity: 0; transform: translateY(8px) } }
+    html:is(.vt-open, .vt-close) .side { view-transition-name: none }
+    html.vt-open::view-transition-old(root) { animation: none }
+    html.vt-open::view-transition-new(root) { animation: vt-grow .62s cubic-bezier(.7,0,.25,1) both }
+    html.vt-close::view-transition-new(root) { animation: none }
+    html.vt-close::view-transition-old(root) { z-index: 1; animation: vt-shrink .5s cubic-bezier(.7,0,.25,1) both }
+    @keyframes vt-grow { from { clip-path: circle(0 at var(--vx, 50%) var(--vy, 50%)) } to { clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 50%)) } }
+    @keyframes vt-shrink { from { clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 50%)) } to { clip-path: circle(0 at var(--vx, 50%) var(--vy, 50%)) } }
+    html.vt-switch::view-transition-old(root) { animation: vt-blur-out .22s ease-in both }
+    html.vt-switch::view-transition-new(root) { animation: vt-blur-in .5s cubic-bezier(.22,1,.36,1) .08s both }
+    @keyframes vt-blur-out { to { opacity: 0; filter: blur(6px) } }
+    @keyframes vt-blur-in { from { opacity: 0; filter: blur(10px); transform: scale(.985) } }
+    section.enter .rows li { animation: row-in .5s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 40ms + 120ms) both }
+    section.enter .stage { animation: row-in .7s cubic-bezier(.22,1,.36,1) .35s both }
+    @keyframes row-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px) } }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+      section.enter :is(.rows li, .stage) { animation: none }
+    }
     section[data-tab="home"] { padding-top: 32px }
     section[data-tab="community"] { max-width: none; margin: -34px -48px -80px }
     #community-frame { display: block; width: 100%; height: 100vh; border: 0 }
