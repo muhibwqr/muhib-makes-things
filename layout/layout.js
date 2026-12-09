@@ -53,7 +53,7 @@ const show = () => {
   sections.forEach((s) => {
     const on = s.dataset.tab === tab;
     s.classList.toggle("here", on);
-    if (on) title.innerHTML = s.dataset.title && `${s.dataset.title}<span class="count">${String(LISTS[tab].length).padStart(2, "0")}</span>`;
+    if (on) title.textContent = s.dataset.title || "";
   });
   branches.forEach((b) => b.classList.toggle("here", b.dataset.tab === tab));
   document.querySelectorAll(".kids a").forEach((a) => a.classList.toggle("open", !!item && a.closest(".branch").dataset.tab === tab && a.dataset.slug === item.slug));
