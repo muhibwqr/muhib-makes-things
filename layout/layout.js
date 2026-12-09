@@ -88,6 +88,30 @@ const replayRows = (tab) => {
   void section.offsetWidth;
   section.classList.add("enter");
 };
+// a tiny filtered-noise whoosh on page changes; silent for reduced motion
+let audio;
+const whoosh = (big) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  audio ||= new AudioContext();
+  const t = audio.currentTime, len = big ? 0.32 : 0.22;
+  const buf = audio.createBuffer(1, Math.ceil(audio.sampleRate * len), audio.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  const src = audio.createBufferSource();
+  src.buffer = buf;
+  const band = audio.createBiquadFilter();
+  band.type = "bandpass";
+  band.Q.value = 1.2;
+  band.frequency.setValueAtTime(big ? 380 : 700, t);
+  band.frequency.exponentialRampToValueAtTime(big ? 2600 : 2200, t + len);
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(big ? 0.09 : 0.06, t + len * 0.35);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  src.connect(band).connect(gain).connect(audio.destination);
+  src.start(t);
+};
+
 const navigate = async () => {
   const id = ++navId;
   const { tab, item } = route();
@@ -95,6 +119,7 @@ const navigate = async () => {
   if (id !== navId) return;
   const kind = transitionKind(item, tab);
   if (lastTab === "community" && tab !== "community") resetWheel();
+  if (kind) whoosh(!!item);
   const update = () => { show(); if (!item) replayRows(tab); lastTab = tab; };
   if (!document.startViewTransition || !kind) return update();
   const root = document.documentElement;
