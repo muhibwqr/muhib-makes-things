@@ -32,6 +32,27 @@ const isExternal = (href) => !href.startsWith("/");
 const sections = [...document.querySelectorAll("main section")];
 const branches = [...document.querySelectorAll(".branch")];
 const frame = document.getElementById("reader-frame");
+const hereMark = document.querySelector(".here-mark");
+let markLayout = "";
+
+// the underline glides between tabs, but snaps when the bar itself changes shape (reading, resize)
+const placeHereMark = (forceSnap) => {
+  const link = document.querySelector(".branch.here > a");
+  hereMark.style.opacity = link ? 1 : 0;
+  if (!link) return void (markLayout = "");
+  const layout = document.body.classList.contains("reading") ? "bar" : "side";
+  const snap = forceSnap || layout !== markLayout;
+  markLayout = layout;
+  const box = link.getBoundingClientRect();
+  const dir = link.closest(".dir").getBoundingClientRect();
+  hereMark.classList.toggle("snap", snap);
+  hereMark.style.transform = `translate(${box.left - dir.left}px, ${box.bottom - dir.top + 2}px) scaleX(${box.width})`;
+  if (!snap) return;
+  void hereMark.offsetWidth;
+  hereMark.classList.remove("snap");
+};
+addEventListener("resize", () => placeHereMark(true));
+document.fonts.ready.then(() => placeHereMark(true));
 
 const linkAttrs = (tab, it) => isExternal(it.href)
   ? `href="${it.href}" target="_blank" rel="noopener"`
@@ -89,6 +110,7 @@ const show = () => {
   document.querySelectorAll(".kids a").forEach((a) => a.classList.toggle("open", !!item && a.closest(".branch").dataset.tab === tab && a.dataset.slug === item.slug));
   document.body.classList.toggle("reading", !!item);
   document.body.dataset.tab = tab;
+  placeHereMark();
   if (!item) return;
   if (frame.dataset.page !== item.href) {
     frame.dataset.page = item.href;

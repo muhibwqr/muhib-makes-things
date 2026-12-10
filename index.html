@@ -37,6 +37,11 @@
     .kids a { display: block; font-size: 13px; color: #a19c94; padding: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s }
     .kids a:hover { color: #3a3833 }
     .kids a.open { color: #1a1a1a }
+    .dir { position: relative }
+    .here-mark { position: absolute; top: 0; left: 0; width: 1px; height: 1.5px; border-radius: 2px; background: currentColor; color: #1a1a1a; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .25s }
+    .here-mark.snap { transition: opacity .25s }
+    body.reading.dark-piece .here-mark { color: #f0f0ec }
+    @media (prefers-reduced-motion: reduce) { .here-mark { transition: none } }
 
     .birds { display: block; width: calc(100% + 36px); max-width: none; margin: auto -18px -20px; padding-top: 24px; pointer-events: none }
     .bio { margin-top: 4px; padding-top: 18px; border-top: 1px solid #0000000f; color: #221f1b }
@@ -227,6 +232,7 @@
       <div class="branch" data-tab="writing"><a href="/writing">writing</a><ul class="kids"></ul></div>
       <div class="branch" data-tab="projects"><a href="/projects">projects</a><ul class="kids"></ul></div>
       <div class="branch" data-tab="community"><a href="/community">community</a><ul class="kids"></ul></div>
+      <span class="here-mark" aria-hidden="true"></span>
     </nav>
 
 
