@@ -41,6 +41,11 @@
     .birds { display: block; width: calc(100% + 36px); max-width: none; margin: auto -18px -20px; padding-top: 24px; pointer-events: none }
     .bio { margin-top: 4px; padding-top: 18px; border-top: 1px solid #0000000f; color: #221f1b }
     .bio p { margin: 0 }
+    .bio p { position: relative }
+    .tip { text-decoration: underline; text-decoration-color: #bdb9b0; text-underline-offset: 2px; cursor: help; outline: none; transition: text-decoration-color .2s }
+    .tip:is(:hover, :focus) { text-decoration-color: #1a1a1a }
+    .tip-pop { position: absolute; z-index: 2; top: calc(100% + 8px); left: -8px; right: -8px; padding: 10px 12px; border-radius: 10px; background: #1c1c1f; color: #f0f0ec; font-size: 12.5px; line-height: 1.5; box-shadow: 0 8px 24px #00000029; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .18s ease, transform .18s ease }
+    .tip:is(:hover, :focus) .tip-pop { opacity: 1; transform: none }
     body.reading .bio { display: none }
     body.reading .side-foot { border-top: 1px solid #0000000f }
     .lede { color: #3a3833; margin: 0 0 14px }
@@ -203,6 +208,7 @@
       .dir .kids, .side .birds { display: none !important }
       .m-foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid #0000000f }
       .m-foot .bio { border: 0; padding: 0 }
+      .tip { cursor: pointer }
       body:not([data-tab="home"]) .m-foot { display: none }
       .m-foot .birds { display: block !important; width: calc(100% + 48px); margin: 8px -24px -48px; padding: 0 }
       main { margin: 0; padding: 24px 24px 48px }
@@ -225,7 +231,7 @@
 
 
     <div class="bio">
-      <p>i love meeting new people, pushing myself, coffee, travelling, a good sparring sesh, and public speaking so reach out!</p>
+      <p>i love meeting new people, pushing myself, coffee, travelling, a good sparring sesh, and <span class="tip" tabindex="0" aria-describedby="speak-tip">public speaking<span class="tip-pop" id="speak-tip" role="tooltip">i've spoken at summits and conferences, mc'd different gatherings, and given motivational speeches as well!</span></span> so reach out!</p>
     </div>
 
     <div class="side-foot">
