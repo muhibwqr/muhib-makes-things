@@ -41,7 +41,7 @@
     .birds { display: block; width: calc(100% + 36px); max-width: none; margin: auto -18px -20px; padding-top: 24px; pointer-events: none }
     .bio { margin-top: 4px; padding-top: 18px; border-top: 1px solid #0000000f; color: #221f1b }
     .bio p { margin: 0 }
-    .bio p { position: relative }
+    .bio p { position: relative; z-index: 3 }
     .tip { text-decoration: underline; text-decoration-color: #bdb9b0; text-underline-offset: 2px; cursor: help; outline: none; transition: text-decoration-color .2s }
     .tip:is(:hover, :focus) { text-decoration-color: #1a1a1a }
     .tip-pop { position: absolute; z-index: 2; top: calc(100% + 8px); left: -8px; right: -8px; padding: 10px 12px; border-radius: 10px; background: #1c1c1f; color: #f0f0ec; font-size: 12.5px; line-height: 1.5; box-shadow: 0 8px 24px #00000029; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .18s ease, transform .18s ease }
