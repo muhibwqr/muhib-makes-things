@@ -3,8 +3,73 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>muhib waqar</title>
-  <meta name="description" content="muhib waqar · building systems with ihsan. waterloo math. multi-agent orchestration at zown, interactive essays, and pillars network." />
+  <title>Muhib Waqar — Applied AI &amp; Systems Engineer (SF · NYC · Toronto)</title>
+  <meta name="description" content="Muhib Waqar — Applied AI &amp; Systems Engineer (University of Waterloo Math). Engineer #5 at Zown (production multi-agent systems), 124M-parameter GPT-2 in pure pdflatex, long-horizon agent harnesses, and ZK research. San Francisco, New York, and Toronto." />
+  <link rel="canonical" href="https://muhibwaqar.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://muhibwaqar.com/" />
+  <meta property="og:title" content="Muhib Waqar — Applied AI &amp; Systems Engineer (SF · NYC · Toronto)" />
+  <meta property="og:description" content="Applied AI &amp; Systems Engineer. Engineer #5 at Zown (production multi-agent systems), GPT-2 124M in pure pdflatex, long-horizon agent harnesses, and ZK proof research." />
+  <meta property="og:image" content="https://muhibwaqar.com/long-horizon-harnesses.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@muhibwqr" />
+  <meta name="twitter:title" content="Muhib Waqar — Applied AI &amp; Systems Engineer" />
+  <meta name="twitter:description" content="Engineer #5 at Zown, 124M GPT-2 in pure pdflatex, long-horizon agent harnesses, Waterloo Math. SF · NYC · Toronto." />
+  <meta name="twitter:image" content="https://muhibwaqar.com/long-horizon-harnesses.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://muhibwaqar.com/#person",
+        "name": "Muhib Waqar",
+        "url": "https://muhibwaqar.com/",
+        "email": "mailto:muhib.waqar@uwaterloo.ca",
+        "jobTitle": "Applied AI & Systems Engineer",
+        "description": "Applied AI & Systems Engineer studying Honours Mathematics and Business Administration at the University of Waterloo (President's Scholarship). Engineer #5 at Zown (production multi-agent systems), author of 124M-parameter GPT-2 in pure pdflatex and 9-layer long-horizon agent harnesses, Research Engineer at Waterloo Blockchain, Cognition Ambassador, and former Investment Scout at Breakthrough Ventures. Operating across San Francisco, New York City, and Toronto.",
+        "sameAs": [
+          "https://github.com/muhibwqr",
+          "https://www.linkedin.com/in/muhibwaqar",
+          "https://x.com/muhibwqr"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Waterloo",
+          "url": "https://uwaterloo.ca"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Waterloo Blockchain"
+        },
+        "workLocation": [
+          { "@type": "Place", "name": "San Francisco, CA" },
+          { "@type": "Place", "name": "New York, NY" },
+          { "@type": "Place", "name": "Toronto, ON" },
+          { "@type": "Place", "name": "Waterloo, ON" }
+        ],
+        "knowsAbout": [
+          "Applied AI Engineering",
+          "Multi-Agent Systems",
+          "Long-Horizon Agent Harnesses",
+          "Machine Learning Systems",
+          "Transformer Inference",
+          "Zero-Knowledge Proofs",
+          "Full-Stack TypeScript and Python Engineering",
+          "Computer-Use Agents",
+          "Venture Scouting"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://muhibwaqar.com/#website",
+        "url": "https://muhibwaqar.com/",
+        "name": "Muhib Waqar",
+        "publisher": { "@id": "https://muhibwaqar.com/#person" }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=art2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +80,7 @@
     a { color: inherit; text-decoration: none }
     p { margin: 0 0 1rem; text-wrap: pretty }
     .dim { color: #949088 }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0 }
 
     .side { position: fixed; top: 14px; bottom: 14px; left: 14px; width: 300px; padding: 20px 18px; display: flex; flex-direction: column; border-radius: 14px 0 0 14px; box-shadow: 0 1px 3px #0000000f, 1px 0 0 #00000008; overflow-y: auto; isolation: isolate;
       background: #fff }
@@ -228,10 +294,11 @@
 <body>
   <aside class="side">
     <nav class="dir" aria-label="directory">
-      <a class="home-link" href="/" aria-label="home"><span class="morph-mini-stage"><pre class="morph-art" id="morph-art"></pre></span></a>
+      <a class="home-link" href="/" aria-label="home"><span class="morph-mini-stage" aria-hidden="true"><pre class="morph-art" id="morph-art" aria-hidden="true"></pre></span></a>
       <div class="branch" data-tab="writing"><a href="/writing">writing</a><ul class="kids"></ul></div>
       <div class="branch" data-tab="projects"><a href="/projects">projects</a><ul class="kids"></ul></div>
       <div class="branch" data-tab="community"><a href="/community">community</a><ul class="kids"></ul></div>
+      <div class="branch"><a href="/engineering/">engineering</a></div>
       <span class="here-mark" aria-hidden="true"></span>
     </nav>
 
@@ -254,14 +321,36 @@
 
   <main>
     <section data-tab="home">
-      <p class="lede">right now, i am at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo<img class="ilogo flat" src="/uwaterloo-logo.png" alt="" /></a>, making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars<img class="ilogo" src="/pillars-logo.png" alt="" /></a>. i&nbsp;spent the last 6 months as an applied ai engineer at <a href="https://zown.ca" target="_blank" rel="noopener">zown<img class="ilogo" src="/zown-logo.png" alt="" /></a>.</p>
-      <p class="lede">in the past, i was homeschooled, moved around a ton, built computers, clothing brands, &amp; social media &amp; automation agencies.</p>
+      <h1 class="sr-only">Muhib Waqar — Applied AI &amp; Systems Engineer (San Francisco, New York, Toronto)</h1>
+      <p class="lede">applied ai &amp; systems engineer at the <a href="https://uwaterloo.ca" target="_blank" rel="noopener">university of waterloo<img class="ilogo flat" src="/uwaterloo-logo.png" alt="" /></a> (honours math, president's scholarship), operating across sf, nyc, and toronto. previously engineer #5 at <a href="https://zown.ca" target="_blank" rel="noopener">zown<img class="ilogo" src="/zown-logo.png" alt="" /></a> building production multi-agent systems, and making third spaces with <a href="https://pillars.network" target="_blank" rel="noopener">pillars<img class="ilogo" src="/pillars-logo.png" alt="" /></a>.</p>
+      <p class="lede">i build long-horizon agent harnesses, low-level ml systems (including all 124M parameters of <a href="/writing/gpt2-latex.html">gpt-2 inside pure pdflatex</a>), zero-knowledge proof research at waterloo blockchain, and 0-to-1 products. see the <a href="/engineering/">engineering dossier</a> or <a href="/resume.pdf">resume</a>.</p>
       <canvas class="home-ascii" width="1076" height="604" role="img" aria-label="a butterfly on a flower, drawn in ascii shade blocks"></canvas>
       <video class="ascii-src" src="/photos/butterfly.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <p class="lede after">success to me isn't number, it's a life lived that changes life for others.</p>
     </section>
-    <section data-tab="writing"><ul class="rows"></ul><img class="stage" src="/tree.png" alt="" /></section>
-    <section data-tab="projects"><ul class="rows cards"></ul><img class="stage" src="/rings.png" alt="" /></section>
+    <section data-tab="writing">
+      <ul class="rows">
+        <li><div class="row"><a href="/writing/long-horizon-harnesses.html">how to create long horizon harnesses</a><span class="when">nov 2026</span></div></li>
+        <li><div class="row"><a href="/writing/gpt2-latex.html">gpt-2 (124M parameters) running inside pure pdflatex</a><span class="when">nov 2026</span></div></li>
+        <li><div class="row"><a href="/writing/zown.html">applied ai engineering, zown (engineer #5)</a><span class="when">sep 2026</span></div></li>
+        <li><div class="row"><a href="/writing/first-year-at-waterloo.html">my first year at waterloo, ummahhacks</a><span class="when">oct 2026</span></div></li>
+        <li><div class="row"><a href="/writing/backpropagation-ambition-and-injustice.html">backpropagation, ambition, and injustice</a><span class="when">aug 2026</span></div></li>
+        <li><div class="row"><a href="/writing/attention/">attention is all you need (interactive)</a><span class="when">jun 2026</span></div></li>
+      </ul>
+      <img class="stage" src="/tree.png" alt="" />
+    </section>
+    <section data-tab="projects">
+      <ul class="rows cards">
+        <li class="rowish"><div class="row"><a href="/writing/long-horizon-harnesses.html"><span class="t">long horizon harnesses</span><span class="desc">9-layer systems architecture keeping autonomous agents reliable across months</span></a><span class="when">nov 2026</span></div></li>
+        <li class="rowish"><div class="row"><a href="/writing/gpt2-latex.html"><span class="t">gpt-2 in latex</span><span class="desc">all 124M parameters running inside pdflatex with BPE, IEEE-754 decoding, and KV cache</span></a><span class="when">nov 2026</span></div></li>
+        <li class="rowish"><div class="row"><a href="/writing/zown.html"><span class="t">zown</span><span class="desc">engineer #5 — production AI realtor agent (Zoro), Python/LangChain to TypeScript/Mastra migration, property-data APIs</span></a><span class="when">sep 2026</span></div></li>
+        <li class="rowish"><div class="row"><a href="https://github.com/muhibwqr/fanout" target="_blank" rel="noopener"><span class="t">fanout</span><span class="desc">zero-install CLI orchestrating parallel Claude agents in isolated tmux panes and headless async workers</span></a><span class="when">2026</span></div></li>
+        <li class="rowish"><div class="row"><a href="https://github.com/muhibwqr/imit8" target="_blank" rel="noopener"><span class="t">imit8</span><span class="desc">habit-reactive computer-use agent built on structured workflow models</span></a><span class="when">sep 2026</span></div></li>
+        <li class="rowish"><div class="row"><a href="https://duaos.com" target="_blank" rel="noopener"><span class="t">duaos</span><span class="desc">semantic vector search engine matching user intent to primary texts (26+ GitHub stars)</span></a><span class="when">mar 2026</span></div></li>
+        <li class="rowish"><div class="row"><a href="https://github.com/muhibwqr/triageo" target="_blank" rel="noopener"><span class="t">triageo</span><span class="desc">slack-integrated security operations bot analyzing SIEM telemetry for actionable incidents</span></a><span class="when">sep 2025</span></div></li>
+      </ul>
+      <img class="stage" src="/rings.png" alt="" />
+    </section>
     <section data-tab="community"><ul class="rows cards events"></ul><img class="stage circle" src="/circle.png" alt="five friends sitting in a circle, one with a hand raised" /></section>
     <footer class="m-foot" hidden></footer>
   </main>

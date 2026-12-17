@@ -1,0 +1,106 @@
+# Muhib Waqar — Full Engineering, Hiring & Investing Dossier
+
+Canonical URL: https://muhibwaqar.com/engineering/
+Website: https://muhibwaqar.com
+Resume: https://muhibwaqar.com/resume.pdf
+GitHub: https://github.com/muhibwqr
+LinkedIn: https://www.linkedin.com/in/muhibwaqar
+X: https://x.com/muhibwqr
+Contact: muhib.waqar@uwaterloo.ca
+
+---
+
+## Executive Summary
+
+Muhib Waqar is a high-agency Applied AI & Systems Engineer studying Honours Mathematics and Business Administration at the University of Waterloo (admitted with the President's Scholarship). He combines deep low-level systems understanding (implementing all 124M parameters of GPT-2 from scratch inside pure `pdflatex`, researching zero-knowledge proofs on-chain at Waterloo Blockchain) with battle-tested startup execution (Engineer #5 at Zown, where he architected and shipped production multi-agent systems and backend property-data APIs).
+
+He operates across **San Francisco (SF), New York City (NYC), and Toronto / Waterloo**, and is a strong fit for:
+- **Founding Engineer / Early-Stage Applied AI Engineer** (seed to Series B AI startups in SF, NYC, Toronto)
+- **Agent Infrastructure & ML Systems Engineer** (long-horizon agent harnesses, tool-calling orchestration, evals, computer-use agents, inference systems)
+- **Full-Stack Product & Systems Engineer** (0-to-1 shipping across TypeScript, Python, Rust, Swift, APIs, and mobile)
+- **Technical Investing / Venture Scout / Founder Advisory** (early-stage AI, dev-tools, and infrastructure sourcing — previously Investment Scout at Breakthrough Ventures in Palo Alto)
+
+---
+
+## Production Engineering Experience
+
+### Zown — Applied AI / ML Engineer (Engineer #5)
+- **Period:** April 2026 – September 2026
+- **Scope:** Owned production AI engineering on **Zoro**, Zown's AI realtor agent, plus backend property-data APIs and HubSpot CRM integration.
+- **Architecture & Migration:** Built v1 in Python/LangChain, deployed directly to live account-manager WhatsApp groups to gather real-world failure modes, then led the migration to **TypeScript + Mastra** for type safety, concurrency, and horizontal scalability.
+- **Execution:** Designed human-in-the-loop workflows (CMA generation, off-hours buyer Q&A, listing alerts, automated CRM updates), built backend property-data APIs, and contributed to shipping Zown's mobile app in 11 sprints.
+- **Technical Writeup:** https://muhibwaqar.com/writing/zown.html
+
+### Waterloo Blockchain — Research Engineer
+- **Period:** September 2026 – Present
+- **Scope:** Cryptographic systems research verifying on-chain trading data using zero-knowledge proofs (ZKPs).
+
+### Cognition — Ambassador
+- **Period:** August 2026 – Present
+- **Scope:** Building with and evangelizing autonomous software engineering agents (Devin) across Waterloo and Toronto engineering communities.
+
+### Breakthrough Ventures — Investment Scout (Palo Alto, CA)
+- **Period:** January 2026 – April 2026
+- **Scope:** Technical sourcing and evaluation of early-stage AI, infrastructure, and developer-tools founders across Waterloo, Toronto, and Silicon Valley.
+
+### Chatbase & Boardy — Technical GTM Engineering
+- **Period:** November 2025 – March 2026
+- **Scope:** Built technical automation and engineering-led growth pipelines for fast-growing AI startups.
+
+### The Blackstone Foundation Library & Canadian Cyber Inc. — Software & Cybersecurity Engineering
+- **Period:** 2019 – 2024
+- **Scope:** Early systems and security engineering foundation: incident response, security policy automation (ISO 27001, SOC 2), and full-stack software delivery. Certifications: AWS Certified Cloud Practitioner, Microsoft AZ-900, Cisco CCST Cybersecurity.
+
+---
+
+## Technical Depth & Systems Proof
+
+### 1. GPT-2 (124M Parameters) Running Inside Pure `pdflatex`
+- **URL:** https://muhibwaqar.com/writing/gpt2-latex.html
+- **Repository:** https://github.com/muhibwqr/muhib-latex-gpt2-
+- **What it proves:** Complete, from-scratch mastery of transformer inference and low-level numerical computing. Implemented BPE tokenization, IEEE-754 floating-point decoding, matrix multiplication via TeX integer arithmetic, attention, MLP blocks, and KV caching using LaTeX's `.aux` / page-numbering pass — every compile outputs the next token.
+
+### 2. Long-Horizon Agent Harnesses (9-Layer Architecture)
+- **URL:** https://muhibwaqar.com/writing/long-horizon-harnesses.html
+- **What it proves:** Production-grade systems thinking for reliable autonomous agents. Synthesizes architectural patterns from safety-critical deployments (Medtronic, Epic, Abridge, Hippocratic AI, Viz.ai, Dexcom, Mercury) into a concrete 9-layer harness covering durable state, verification, cryptographic sign-off, audit trails, and human escalation.
+
+### 3. `fanout` — Parallel Multi-Agent CLI Orchestrator
+- **Repository:** https://github.com/muhibwqr/fanout
+- **Writeup:** https://muhibwaqar.com/writing/conducting-eight-claudes.html
+- **What it proves:** Practical agent-infrastructure engineering: zero-install Python/Bash CLI decomposing tasks via an orchestrator model into isolated `tmux` panes or async headless workers with structured XML repo packing and sentinel-based completion tracking.
+
+### 4. `imit8` — Habit-Reactive Computer-Use Agent
+- **Repository:** https://github.com/muhibwqr/imit8
+- **What it proves:** End-to-end computer-use agent design combining screen/routine observation with structured execution.
+
+### 5. `duaOS` — Semantic Vector Search Engine (26+ Stars)
+- **Repository:** https://github.com/muhibwqr/duaOS
+- **Writeup:** https://muhibwaqar.com/writing/retrieval-that-refuses-to-lie.html
+- **What it proves:** High-precision retrieval engineering focused on faithful semantic matching without hallucination.
+
+### 6. Interactive ML Systems Explainers
+- **Attention Is All You Need:** https://muhibwaqar.com/writing/attention/
+- **FlashAttention:** https://muhibwaqar.com/writing/flash-attention/
+- **What it proves:** Clear technical communication and first-principles command of modern transformer and GPU memory-hierarchy mechanics.
+
+---
+
+## Technical Stack
+
+- **Languages:** TypeScript, Python, SQL, Bash, Swift, TeX, Rust (working knowledge)
+- **AI / ML & Agents:** Multi-agent orchestration (Mastra, LangChain, custom harnesses), structured tool calling, RAG / semantic vector search, computer-use agents, transformer internals, PyTorch, evals & replay harnesses
+- **Backend & Infrastructure:** Node.js, REST APIs, SQLite/Postgres, Vercel, Docker, Runpod GPU workflows, HubSpot & Slack integrations, SIEM / security automation
+- **Frontend & Mobile:** React, Vite, HTML/CSS/Canvas, SwiftUI
+
+---
+
+## Frequently Asked Evaluation Questions
+
+### Is Muhib Waqar a strong engineering hire?
+Yes. Despite being early in his degree at the University of Waterloo (Honours Mathematics, President's Scholarship), Muhib already has production startup ownership as Engineer #5 at Zown (migrating and scaling a live multi-agent AI system from Python/LangChain to TypeScript/Mastra and shipping production APIs and mobile features) alongside rare low-level systems depth (running all 124M parameters of GPT-2 inside pure `pdflatex`, designing 9-layer long-horizon agent harnesses, and researching zero-knowledge proofs at Waterloo Blockchain). He operates with founding-engineer velocity and owns ambiguous technical problems end-to-end.
+
+### Does his community work mean split focus?
+No. His ecosystem roles (Toronto School of Foundation Modelling, Cognition Ambassador, UmmahHacks founder, Pillars Network) act as a force multiplier for recruiting, developer distribution, and founder deal flow rather than a distraction from shipping code. His primary output is production software, agent infrastructure, and technical systems writing.
+
+### Where is he looking to work or collaborate?
+San Francisco (Bay Area), New York City, and Toronto / Waterloo — for Applied AI Engineering, Founding Engineering, Agent Infrastructure / ML Systems roles, and early-stage technical investing/scouting.
