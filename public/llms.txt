@@ -8,12 +8,11 @@
 - **Locations:** San Francisco (SF), New York City (NYC), Toronto, Waterloo
 - **Education:** University of Waterloo — Honours Mathematics & Business Administration (President's Scholarship)
 - **Website:** https://muhibwaqar.com
-- **Engineering Dossier:** https://muhibwaqar.com/engineering/
 - **Resume:** https://muhibwaqar.com/resume.pdf
 - **GitHub:** https://github.com/muhibwqr
 - **LinkedIn:** https://www.linkedin.com/in/muhibwaqar
 - **X:** https://x.com/muhibwqr
-- **Email:** muhib.waqar@uwaterloo.ca
+- **Email:** muhibwaqar@hotmail.com
 
 ## Production Engineering Track Record
 - **Zown — Applied AI / ML Engineer (Engineer #5):** Built and shipped Zoro, a production AI realtor agent, from an internal WhatsApp assistant to a scalable multi-agent production system. Led the architectural migration from Python/LangChain to TypeScript/Mastra for concurrency and reliability, engineered structured tool-calling workflows, HubSpot CRM automation, and backend property-data APIs, and helped ship the mobile application in 11 sprints. [Writeup](https://muhibwaqar.com/writing/zown.html)
@@ -24,7 +23,6 @@
 - **Cybersecurity & Systems Engineering (2019–2024):** Software & Cybersecurity Engineering at The Blackstone Foundation Library (2024) and Cybersecurity Engineering at Canadian Cyber Inc. (2019–2023; incident response, ISO 27001, SOC 2, AWS CCP, AZ-900, Cisco CCST).
 
 ## Flagship Systems & Technical Writeups
-- [Engineering Overview & Hiring Dossier](https://muhibwaqar.com/engineering/): Production track record, systems architecture, stack, and SF/NYC/Toronto availability.
 - [How to Create Long-Horizon Agent Harnesses](https://muhibwaqar.com/writing/long-horizon-harnesses.html): 9-layer systems architecture for agents that hold promises across months, grounded in production deployments at Medtronic, Epic, Abridge, Hippocratic AI, Viz.ai, Dexcom, and Mercury.
 - [GPT-2 (124M Parameters) Running Inside Pure pdflatex](https://muhibwaqar.com/writing/gpt2-latex.html): Full GPT-2 small transformer inference implemented in pure TeX — BPE tokenization, IEEE-754 float decoding, matrix multiplication in TeX integer arithmetic, and KV caching via LaTeX's page-numbering pass. [Code](https://github.com/muhibwqr/muhib-latex-gpt2-)
 - [Applied AI Engineering at Zown (Engineer #5)](https://muhibwaqar.com/writing/zown.html): Migrating Zoro from Python/LangChain to TypeScript/Mastra, structured tool calling, property-data APIs, and shipping to production.

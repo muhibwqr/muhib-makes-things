@@ -76,16 +76,6 @@
       "permanent": true
     },
     {
-      "source": "/hire",
-      "destination": "/engineering/",
-      "permanent": true
-    },
-    {
-      "source": "/hire/",
-      "destination": "/engineering/",
-      "permanent": true
-    },
-    {
       "source": "/work/shepherd/",
       "destination": "/projects",
       "permanent": true

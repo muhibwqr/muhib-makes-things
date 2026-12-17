@@ -9,7 +9,6 @@ const html = (dir) =>
 
 const pages = [
   ...html("."),
-  ...html("engineering"),
   ...html("yusufproject"),
   ...html("learning"),
   ...html("aislop"),
