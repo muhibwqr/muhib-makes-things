@@ -53,32 +53,45 @@ body{margin:0;background:#F5F5F2}::selection{background:#20263A;color:#F5F5F2}
 .vmnote{position:absolute;left:0;top:100%;margin-top:8px;white-space:nowrap;font:400 13px 'Fragment Mono',monospace;letter-spacing:0;color:#626773;opacity:0;transform:translateY(-6px);transition:opacity .6s var(--io) .35s,transform .6s var(--io) .35s}
 .vm:hover .vmnote,.vm:focus .vmnote{opacity:1;transform:none}
 
-.mark .c{fill:none;stroke:#20263A;stroke-width:1;stroke-dasharray:503;stroke-dashoffset:503;animation:draw 1.8s var(--io) forwards;transition:transform 1.2s var(--io)}
-.mark .c2{animation-delay:.18s}.mark .c3{animation-delay:.36s}.mark .c4{animation-delay:.54s}
-.mark .fill{opacity:0;animation:fadein 1.2s var(--io) 1.6s forwards;transition:opacity 1s var(--io)}
-.mark .guide{stroke:#20263A;stroke-opacity:.16;stroke-width:1;fill:none}
-.mark .lbl{font:400 12px 'Fragment Mono',monospace;fill:#626773;transition:fill .8s var(--io)}
-.mark .lbl2{font:400 12px 'Fragment Mono',monospace;fill:#20263A;opacity:0;transition:opacity .8s var(--io)}
-.mark:hover .fill{opacity:.06!important}
-.mark:hover .c1{transform:translateY(-16px)}.mark:hover .c2{transform:translateX(16px)}.mark:hover .c3{transform:translateY(16px)}.mark:hover .c4{transform:translateX(-16px)}
-.mark:hover .lbl{fill:#20263A}.mark:hover .lbl2{opacity:1}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-.lg{display:flex;align-items:center;justify-content:center;height:88px;padding:0 20px;border-right:1px solid #E1E2DD;border-bottom:1px solid #E1E2DD}
-.lg img{max-width:100%;object-fit:contain;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply;opacity:.62;transition:filter .7s var(--io),opacity .7s var(--io),transform .7s var(--io)}
-.lg:hover img{filter:none;opacity:1;transform:scale(1.04)}
+.dial{width:100%;height:auto;display:block;overflow:visible}
+.dial .tk{stroke:#20263A;stroke-opacity:.22;stroke-width:1}.dial .tk.mj{stroke-opacity:.7}
+.dial .hr{font:400 12px 'Fragment Mono',monospace;fill:#626773}
+.dial .open{fill:none;stroke:#E4E5DF;stroke-width:14;stroke-linecap:round}
+.dial .pamring{fill:none;stroke:#20263A;stroke-width:1;stroke-dasharray:2 5;stroke-opacity:.5}
+.dial .dot{transform-box:fill-box;transform-origin:center;animation:pop 24s var(--io) infinite both}
+.dial .dot.in{fill:#BCBFC6}.dial .dot.out{fill:#20263A}
+@keyframes pop{0%{transform:scale(0);opacity:0}2.5%{transform:scale(1);opacity:1}94%{transform:scale(1);opacity:1}100%{transform:scale(.4);opacity:0}}
+.dial .hand{transform-origin:200px 200px;transform-box:view-box;animation:spin 24s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.dial .callout{animation:callout 24s var(--io) 21.78s infinite both}
+@keyframes callout{0%{opacity:0;transform:translateY(4px)}3%{opacity:1;transform:none}28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(4px)}}
+.dial .core{transform-origin:200px 200px;transform-box:view-box;animation:breathe 4.2s var(--io) infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.lgrow{display:flex;flex-wrap:wrap;align-items:center;gap:28px 56px;padding:36px 0 20px;border-top:1px solid #E1E2DD}
+.lgrow img{display:block;width:auto;filter:grayscale(1);mix-blend-mode:multiply;opacity:.7;transition:filter .7s var(--io),opacity .7s var(--io)}
+.lgrow img:hover{filter:none;opacity:1}
 .cred img{width:auto;filter:grayscale(1);mix-blend-mode:multiply;opacity:.8}
 
-.flow .wire{fill:none;stroke:#20263A;stroke-opacity:.22;stroke-width:1}
-.flow .node rect{fill:#FFFFFF;stroke:#D5D7D1;transition:stroke .5s var(--io)}
-.flow .node:hover rect{stroke:#20263A}
-.flow .ic{fill:none;stroke:#20263A;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.flow .t{font:500 15px 'Instrument Sans',sans-serif;fill:#20263A}
-.flow .s{font:400 12px 'Fragment Mono',monospace;fill:#626773}
-.flow .dot{fill:#20263A}
-.flow .hub{transform-origin:600px 215px;transform-box:view-box;animation:breathe 4.2s var(--io) infinite}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-.flow-m{display:none}
+.seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid #D5D7D1;border-radius:999px;background:#FFFFFF}
+.seg button{position:relative;z-index:1;border:0;background:transparent;padding:10px 18px;font:500 14px 'Instrument Sans',sans-serif;cursor:pointer;border-radius:999px;transition:color .6s var(--io)}
+.seg .pill{position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:#20263A;transition:transform .7s var(--io)}
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:15px;top:22px;bottom:22px;width:1px;background:#E1E2DD}
+.rail{position:absolute;left:15px;top:22px;width:1px;background:#20263A;transition:height .9s var(--io)}
+.step{display:grid;grid-template-columns:32px 56px minmax(0,1fr);gap:12px;align-items:baseline;width:100%;padding:16px 0;border:0;background:transparent;text-align:left;font:inherit;cursor:pointer;transition:color .6s var(--io)}
+.step .pt{position:relative;z-index:1;align-self:center;width:9px;height:9px;margin-left:11px;border-radius:50%;border:1px solid #20263A;background:#F5F5F2;transition:background-color .6s var(--io),transform .6s var(--io)}
+.step .tx{font-size:18px;line-height:1.4;letter-spacing:-0.01em}
+.orbit{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;overflow:visible}
+.orbit .nd{transition:fill .7s var(--io),stroke .7s var(--io)}
+.orbit .nl{font:400 12px 'Fragment Mono',monospace;transition:fill .7s var(--io)}
+.orbit .sp{stroke:#20263A;stroke-width:1;stroke-dasharray:96;transition:stroke-dashoffset .9s var(--io)}
+.orbit .cr{transition:stroke-opacity .7s var(--io),transform .9s var(--io);transform-origin:200px 200px;transform-box:view-box}
+.orbit .hub{transform-origin:200px 200px;transform-box:view-box;animation:breathe 4.2s var(--io) infinite}
 
 .callrow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:14px 0;border:0;border-bottom:1px solid #E1E2DD;background:transparent;text-align:left;cursor:pointer;font:inherit;color:#20263A;transition:padding .5s var(--io)}
 .callrow:hover{padding-left:6px}
@@ -94,8 +107,6 @@ input{font:inherit}
 .bar{transform-origin:left;animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
 .lift{animation:lift both var(--io);animation-timeline:view();animation-range:entry 0% cover 30%}
 @keyframes lift{from{transform:scaleX(.7179)}to{transform:scaleX(1)}}
-.flow .wire{stroke-dasharray:900;animation:wire linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
-@keyframes wire{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
 }
 
 @media (max-width:900px){
@@ -107,12 +118,12 @@ input{font:inherit}
 .stats>div:nth-child(2){border-right:0!important}
 .stats>div:nth-child(-n+2){border-bottom:1px solid #E1E2DD}
 .logos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.flow{display:none!important}.flow-m{display:block}
+.how-g{grid-template-columns:minmax(0,1fr)!important}.orbit{max-width:320px}.step{grid-template-columns:32px minmax(0,1fr)}.step .tm{display:none}
 .navlinks,.login{display:none!important}
 .callgrid,.quotes,.stories{grid-template-columns:minmax(0,1fr)!important}
 .vmnote{white-space:normal}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mark .c{stroke-dashoffset:0}.mark .fill{opacity:1}.flow .dot{display:none}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail{transition:none}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
 </style>
 <script src="/lab/pam/pam.js"></script>
 </head>
@@ -152,23 +163,18 @@ input{font:inherit}
 </div>
 </div>
 <div class="c-hero-v" style="grid-column: 8 / span 5">
-<svg class="mark" viewBox="-70 -40 540 480" role="img" aria-label="The Pam mark, drawn from four circles: calls, texts, web forms and customer lists. Pam sits where they meet." style="width: 100%; height: auto; display: block; overflow: visible">
-<rect class="guide" x="40" y="40" width="320" height="320" stroke-dasharray="3 5"></rect>
-<line class="guide" x1="200" y1="10" x2="200" y2="390"></line>
-<line class="guide" x1="10" y1="200" x2="390" y2="200"></line>
-<line class="guide" x1="40" y1="40" x2="360" y2="360"></line>
-<line class="guide" x1="360" y1="40" x2="40" y2="360"></line>
-<path class="fill" fill="#20263A" fill-rule="evenodd" d="M120 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M200 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M120 280a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M40 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0"></path>
-<circle class="c c1" cx="200" cy="120" r="80"></circle>
-<circle class="c c2" cx="280" cy="200" r="80"></circle>
-<circle class="c c3" cx="200" cy="280" r="80"></circle>
-<circle class="c c4" cx="120" cy="200" r="80"></circle>
-<text class="lbl" x="200" y="22" text-anchor="middle">Calls</text>
-<text class="lbl" x="400" y="204" text-anchor="start">Texts</text>
-<text class="lbl" x="200" y="392" text-anchor="middle">Web forms</text>
-<text class="lbl" x="0" y="204" text-anchor="end">Lists</text>
-<text class="lbl2" x="200" y="432" text-anchor="middle">Pam works where they meet</text>
+<svg class="dial" viewBox="-40 -30 480 460" role="img" aria-label="A 24-hour clock of one store's calls. The service drive is open from 7 to 6. Calls that come in after close are answered by Pam.">
+<path class="open" d="{{dial.open}}"></path>
+<circle class="pamring" cx="200" cy="200" r="132"></circle>
+<sc-for list="{{dial.ticks}}" as="t" hint-placeholder-count="96"><line class="{{t.c}}" x1="{{t.x1}}" y1="{{t.y1}}" x2="{{t.x2}}" y2="{{t.y2}}"></line></sc-for>
+<sc-for list="{{dial.hrs}}" as="h" hint-placeholder-count="4"><text class="hr" x="{{h.x}}" y="{{h.y}}" text-anchor="middle" dominant-baseline="middle">{{h.t}}</text></sc-for>
+<sc-for list="{{dial.dots}}" as="d" hint-placeholder-count="35"><circle class="{{d.c}}" cx="{{d.x}}" cy="{{d.y}}" r="{{d.r}}" style="animation-delay: {{d.dl}}"></circle></sc-for>
+<g class="hand"><line x1="200" y1="200" x2="200" y2="18" stroke="#20263A" stroke-width="1"></line><circle cx="200" cy="18" r="3.5" fill="#20263A"></circle></g>
+<g class="callout"><line x1="{{dial.co.x1}}" y1="{{dial.co.y1}}" x2="{{dial.co.x2}}" y2="{{dial.co.y2}}" stroke="#20263A" stroke-width="1"></line><text class="hr" x="{{dial.co.tx}}" y="{{dial.co.ty}}" text-anchor="end" style="fill: #20263A">21:47 · brakes · booked Wed</text></g>
+<circle cx="200" cy="200" r="58" fill="#F5F5F2" stroke="#20263A" stroke-opacity=".18"></circle>
+<path class="core" fill="#20263A" fill-rule="evenodd" d="M176 176a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M200 200a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M176 224a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M152 200a24 24 0 1 0 48 0a24 24 0 1 0 -48 0"></path>
 </svg>
+<div class="legend mono"><span><i style="background: #BCBFC6"></i>Service drive open</span><span><i style="background: #20263A"></i>After close, answered by Pam</span></div>
 </div>
 </div>
 </section>
@@ -199,11 +205,12 @@ input{font:inherit}
 <h2 class="c-side disp" style="grid-column: 1 / span 6; margin: 0; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05">Works inside the systems you already run.</h2>
 <p class="c-main" style="grid-column: 8 / span 5; margin: 0; font-size: 15px; line-height: 1.55; color: #4C5261">Real-time booking, no double-bookings, your shop rules. Don’t see your system? Bring it to the demo.</p>
 </div>
-<div class="logos" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #E1E2DD; border-left: 1px solid #E1E2DD; margin-bottom: 104px">
-<sc-for list="{{logos}}" as="lg" hint-placeholder-count="15">
-<div class="lg" title="{{lg.n}}"><img src="{{lg.src}}" alt="{{lg.n}}" style="max-height: {{lg.h}}"></div>
+<div class="lgrow" aria-label="Integrations">
+<sc-for list="{{logos}}" as="lg" hint-placeholder-count="6">
+<img src="{{lg.src}}" alt="{{lg.n}}" title="{{lg.n}}" style="height: {{lg.h}}">
 </sc-for>
 </div>
+<p class="mono" style="margin: 0 0 104px">Plus Tekion, Dealer-FX, Dealertrack, DealerSocket, myKaarma, UpdatePromise, TCC, Affinitiv and Auto.Live.</p>
 </section>
 
 <section style="background: #FFFFFF; border-top: 1px solid #E1E2DD; border-bottom: 1px solid #E1E2DD">
@@ -215,33 +222,32 @@ input{font:inherit}
 </section>
 
 <section id="how" class="wrap" style="padding-top: 112px; padding-bottom: 112px; scroll-margin-top: 68px">
-<div class="grid" style="row-gap: 16px; margin-bottom: 56px">
-<h2 class="c-side disp" style="grid-column: 1 / span 5; margin: 0; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.02">Two agents. One workforce.</h2>
-<p class="c-main" style="grid-column: 7 / span 6; margin: 0; font-size: 17px; line-height: 1.6; color: #4C5261">Receptionist Agent covers the customers reaching in. Outbound Marketing Agent works the recall, retention, declined-service and lost-customer lists your store needs to reach. Everything lands in the systems you already run.</p>
+<div class="grid" style="row-gap: 16px; margin-bottom: 48px; align-items: end">
+<h2 class="c-side disp" style="grid-column: 1 / span 6; margin: 0; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.02">One call, start to finish.</h2>
+<p class="c-main" style="grid-column: 7 / span 6; margin: 0; font-size: 17px; line-height: 1.6; color: #4C5261">Pam doesn’t take a message. Her Receptionist Agent answers, books, confirms and logs the call. Her Outbound Marketing Agent works the lists your team never gets to.</p>
 </div>
-<svg class="flow" viewBox="0 0 1200 430" role="img" aria-label="Calls, texts and web forms go to the Receptionist Agent; customer lists go to the Outbound Marketing Agent. Pam books into your scheduler, logs leads in your CRM, warm-transfers to your team and records everything in Pam Console." style="width: 100%; height: auto; display: block">
-<text class="s" x="0" y="12">Where customers start</text>
-<text class="s" x="600" y="12" text-anchor="middle">Pam</text>
-<text class="s" x="1200" y="12" text-anchor="end">Where the work lands</text>
-<sc-for list="{{wires}}" as="w" hint-placeholder-count="8">
-<path class="wire" d="{{w.d}}"></path>
-<circle class="dot" r="3"><animateMotion dur="{{w.dur}}" begin="{{w.begin}}" repeatCount="indefinite" path="{{w.d}}" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="spline" keySplines=".76 0 .24 1;0 0 1 1"></animateMotion></circle>
+<div class="seg" role="group" aria-label="Choose an agent" style="margin-bottom: 40px">
+<span class="pill" aria-hidden="true" style="transform: {{seg.x}}"></span>
+<sc-for list="{{seg.tabs}}" as="tb" hint-placeholder-count="2"><button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="color: {{tb.c}}">{{tb.t}}</button></sc-for>
+</div>
+<div class="how-g" style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center">
+<div class="steps"><span class="rail" aria-hidden="true" style="height: {{rail}}"></span>
+<ol aria-live="polite" style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+<li><button type="button" class="step" onClick="{{st.pick}}" aria-current="{{st.cur}}" style="color: {{st.c}}"><span class="pt" aria-hidden="true" style="background: {{st.bg}}; transform: {{st.sc}}"></span><span class="mono tm" style="color: {{st.c}}">{{st.time}}</span><span><span class="tx" style="display: block; font-weight: {{st.fw}}">{{st.t}}</span><span class="mono" style="display: block; margin-top: 4px; color: {{st.c}}">{{st.sys}}</span></span></button></li>
 </sc-for>
-<sc-for list="{{nodes}}" as="n" hint-placeholder-count="8">
-<g class="node"><rect x="{{n.x}}" y="{{n.y}}" width="220" height="56" rx="4"></rect><path class="ic" transform="{{n.it}}" d="{{n.ic}}"></path><text class="t" x="{{n.tx}}" y="{{n.ty}}">{{n.t}}</text><text class="s" x="{{n.tx}}" y="{{n.sy}}">{{n.s}}</text></g>
+</ol></div>
+<svg class="orbit" viewBox="20 20 360 360" role="img" aria-label="{{orbitLabel}}">
+<sc-for list="{{orbit}}" as="o" hint-placeholder-count="4">
+<circle class="cr" cx="{{o.cx}}" cy="{{o.cy}}" r="80" fill="none" stroke="#20263A" stroke-opacity="{{o.ro}}"></circle>
+<line class="sp" x1="{{o.sx}}" y1="{{o.sy}}" x2="{{o.ex}}" y2="{{o.ey}}" style="stroke-dashoffset: {{o.off}}"></line>
+<circle class="nd" cx="{{o.nx}}" cy="{{o.ny}}" r="26" fill="{{o.f}}" stroke="#20263A"></circle>
+<path d="{{o.ic}}" transform="{{o.it}}" fill="none" stroke="{{o.ic_c}}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="transition: stroke .7s cubic-bezier(.76,0,.24,1)"></path>
+<text class="nl" x="{{o.lx}}" y="{{o.ly}}" text-anchor="{{o.la}}" dominant-baseline="middle" style="fill: {{o.lc}}">{{o.n}}</text>
 </sc-for>
-<text class="s" x="0" y="314">↑ Receptionist Agent</text>
-<text class="s" x="0" y="420">↑ Outbound Marketing Agent</text>
-<circle cx="600" cy="215" r="64" fill="#F5F5F2" stroke="#20263A" stroke-opacity=".22"></circle>
-<path class="hub" fill="#20263A" fill-rule="evenodd" d="M574 189a26 26 0 1 0 52 0a26 26 0 1 0 -52 0M600 215a26 26 0 1 0 52 0a26 26 0 1 0 -52 0M574 241a26 26 0 1 0 52 0a26 26 0 1 0 -52 0M548 215a26 26 0 1 0 52 0a26 26 0 1 0 -52 0"></path>
+<circle cx="200" cy="200" r="40" fill="{{hubBg}}" stroke="#20263A" style="transition: fill .7s cubic-bezier(.76,0,.24,1)"></circle>
+<path class="hub" fill="{{hubFg}}" fill-rule="evenodd" style="transition: fill .7s cubic-bezier(.76,0,.24,1)" d="M186 186a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M200 200a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M186 214a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M172 200a14 14 0 1 0 28 0a14 14 0 1 0 -28 0"></path>
 </svg>
-<div class="flow-m">
-<sc-for list="{{flowM}}" as="g" hint-placeholder-count="2">
-<p class="mono" style="margin: 24px 0 8px">{{g.h}}</p>
-<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; background: #FFFFFF; border: 1px solid #D5D7D1; border-radius: 4px; margin-bottom: 6px"><span style="font-weight: 500">{{it.t}}</span><span class="mono" style="text-align: right">{{it.s}}</span></div>
-</sc-for>
-</sc-for>
 </div>
 </section>
 
@@ -408,7 +414,21 @@ input{font:inherit}
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { cur: 0, playing: false, t: 0, faq: 0, form: { name: '', store: '', email: '' }, sent: false, sending: false, err: '' };
+    this.state = { mode: 0, step: 0, hold: false, cur: 0, playing: false, t: 0, faq: 0, form: { name: '', store: '', email: '' }, sent: false, sending: false, err: '' };
+    this.flows = [
+      { t: 'Inbound call', nodes: ['Phone line', 'Scheduler', 'Text', 'Pam Console'], ic: ['call', 'cal', 'text', 'bars'], steps: [
+        ['21:47', 'Rings five times. Pam picks up.', 'Phone line', 0],
+        ['21:47', '“My brakes are grinding.” Pam asks what an advisor would.', 'Pam', -1],
+        ['21:48', 'Finds the next open slot in your scheduler.', 'Xtime · Dealer-FX · Tekion', 1],
+        ['21:49', 'Books Wednesday 8:00 and texts a confirmation.', 'Two-way SMS', 2],
+        ['21:49', 'Recording and transcript land in Pam Console.', 'Pam Console', 3]] },
+      { t: 'Outbound list', nodes: ['DMS', 'Phone line', 'Scheduler', 'CRM'], ic: ['list', 'call', 'cal', 'crm'], steps: [
+        ['09:00', 'Pulls this week’s recall list from your DMS.', 'Your DMS', 0],
+        ['09:02', 'Calls each owner, in English or Spanish.', 'Phone line', 1],
+        ['09:03', 'Confirms they still own the car.', 'Pam', -1],
+        ['09:04', 'Books the recall repair.', 'Your scheduler', 2],
+        ['09:05', 'Hands sales-ready customers to your BDC.', 'eLead · VinSolutions', 3]] }
+    ];
     this.calls = [
       { g: 0, title: 'Inspection request', store: 'GM dealer', src: '/lab/pam/media/calls/gm-receptionist-inspection-request.m4a', dur: 106, p: '4854443939855535782267333472389978622552639645361333788639227663' },
       { g: 0, title: 'Wheel bearing repair appointment', store: 'GM dealer', src: '/lab/pam/media/calls/gm-receptionist-wheel-bearing.m4a', dur: 170, p: '4875755337737447273658962576575698757537265377875449463328994584' },
@@ -421,7 +441,22 @@ class Component extends DCLogic {
       { g: 1, title: 'Outbound call', store: 'Dealer-FX store', src: '/lab/pam/media/calls/dfx-outbound-call.m4a', dur: 93, p: '0769767848588809052124754846877424596625047779759674276245367540' }
     ];
   }
-  componentWillUnmount() { if (this.audio) { this.audio.pause(); this.audio.removeAttribute('src'); } clearTimeout(this.st); }
+  componentWillUnmount() { if (this.audio) { this.audio.pause(); this.audio.removeAttribute('src'); } clearTimeout(this.st); clearInterval(this.tick); if (this.mq) this.mq.removeEventListener('change', this.onMq); }
+  componentDidMount() {
+    this.mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.onMq = () => this.autoplay();
+    if (this.mq) this.mq.addEventListener('change', this.onMq);
+    this.autoplay();
+  }
+  autoplay() {
+    clearInterval(this.tick);
+    if ((this.mq && this.mq.matches) || this.state.hold) return;
+    this.tick = setInterval(() => {
+      var s = this.state, n = this.flows[s.mode].steps.length;
+      if (s.step + 1 < n) this.setState({ step: s.step + 1 });
+      else this.setState({ mode: 1 - s.mode, step: 0 });
+    }, 2600);
+  }
   ensureAudio() {
     if (this.audio) return this.audio;
     var a = new Audio(); a.preload = 'metadata';
@@ -452,7 +487,7 @@ class Component extends DCLogic {
     var stats = [['800+', 'Dealerships have hired Pam'], ['20M+', 'Calls handled'], ['$200M+', 'Revenue generated for dealers'], ['95%', 'Of dealers stay']].map(function (x, i) {
       return { n: x[0], l: x[1], w: widths[i], br: i < 3 ? '1px solid #E1E2DD' : '0', pl: i === 0 ? '0' : '24px', g1: i === 0, g2: i === 1, g3: i === 2, g4: i === 3 };
     });
-    var logos = [['Tekion', 'logos/tekion.png', 16], ['CDK Global', 'logos/cdk.png', 40], ['Reynolds & Reynolds', 'logos/reynolds.png', 30], ['PBS', 'logos/pbs.png', 26], ['Dealertrack', 'logos/dealertrack.png', 24], ['DealerSocket', 'logos/dealersocket.png', 22], ['eLead', 'logos/elead.png', 26], ['VinSolutions', 'logos/vinsolutions.png', 22], ['Xtime', 'logos/xtime.png', 30], ['Dealer-FX', 'logos/dealerfx.png', 26], ['myKaarma', 'logos/mykaarma.png', 24], ['UpdatePromise', 'logos/updatepromise.png', 24], ['TCC', 'logos/tcc.png', 30], ['Affinitiv', 'logos/affinitiv.png', 24], ['Auto.Live', 'logos/autolive.png', 40]].map(function (x) { return { n: x[0], src: '/lab/pam/media/' + x[1], h: x[2] + 'px' }; });
+    var logos = [['CDK Global', 'logos/cdk.png', 34], ['Reynolds & Reynolds', 'logos/reynolds.png', 26], ['Xtime', 'logos/xtime.png', 26], ['VinSolutions', 'logos/vinsolutions.png', 20], ['PBS', 'logos/pbs.png', 22], ['eLead', 'logos/elead.png', 22]].map(function (x) { return { n: x[0], src: '/lab/pam/media/' + x[1], h: x[2] + 'px' }; });
     var IC = {
       call: 'M3 2h3l1.5 3.5-2 1.2a8 8 0 0 0 3.8 3.8l1.2-2L14 10v3a1 1 0 0 1-1 1A11 11 0 0 1 2 3a1 1 0 0 1 1-1z',
       text: 'M2 3h12v8H6l-3 3v-3H2z',
@@ -463,17 +498,35 @@ class Component extends DCLogic {
       xfer: 'M2 5h11l-2.5-2.5M14 11H3l2.5 2.5',
       bars: 'M2.5 14V9M6.5 14V5M10.5 14V7M14.5 14V2'
     };
-    var inputs = [['Call', 'Service and sales lines', 60, 'call'], ['Text', 'Two-way SMS', 150, 'text'], ['Web form', 'Site and OEM leads', 240, 'form'], ['Customer list', 'Recall, retention, declined', 370, 'list']];
-    var outputs = [['Booked', 'Xtime · Dealer-FX · Tekion', 80, 'cal'], ['Lead logged', 'eLead · VinSolutions', 170, 'crm'], ['Warm transfer', 'With the full context', 260, 'xfer'], ['Pam Console', 'Recordings and transcripts', 350, 'bars']];
-    var nodes = [], wires = [];
-    inputs.forEach(function (n, i) {
-      nodes.push({ x: 0, y: n[2] - 28, tx: 44, ty: n[2] - 3, sy: n[2] + 15, t: n[0], s: n[1], ic: IC[n[3]], it: 'translate(16 ' + (n[2] - 8) + ')' });
-      wires.push({ d: 'M220 ' + n[2] + ' C390 ' + n[2] + ' 400 215 536 215', dur: '4.6s', begin: (i * 1.1) + 's' });
+    function pol(h, r) { var a = h / 24 * 2 * Math.PI - Math.PI / 2; return [+(200 + r * Math.cos(a)).toFixed(1), +(200 + r * Math.sin(a)).toFixed(1)]; }
+    var ticks = [];
+    for (var k = 0; k < 96; k++) { var mj = k % 24 === 0, hr = k % 4 === 0, a1 = pol(k / 4, 196), a2 = pol(k / 4, mj ? 180 : hr ? 186 : 191); ticks.push({ c: 'tk' + (mj ? ' mj' : ''), x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1] }); }
+    var o1 = pol(7, 132), o2 = pol(18, 132);
+    var times = [7.2, 7.5, 7.9, 8.1, 8.4, 8.8, 9.1, 9.4, 9.8, 10.2, 10.6, 11.0, 11.4, 12.1, 12.7, 13.3, 13.7, 14.2, 14.6, 15.1, 15.5, 16.0, 16.4, 16.9, 17.3, 17.7, 18.5, 19.2, 19.9, 20.7, 21.78, 23.0, 0.7, 5.8, 6.5];
+    var dots = times.map(function (h, k) { var out = h < 7 || h >= 18, pt = pol(h, 164 + (k % 3 - 1) * 6); return { c: 'dot ' + (out ? 'out' : 'in'), x: pt[0], y: pt[1], r: out ? 5 : 4, dl: h.toFixed(2) + 's' }; });
+    var c1 = pol(21.78, 172), c2 = pol(21.78, 226);
+    var dial = { ticks: ticks, dots: dots,
+      open: 'M' + o1[0] + ' ' + o1[1] + ' A132 132 0 0 1 ' + o2[0] + ' ' + o2[1],
+      hrs: [[0, '00'], [6, '06'], [12, '12'], [18, '18']].map(function (x) { var pt = pol(x[0], 214); return { x: pt[0], y: pt[1], t: x[1] }; }),
+      co: { x1: c1[0], y1: c1[1], x2: c2[0], y2: c2[1], tx: c2[0] - 6, ty: c2[1] - 6 } };
+    var IC = {
+      call: 'M3 2h3l1.5 3.5-2 1.2a8 8 0 0 0 3.8 3.8l1.2-2L14 10v3a1 1 0 0 1-1 1A11 11 0 0 1 2 3a1 1 0 0 1 1-1z',
+      text: 'M2 3h12v8H6l-3 3v-3H2z',
+      list: 'M6 4h8M6 8h8M6 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01',
+      cal: 'M2 3.5h12V14H2zM2 6.5h12M5 2v3M11 2v3M5.5 10l2 2 3.5-3.5',
+      crm: 'M2 3h12v10H2zM5 6.5a1.5 1.5 0 1 0 0 .01M8.5 6.5h4M8.5 9h3M4 10.5h3',
+      bars: 'M2.5 14V9M6.5 14V5M10.5 14V7M14.5 14V2'
+    };
+    var fl = this.flows[s.mode], act = fl.steps[s.step][3];
+    var C = [[200, 120], [280, 200], [200, 280], [120, 200]], N = [[200, 62], [338, 200], [200, 338], [62, 200]], D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    var orbit = fl.nodes.map(function (n, k) {
+      var on = act === k, d = D[k];
+      return { n: n, cx: C[k][0], cy: C[k][1], ro: on ? '.55' : '.12', nx: N[k][0], ny: N[k][1],
+        sx: 200 + d[0] * 40, sy: 200 + d[1] * 40, ex: N[k][0] - d[0] * 26, ey: N[k][1] - d[1] * 26, off: on ? 0 : 96,
+        f: on ? '#20263A' : '#FFFFFF', ic: IC[fl.ic[k]], ic_c: on ? '#F5F5F2' : '#20263A', it: 'translate(' + (N[k][0] - 8) + ' ' + (N[k][1] - 8) + ')',
+        lx: N[k][0] + d[0] * 40 + (d[0] === 0 ? 0 : 0), ly: N[k][1] + d[1] * 40 + (d[1] === 0 ? 0 : 0), la: d[0] > 0 ? 'start' : d[0] < 0 ? 'end' : 'middle', lc: on ? '#20263A' : '#626773' };
     });
-    outputs.forEach(function (n, i) {
-      nodes.push({ x: 980, y: n[2] - 28, tx: 1024, ty: n[2] - 3, sy: n[2] + 15, t: n[0], s: n[1], ic: IC[n[3]], it: 'translate(996 ' + (n[2] - 8) + ')' });
-      wires.push({ d: 'M664 215 C800 215 810 ' + n[2] + ' 980 ' + n[2], dur: '4.6s', begin: (2.3 + i * 1.1) + 's' });
-    });
+    var hubOn = act === -1;
     var faqs = [
       ['What happens when a customer needs a person?', 'Pam warm-transfers with context, so your team hears what the caller needs and the customer doesn’t start over. If nobody picks up, the next step follows your store’s call-routing rules.'],
       ['How realistic does Pam sound?', 'Press play on any of the real calls above, or ask for the demo line and book a pretend oil change.'],
@@ -486,11 +539,13 @@ class Component extends DCLogic {
       return { name: x[0], label: x[1], type: x[2], ac: x[3], value: f[x[0]], bad: bad, bd: bad ? '#FFB4A8' : '#4A5168', set: function (e) { var nf = Object.assign({}, self.state.form); nf[x[0]] = e.target.value; self.setState({ form: nf, err: '' }); } };
     });
     return {
-      stats: stats, logos: logos, nodes: nodes, wires: wires,
-      flowM: [
-        { h: 'Where customers start', items: inputs.map(function (n) { return { t: n[0], s: n[1] }; }) },
-        { h: 'Where the work lands', items: outputs.map(function (n) { return { t: n[0], s: n[1].split(' · ')[0] }; }) }
-      ],
+      stats: stats, logos: logos, dial: dial, orbit: orbit,
+      hubBg: hubOn ? '#20263A' : '#F5F5F2', hubFg: hubOn ? '#9DFFF0' : '#20263A',
+      orbitLabel: fl.t + ': ' + fl.steps[s.step][1],
+      seg: { x: s.mode ? 'translateX(100%)' : 'none', tabs: this.flows.map(function (f, k) { return { t: f.t, on: s.mode === k, c: s.mode === k ? '#F5F5F2' : '#20263A', pick: function () { clearInterval(self.tick); self.setState({ mode: k, step: 0, hold: true }); } }; }) },
+      rail: (fl.steps.length > 1 ? (s.step / (fl.steps.length - 1)) * 100 : 0) * 0.82 + '%',
+      steps: fl.steps.map(function (st, k) { var done = k <= s.step; return { time: st[0], t: st[1], sys: st[2], cur: k === s.step ? 'step' : null, c: done ? '#20263A' : '#626773', fw: k === s.step ? '500' : '400', bg: done ? '#20263A' : '#F5F5F2', sc: k === s.step ? 'scale(1.35)' : 'none',
+        pick: function () { clearInterval(self.tick); self.setState({ step: k, hold: true }); } }; }),
       cur: { title: cur.title, store: cur.store, agent: agents[cur.g] },
       bars: bars, playing: s.playing, notPlaying: !s.playing,
       statusLabel: s.failed ? 'Tap play again' : s.playing ? 'Playing' : s.t > 0 ? 'Paused' : 'Real recording',
