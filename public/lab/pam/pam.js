@@ -55,8 +55,9 @@
   function patch(a, b) {
     if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
     var i, at;
-    for (i = a.attributes.length - 1; i >= 0; i--) { at = a.attributes[i]; if (!b.hasAttribute(at.name)) a.removeAttribute(at.name); }
-    for (i = 0; i < b.attributes.length; i++) { at = b.attributes[i]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+    var cvs = a.localName === 'canvas';
+    for (i = a.attributes.length - 1; i >= 0; i--) { at = a.attributes[i]; if (cvs && (at.name === 'width' || at.name === 'height')) continue; if (!b.hasAttribute(at.name)) a.removeAttribute(at.name); }
+    for (i = 0; i < b.attributes.length; i++) { at = b.attributes[i]; if (cvs && (at.name === 'width' || at.name === 'height')) continue; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
     if (a.localName === 'input' && b.hasAttribute('value') && document.activeElement !== a && a.value !== b.getAttribute('value')) a.value = b.getAttribute('value');
     a.__ev = b.__ev; listen(a, Object.keys(b.__ev || {}));
     morph(a, b);

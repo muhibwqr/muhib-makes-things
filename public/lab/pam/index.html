@@ -128,31 +128,60 @@ input{font:inherit}
 @keyframes lift{from{transform:scaleX(.7179)}to{transform:scaleX(1)}}
 }
 
+/* glass */
+.glass{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -36px rgba(32,38,58,.45);border-radius:22px}
+.shell{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+/* blueprint */
+.bpwrap{position:relative;width:100%;max-width:620px;margin:0 auto}
+.bp{display:block;width:100%;height:auto;overflow:visible}
+.bp .cons{stroke:#20263A;stroke-opacity:.2;stroke-width:1}
+.bp .tk{stroke-opacity:.9}
+.bp .cons2{stroke:#20263A;stroke-opacity:.45;stroke-width:1;fill:none}
+.bp .pet{stroke-width:1;transition:fill-opacity .9s var(--io),stroke-opacity .9s var(--io)}
+.bp .lens{transition:fill-opacity .9s var(--io)}
+.bp .pulse{stroke-width:1;animation:bpulse 2.6s var(--io) infinite}
+@keyframes bpulse{0%{transform:scale(1);stroke-opacity:.5}100%{transform:scale(1.35);stroke-opacity:0}}
+.bp .hubd,.bp .hub{transition:r .8s var(--io),fill-opacity .8s var(--io)}
+.bp .bpl{font:400 17px 'Fragment Mono',monospace;transition:fill .7s var(--io)}
+.bp .ix{fill:#9A9EA6}
+.bp .bpr{font:italic 400 17px 'Instrument Sans',sans-serif;fill:#626773}
+.lvp{position:relative;z-index:1;display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;width:min(500px,100%);box-sizing:border-box;margin:-12px auto 0;padding:10px 18px 10px 10px}
+.lv-b{width:44px;height:44px;border-radius:50%;border:0;background:#20263A;color:#F5F5F2;display:grid;place-items:center;cursor:pointer;transition:transform .5s var(--io)}
+.lv-b:hover{transform:scale(1.06)}.lv-b svg{margin-left:1px}
+.lv-m{min-width:0;display:grid;gap:2px}
+.lv-k{display:flex;align-items:center;gap:6px}
+.lv-dot{width:6px;height:6px;border-radius:50%;background:#B9BCC4;display:inline-block}
+.lv-dot.on{background:#C2412D;animation:lvd 1.4s var(--io) infinite}
+@keyframes lvd{50%{opacity:.35}}
+.lv-t{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-w{display:flex;align-items:center;gap:2px;height:28px;width:82px}
+.lv-w i{display:block;width:2px;border-radius:1px;transition:background .3s linear}
+.lv-tm{color:#20263A;font-variant-numeric:tabular-nums}
 /* film */
-.film-frame{position:relative;height:min(92vh,860px);min-height:580px;overflow:hidden;background:#141826;color:#F5F5F2}
-.film-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.film-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,38,.62) 0%,rgba(20,24,38,.12) 32%,rgba(20,24,38,.3) 58%,rgba(20,24,38,.9) 100%)}
-.film-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:36px;padding-bottom:48px;box-sizing:border-box}
-.film .mono{color:rgba(245,245,242,.74)}
-.film-h{margin:0;max-width:13em;font-size:clamp(40px,5.8vw,88px);line-height:.98;color:#F5F5F2}
-.film-h span{color:rgba(245,245,242,.58)}
-.film-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:36px}
+.film-frame{position:relative;height:min(94vh,880px);min-height:600px;overflow:hidden;background:#141826;color:#20263A}
+.film-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.film-c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+.crop{position:absolute;width:22px;height:22px;border:0 solid rgba(245,240,228,.9);z-index:1}
+.crop.tl{top:84px;left:24px;border-top-width:1px;border-left-width:1px}.crop.tr{top:84px;right:24px;border-top-width:1px;border-right-width:1px}
+.crop.bl{bottom:24px;left:24px;border-bottom-width:1px;border-left-width:1px}.crop.br{bottom:24px;right:24px;border-bottom-width:1px;border-right-width:1px}
+.film-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:96px;padding-bottom:56px;box-sizing:border-box}
+.film-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.film-top .mono{color:#F5F0E4;background:rgba(20,24,38,.72);padding:4px 8px;border-radius:4px}
+.tc{width:132px;height:16px;background:rgba(20,24,38,.72);border-radius:4px;padding:4px 8px}
+.film-card{max-width:680px;padding:32px 32px 24px;background:rgba(245,240,228,.58)}
+.film-h{margin:0;font-size:clamp(32px,4vw,58px);line-height:1;color:#20263A}
+.film-h span{color:#626773}
+.film-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.film-foot>.mono{color:#4C5261}
 .pb{width:40px;height:40px;flex:none;border-radius:50%;background:#F5F5F2;color:#20263A;display:grid;place-items:center;transition:transform .6s var(--io)}
 .pb svg{margin-left:2px}
-.film-play{display:inline-flex;align-items:center;gap:14px;padding:7px 22px 7px 7px;border-radius:999px;background:rgba(245,245,242,.12);border:1px solid rgba(245,245,242,.26);color:#F5F5F2;font:inherit;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .6s var(--io)}
-.film-play:hover{background:rgba(245,245,242,.22)}.film-play:hover .pb,.fcard:hover .pb{transform:scale(1.1)}
+.film-play{display:inline-flex;align-items:center;gap:14px;padding:6px 20px 6px 6px;border-radius:999px;background:#20263A;border:0;color:#F5F5F2;font:inherit;font-size:15px;cursor:pointer;transition:background .6s var(--io)}
+.film-play:hover{background:#2C3450}.film-play:hover .pb,.fcard:hover .pb{transform:scale(1.1)}
 .film-play .mono{color:rgba(245,245,242,.7)}
-.film-ntf{position:relative;width:min(360px,100%);height:66px;color:#20263A}
-.film-ntf .lay{position:absolute;inset:0}
-.film-ntf{animation:fcard 9s var(--io) infinite both}
-.film-ntf .ms{animation:fms 9s var(--io) infinite both}.film-ntf .an{animation:fan 9s var(--io) infinite both}
-@keyframes fcard{0%{opacity:0;transform:translateY(16px) scale(.97)}5%{opacity:1;transform:none}90%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-10px) scale(.98)}}
-@keyframes fms{0%,34%{opacity:1}40%,100%{opacity:0}}
-@keyframes fan{0%,36%{opacity:0;transform:translateY(6px)}44%,100%{opacity:1;transform:none}}
 @supports (animation-timeline: view()){
 .film-frame{animation:fopen linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 @keyframes fopen{from{clip-path:inset(7% 4% round 28px)}to{clip-path:inset(0 0 round 0)}}
-.film-v{animation:fpush linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+.film-c{animation:fpush linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
 @keyframes fpush{from{transform:scale(1.16)}to{transform:scale(1)}}
 }
 .films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
@@ -161,6 +190,8 @@ input{font:inherit}
 .fpost img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block;transition:transform 1.4s var(--io)}
 .fpost::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(20,24,38,.6))}
 .fcard:hover img{transform:scale(1.045)}
+.fdith{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:opacity .8s var(--io)}
+.fcard:hover .fdith,.fcard:focus-visible .fdith{opacity:0}
 .fpost .pb{position:absolute;left:16px;bottom:16px;z-index:1}
 .flen{position:absolute;right:16px;bottom:28px;z-index:1;color:#F5F5F2!important}
 .fcap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-size:16px}
@@ -182,13 +213,13 @@ input{font:inherit}
 .stats>div:nth-child(2){border-right:0!important}
 .stats>div:nth-child(-n+2){border-bottom:1px solid #E1E2DD}
 .logos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.how-g{grid-template-columns:minmax(0,1fr)!important}.orbit{max-width:320px}.step{grid-template-columns:32px minmax(0,1fr)}.step .tm{display:none}
+.how-g{grid-template-columns:minmax(0,1fr)!important}.bp .bpl,.bp .bpr{font-size:24px}.bp .ix{display:none}.lvp{margin-top:-20px;grid-template-columns:44px minmax(0,1fr) auto}.lv-w{display:none}.step{grid-template-columns:32px minmax(0,1fr)}.step .tm{display:none}
 .navlinks,.login{display:none!important}
 .callgrid,.quotes,.stories,.films{grid-template-columns:minmax(0,1fr)!important}
-.film-frame{height:auto;min-height:640px}.film-in{padding-top:28px;padding-bottom:28px}
+.film-frame{height:auto;min-height:680px}.film-in{padding-top:88px;padding-bottom:40px}.film-card{padding:22px 20px 18px}.tc{display:none}
 .vmnote{white-space:normal}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail{transition:none}.nc:not(.first),.om{display:none}.nc .ms,.film-ntf .ms{opacity:0}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail{transition:none}.nc:not(.first),.om{display:none}.nc .ms{opacity:0}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
 </style>
 <script src="/lab/pam/pam.js"></script>
 </head>
@@ -288,17 +319,15 @@ input{font:inherit}
 <section class="film" aria-label="Raceway Nissan">
 <div class="film-frame">
 <video class="film-v" src="/lab/pam/media/film/drive.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
-<div class="film-shade"></div>
+<canvas class="film-c" aria-hidden="true"></canvas>
+<span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span><span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
 <div class="wrap film-in">
-<p class="mono" style="margin: 0">Raceway Nissan · Riverside, CA · from Pam’s customer film</p>
-<div>
+<div class="film-top"><p class="mono" style="margin: 0">SC 01 · Raceway Nissan, Riverside, CA</p><canvas class="tc" width="132" height="16" aria-hidden="true"></canvas></div>
+<div class="film-card glass">
 <h2 class="disp film-h">Great dealerships are built in person. <span>Pam makes sure every customer gets there.</span></h2>
 <div class="film-foot">
 <button type="button" class="film-play" onClick="{{rwFilm}}"><span class="pb"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></span>Watch the Raceway film <span class="mono">3:21</span></button>
-<div class="film-ntf shell" aria-hidden="true">
-<div class="lay ms"><span class="av"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.5 3.4 2.8c-.6.1-1 .7-.9 1.3.7 4.6 4.8 8.7 9.4 9.4.6.1 1.2-.3 1.3-.9l.3-1.8-2.7-1.4-1.2 1.2C7.9 9.9 6.1 8.1 5.4 6.4l1.2-1.2z" fill="none" stroke="#20263A" stroke-width="1.3" stroke-linejoin="round"></path></svg></span><span style="min-width: 0"><span class="ti">Line 4 · incoming call</span><span class="bd red">Every advisor is on a call</span></span><span class="ntm">16:52</span></div>
-<div class="lay an"><span class="av pam"><svg width="20" height="20" viewBox="40 40 320 320" aria-hidden="true"><path fill="#9DFFF0" fill-rule="evenodd" d="M120 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M200 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M120 280a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M40 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0"></path></svg></span><span style="min-width: 0"><span class="ti">Answered by Pam</span><span class="bd">Oil change · booked Sat 9:00</span></span><span class="ntm">16:52</span></div>
-</div>
+<span class="mono">Footage from Pam’s customer film</span>
 </div>
 </div>
 </div>
@@ -318,29 +347,42 @@ input{font:inherit}
 <span class="pill" aria-hidden="true" style="transform: {{seg.x}}"></span>
 <sc-for list="{{seg.tabs}}" as="tb" hint-placeholder-count="2"><button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="color: {{tb.c}}">{{tb.t}}</button></sc-for>
 </div>
-<div class="how-g" style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center">
+<div class="how-g" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center">
 <div class="steps"><span class="rail" aria-hidden="true" style="height: {{rail}}"></span>
 <ol aria-live="polite" style="list-style: none; margin: 0; padding: 0">
 <sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
 <li><button type="button" class="step" onClick="{{st.pick}}" aria-current="{{st.cur}}" style="color: {{st.c}}"><span class="pt" aria-hidden="true" style="background: {{st.bg}}; transform: {{st.sc}}"></span><span class="mono tm" style="color: {{st.c}}">{{st.time}}</span><span><span class="tx" style="display: block; font-weight: {{st.fw}}">{{st.t}}</span></span></button></li>
 </sc-for>
 </ol></div>
-<div style="display: grid; gap: 24px; justify-items: center">
-<svg class="orbit" viewBox="20 20 360 360" role="img" aria-label="{{orbitLabel}}">
-<sc-for list="{{orbit}}" as="o" hint-placeholder-count="4">
-<circle class="cr" cx="{{o.cx}}" cy="{{o.cy}}" r="80" fill="none" stroke="#20263A" stroke-opacity="{{o.ro}}"></circle>
-<line class="sp" x1="{{o.sx}}" y1="{{o.sy}}" x2="{{o.ex}}" y2="{{o.ey}}" style="stroke-dashoffset: {{o.off}}"></line>
-<circle class="nd" cx="{{o.nx}}" cy="{{o.ny}}" r="26" fill="{{o.f}}" stroke="#20263A"></circle>
-<path d="{{o.ic}}" transform="{{o.it}}" fill="none" stroke="{{o.ic_c}}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="transition: stroke .7s cubic-bezier(.76,0,.24,1)"></path>
-<text class="nl" x="{{o.lx}}" y="{{o.ly}}" text-anchor="{{o.la}}" dominant-baseline="middle" style="fill: {{o.lc}}">{{o.n}}</text>
-</sc-for>
-<circle cx="200" cy="200" r="40" fill="{{hubBg}}" stroke="#20263A" style="transition: fill .7s cubic-bezier(.76,0,.24,1)"></circle>
-<path class="hub" fill="{{hubFg}}" fill-rule="evenodd" style="transition: fill .7s cubic-bezier(.76,0,.24,1)" d="M186 186a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M200 200a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M186 214a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M172 200a14 14 0 1 0 28 0a14 14 0 1 0 -28 0"></path>
+<div class="bpwrap">
+<svg class="bp" viewBox="-130 10 860 600" role="img" aria-label="{{bpLabel}}">
+<g class="cons">
+<rect x="80" y="80" width="440" height="440" fill="none" stroke-dasharray="4 5"></rect>
+<line x1="80" y1="80" x2="520" y2="520"></line><line x1="520" y1="80" x2="80" y2="520"></line>
+<line x1="300" y1="52" x2="300" y2="548"></line><line x1="52" y1="300" x2="548" y2="300"></line>
+<circle cx="300" cy="300" r="220" fill="none" stroke-dasharray="2 6"></circle>
+<circle cx="300" cy="300" r="110" fill="none" stroke-dasharray="2 6"></circle>
+<g class="tk"><line x1="102" y1="80" x2="102" y2="86"></line><line x1="80" y1="102" x2="86" y2="102"></line><line x1="124" y1="80" x2="124" y2="86"></line><line x1="80" y1="124" x2="86" y2="124"></line><line x1="146" y1="80" x2="146" y2="86"></line><line x1="80" y1="146" x2="86" y2="146"></line><line x1="168" y1="80" x2="168" y2="92"></line><line x1="80" y1="168" x2="92" y2="168"></line><line x1="190" y1="80" x2="190" y2="86"></line><line x1="80" y1="190" x2="86" y2="190"></line><line x1="212" y1="80" x2="212" y2="86"></line><line x1="80" y1="212" x2="86" y2="212"></line><line x1="234" y1="80" x2="234" y2="86"></line><line x1="80" y1="234" x2="86" y2="234"></line><line x1="256" y1="80" x2="256" y2="92"></line><line x1="80" y1="256" x2="92" y2="256"></line><line x1="278" y1="80" x2="278" y2="86"></line><line x1="80" y1="278" x2="86" y2="278"></line><line x1="300" y1="80" x2="300" y2="86"></line><line x1="80" y1="300" x2="86" y2="300"></line><line x1="322" y1="80" x2="322" y2="86"></line><line x1="80" y1="322" x2="86" y2="322"></line><line x1="344" y1="80" x2="344" y2="92"></line><line x1="80" y1="344" x2="92" y2="344"></line><line x1="366" y1="80" x2="366" y2="86"></line><line x1="80" y1="366" x2="86" y2="366"></line><line x1="388" y1="80" x2="388" y2="86"></line><line x1="80" y1="388" x2="86" y2="388"></line><line x1="410" y1="80" x2="410" y2="86"></line><line x1="80" y1="410" x2="86" y2="410"></line><line x1="432" y1="80" x2="432" y2="92"></line><line x1="80" y1="432" x2="92" y2="432"></line><line x1="454" y1="80" x2="454" y2="86"></line><line x1="80" y1="454" x2="86" y2="454"></line><line x1="476" y1="80" x2="476" y2="86"></line><line x1="80" y1="476" x2="86" y2="476"></line><line x1="498" y1="80" x2="498" y2="86"></line><line x1="80" y1="498" x2="86" y2="498"></line></g>
+</g>
+<sc-for list="{{bp.petals}}" as="p" hint-placeholder-count="4"><circle class="pet" cx="{{p.cx}}" cy="{{p.cy}}" r="110" fill="#20263A" fill-opacity="{{p.fo}}" stroke="#20263A" stroke-opacity="{{p.so}}"></circle></sc-for>
+<sc-for list="{{bp.lenses}}" as="l" hint-placeholder-count="4"><path class="lens" d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate({{l.r}} 300 300)" fill="#F5F5F2" fill-opacity="{{l.o}}"></path></sc-for>
+<sc-for list="{{bp.act}}" as="a" hint-placeholder-count="1"><circle class="pulse" cx="{{a.cx}}" cy="{{a.cy}}" r="110" fill="none" stroke="#20263A" style="transform-origin: {{a.cx}}px {{a.cy}}px"></circle></sc-for>
+<g class="cons2"><path d="M294 190h12M300 184v12"></path><path d="M404 300h12M410 294v12"></path><path d="M294 410h12M300 404v12"></path><path d="M184 300h12M190 294v12"></path><circle cx="190" cy="190" r="3.5" fill="#F5F5F2"></circle><circle cx="410" cy="190" r="3.5" fill="#F5F5F2"></circle><circle cx="410" cy="410" r="3.5" fill="#F5F5F2"></circle><circle cx="190" cy="410" r="3.5" fill="#F5F5F2"></circle>
+<line x1="300" y1="190" x2="377.8" y2="112.2"></line>
+</g>
+<text class="bpr" x="384" y="106">r</text>
+<circle cx="300" cy="300" r="{{bp.hubR}}" fill="#20263A" class="hubd"></circle>
+<path class="hub" fill="#9DFFF0" fill-opacity="{{bp.hubO}}" fill-rule="evenodd" d="M290 290a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M300 300a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M290 310a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M280 300a10 10 0 1 0 20 0a10 10 0 1 0 -20 0"></path>
+<sc-for list="{{bp.labels}}" as="t" hint-placeholder-count="4"><text class="bpl" x="{{t.x}}" y="{{t.y}}" text-anchor="{{t.a}}" dominant-baseline="middle" style="fill: {{t.c}}"><tspan class="ix">{{t.i}}</tspan> {{t.n}}</text></sc-for>
 </svg>
-<div class="shell lay {{nt.sw}}" aria-hidden="true" style="width: min(380px, 100%); box-sizing: border-box">
-<sc-if value="{{nt.pam}}" hint-placeholder-val="{{ false }}"><span class="av pam"><svg width="20" height="20" viewBox="40 40 320 320" aria-hidden="true"><path fill="#9DFFF0" fill-rule="evenodd" d="M120 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M200 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M120 280a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M40 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0"></path></svg></span></sc-if>
-<sc-if value="{{nt.icon}}" hint-placeholder-val="{{ true }}"><span class="av"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="{{nt.ic}}" fill="none" stroke="#20263A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></sc-if>
-<span style="min-width: 0"><span class="ti">{{nt.ti}}</span><span class="bd {{nt.red}}">{{nt.bd}}</span></span><span class="ntm">{{nt.tm}}</span>
+<div class="lvp glass">
+<button type="button" class="lv-b" onClick="{{live.toggle}}" aria-label="{{live.aria}}">
+<sc-if value="{{live.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg></sc-if>
+<sc-if value="{{live.off}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></sc-if>
+</button>
+<span class="lv-m"><span class="mono lv-k"><i class="lv-dot {{live.dot}}"></i>{{live.k}}</span><span class="lv-t">{{live.title}}</span></span>
+<span class="lv-w" aria-hidden="true"><sc-for list="{{live.bars}}" as="b" hint-placeholder-count="28"><i style="height: {{b.h}}; background: {{b.c}}"></i></sc-for></span>
+<span class="mono lv-tm">{{live.tm}}</span>
 </div>
 </div>
 </div>
@@ -418,7 +460,7 @@ input{font:inherit}
 <div class="films">
 <sc-for list="{{films}}" as="f" hint-placeholder-count="3">
 <button type="button" class="fcard" onClick="{{f.open}}" aria-label="{{f.aria}}">
-<span class="fpost"><img src="{{f.poster}}" alt="" loading="lazy"><span class="pb"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></span><span class="mono flen">{{f.len}}</span></span>
+<span class="fpost"><img src="{{f.poster}}" alt=""><canvas class="fdith" aria-hidden="true"></canvas><span class="pb"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></span><span class="mono flen">{{f.len}}</span></span>
 <span class="fcap"><span>{{f.n}}</span><span class="mono">{{f.k}}</span></span>
 </button>
 </sc-for>
@@ -523,19 +565,19 @@ input{font:inherit}
 </sc-if>
 </div>
 </template>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7800}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { mode: 0, step: 0, hold: false, cur: 0, playing: false, t: 0, film: -1, faq: 0, form: { name: '', store: '', email: '' }, sent: false, sending: false, err: '' };
+    this.state = { mode: 0, step: 0, hold: false, cur: 0, playing: false, t: 0, film: -1, live: false, faq: 0, form: { name: '', store: '', email: '' }, sent: false, sending: false, err: '' };
     this.flows = [
-      { t: 'Inbound call', nodes: ['Phone line', 'Scheduler', 'Text', 'Pam Console'], ic: ['call', 'cal', 'text', 'bars'], steps: [
+      { t: 'Inbound call', live: 1, nodes: ['Phone line', 'Scheduler', 'Text', 'Pam Console'], ic: ['call', 'cal', 'text', 'bars'], steps: [
         ['21:47', 'Rings five times. Pam picks up.', 'Phone line', 0, ['call', '+1 (951) 555-0187', 'Ring 5 · voicemail is next', 1]],
-        ['21:47', '“My brakes are grinding.” Pam asks what an advisor would.', 'Pam', -1, ['pam', 'Pam · on the line', '“Grinding when I brake.”', 0]],
+        ['21:47', 'The caller explains what’s wrong. Pam asks what an advisor would.', 'Pam', -1, ['pam', 'Pam · on the line', '“Grinding when I brake.”', 0]],
         ['21:48', 'Finds the next open slot in your scheduler.', 'Scheduler', 1, ['cal', 'Scheduler', 'Wed 8:00 · brake inspection · held', 0]],
         ['21:49', 'Books it and texts a confirmation.', 'Text', 2, ['text', 'Messages', 'You’re booked for Wed 8:00. See you then.', 0]],
         ['21:49', 'Recording and transcript land in Pam Console.', 'Pam Console', 3, ['bars', 'Pam Console', 'New booking · recording and transcript', 0]]] },
-      { t: 'Outbound list', nodes: ['DMS', 'Phone line', 'Scheduler', 'CRM'], ic: ['list', 'call', 'cal', 'crm'], steps: [
+      { t: 'Outbound list', live: 6, nodes: ['DMS', 'Phone line', 'Scheduler', 'CRM'], ic: ['list', 'call', 'cal', 'crm'], steps: [
         ['09:00', 'Pulls this week’s recall list from your DMS.', 'DMS', 0, ['list', 'Recall list', 'Owners with an open recall', 0]],
         ['09:02', 'Calls each owner, in English or Spanish.', 'Phone line', 1, ['call', 'Calling owner', 'English · Español', 0]],
         ['09:03', 'Confirms they still own the car.', 'Pam', -1, ['pam', 'Pam · on the line', '“Yes, I still drive it.”', 0]],
@@ -559,11 +601,50 @@ class Component extends DCLogic {
       { g: 1, title: 'Outbound call', store: 'Dealer-FX store', src: '/lab/pam/media/calls/dfx-outbound-call.m4a', dur: 93, p: '0769767848588809052124754846877424596625047779759674276245367540' }
     ];
   }
-  componentWillUnmount() { document.removeEventListener('keydown', this.onKey); if (this.io) this.io.disconnect(); if (this.audio) { this.audio.pause(); this.audio.removeAttribute('src'); } clearTimeout(this.st); clearInterval(this.tick); if (this.mq) this.mq.removeEventListener('change', this.onMq); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onRs); document.removeEventListener('keydown', this.onKey); if (this.io) this.io.disconnect(); if (this.audio) { this.audio.pause(); this.audio.removeAttribute('src'); } clearTimeout(this.st); clearInterval(this.tick); if (this.mq) this.mq.removeEventListener('change', this.onMq); }
   componentDidMount() {
     this.onKey = (e) => { if (e.key === 'Escape' && this.state.film >= 0) this.closeFilm(); };
     document.addEventListener('keydown', this.onKey);
     this.bg = document.querySelector('.film-v');
+    var B = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+    var dither = function (src, cv, cell, sw, sh, oy, gain) {
+      var r = cv.getBoundingClientRect(); if (!r.width || !sw) return;
+      var w = Math.ceil(r.width / cell), h = Math.ceil(r.height / cell);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      var x = cv.getContext('2d', { willReadFrequently: true }), k = Math.max(w / sw, h / sh), dw = sw * k, dh = sh * k;
+      x.drawImage(src, (w - dw) / 2, (h - dh) * oy, dw, dh);
+      var im; try { im = x.getImageData(0, 0, w, h); } catch (e) { return; }
+      var d = im.data;
+      for (var y = 0; y < h; y++) for (var q = 0; q < w; q++) {
+        var i = (y * w + q) * 4, l = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+        l = (l - 0.5) * gain + 0.52;
+        var on = l > (B[(y & 7) * 8 + (q & 7)] + 0.5) / 64;
+        d[i] = on ? 245 : 20; d[i + 1] = on ? 240 : 24; d[i + 2] = on ? 228 : 38;
+      }
+      x.putImageData(im, 0, 0);
+    };
+    this.cv = document.querySelector('.film-c'); this.tcv = document.querySelector('.tc');
+    var drawTc = () => {
+      var c = this.tcv; if (!c || !this.bg) return; var dpr = window.devicePixelRatio || 1;
+      if (c.width !== 132 * dpr) { c.width = 132 * dpr; c.height = 16 * dpr; }
+      var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, 132, 16);
+      var t = this.bg.currentTime || 0, f = Math.floor((t % 1) * 24), ss = Math.floor(t);
+      var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+      g.fillStyle = '#F5F0E4'; g.font = "12px 'Fragment Mono', monospace"; g.textBaseline = 'middle'; g.textAlign = 'right';
+      g.fillText('\u25CF REC  00:00:' + p2(ss % 60) + ':' + p2(f), 132, 8);
+    };
+    var last = 0;
+    var loop = (ts) => {
+      this.raf = requestAnimationFrame(loop);
+      if (!this.bg || this.bg.paused || ts - last < 41) return; last = ts;
+      dither(this.bg, this.cv, 3, this.bg.videoWidth, this.bg.videoHeight, 0.4, 1.35); drawTc();
+    };
+    this.raf = requestAnimationFrame(loop);
+    if (this.bg) this.bg.addEventListener('loadeddata', () => { dither(this.bg, this.cv, 3, this.bg.videoWidth, this.bg.videoHeight, 0.4, 1.35); drawTc(); });
+    this.onRs = () => { if (this.bg && this.bg.readyState >= 2) dither(this.bg, this.cv, 3, this.bg.videoWidth, this.bg.videoHeight, 0.4, 1.35); this.posters(); };
+    window.addEventListener('resize', this.onRs);
+    this.posters = () => { document.querySelectorAll('.fpost').forEach(function (fp) { var im = fp.querySelector('img'), cv = fp.querySelector('.fdith'); var go = function () { dither(im, cv, 2, im.naturalWidth, im.naturalHeight, 0.08, 1.25); }; if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true }); }); };
+    this.posters();
     if (this.bg) {
       this.bg.muted = true;
       var still = () => this.mq && this.mq.matches;
@@ -616,6 +697,8 @@ class Component extends DCLogic {
   pause() { if (this.audio) this.audio.pause(); this.setState({ playing: false }); }
   renderVals() {
     var s = this.state, self = this, calls = this.calls, cur = calls[s.cur];
+    var LIVE = this.flows[s.mode].live, liveOn = s.live && s.cur === LIVE;
+    if (liveOn) { var nst = this.flows[s.mode].steps.length; s = Object.assign({}, s, { step: Math.min(nst - 1, Math.floor((s.t / calls[LIVE].dur) * nst)) }); }
     function mmss(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + (x % 60 < 10 ? '0' : '') + (x % 60); }
     var frac = Math.min(1, s.t / cur.dur);
     var bars = cur.p.split('').map(function (d, i) { var played = s.t > 0 && (i + 0.5) / 64 <= frac; return { h: (12 + (+d) * 9) + 'px', c: played ? '#20263A' : '#CFD1CB' }; });
@@ -655,17 +738,23 @@ class Component extends DCLogic {
       bars: 'M2.5 14V9M6.5 14V5M10.5 14V7M14.5 14V2'
     };
     var fl = this.flows[s.mode], act = fl.steps[s.step][3];
-    var C = [[200, 120], [280, 200], [200, 280], [120, 200]], N = [[200, 62], [338, 200], [200, 338], [62, 200]], D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
-    var orbit = fl.nodes.map(function (n, k) {
-      var on = act === k, d = D[k];
-      return { n: n, cx: C[k][0], cy: C[k][1], ro: on ? '.55' : '.12', nx: N[k][0], ny: N[k][1],
-        sx: 200 + d[0] * 40, sy: 200 + d[1] * 40, ex: N[k][0] - d[0] * 26, ey: N[k][1] - d[1] * 26, off: on ? 0 : 96,
-        f: on ? '#20263A' : '#FFFFFF', ic: IC[fl.ic[k]], ic_c: on ? '#F5F5F2' : '#20263A', it: 'translate(' + (N[k][0] - 8) + ' ' + (N[k][1] - 8) + ')',
-        lx: N[k][0], ly: N[k][1] + (d[1] < 0 ? -42 : 44), la: 'middle', lc: on ? '#20263A' : '#626773' };
-    });
-    var hubOn = act === -1;
-    var cs = fl.steps[s.step], cn = cs[4];
-    var nt = { sw: 'sw' + ((s.mode * 5 + s.step) % 2), pam: cn[0] === 'pam', icon: cn[0] !== 'pam', ic: IC[cn[0]], ti: cn[1], bd: cn[2], red: cn[3] ? 'red' : '', tm: cs[0] };
+    var PC = [[300, 190], [410, 300], [300, 410], [190, 300]];
+    var lit = [false, false, false, false];
+    fl.steps.forEach(function (st, k) { if (k <= s.step && st[3] >= 0) lit[st[3]] = true; });
+    var LP = [[300, 36, 'middle'], [562, 300, 'start'], [300, 572, 'middle'], [38, 300, 'end']];
+    var bp = {
+      petals: PC.map(function (c, k) { return { cx: c[0], cy: c[1], fo: lit[k] ? '1' : '0', so: lit[k] ? '1' : '.35' }; }),
+      lenses: [0, 1, 2, 3].map(function (k) { return { r: k * 90, o: lit[k] && lit[(k + 1) % 4] ? '1' : '0' }; }),
+      act: act >= 0 ? [{ cx: PC[act][0], cy: PC[act][1] }] : [],
+      hubR: act === -1 ? 34 : 0, hubO: act === -1 ? '1' : '0',
+      labels: fl.nodes.map(function (n, k) { return { x: LP[k][0], y: LP[k][1], a: LP[k][2], n: n, i: '0' + (k + 1), c: act === k ? '#20263A' : lit[k] ? '#4C5261' : '#868A93' }; })
+    };
+    var lc = calls[LIVE], lt = s.cur === LIVE ? s.t : 0, lf = Math.min(1, lt / lc.dur), lPlaying = liveOn && s.playing;
+    var live = { on: lPlaying, off: !lPlaying, dot: lPlaying ? 'on' : '', k: lPlaying ? 'Live' : 'Real call',
+      title: lc.title + ', ' + lc.store, aria: (lPlaying ? 'Pause ' : 'Play ') + 'the real ' + lc.title.toLowerCase() + ' call',
+      tm: mmss(lt) + ' / ' + mmss(lc.dur),
+      bars: lc.p.split('').filter(function (d, i) { return i % 2 === 0; }).slice(0, 28).map(function (d, i) { return { h: (6 + (+d) * 2.4) + 'px', c: lt > 0 && (i + 0.5) / 28 <= lf ? '#20263A' : '#B9BCC4' }; }),
+      toggle: function () { if (lPlaying) { self.pause(); return; } clearInterval(self.tick); self.setState({ hold: true, live: true }); self.play(LIVE); } };
     var faqs = [
       ['What happens when a customer needs a person?', 'Pam warm-transfers with context, so your team hears what the caller needs and the customer doesn’t start over. If nobody picks up, the next step follows your store’s call-routing rules.'],
       ['How realistic does Pam sound?', 'Press play on any of the real calls above, or ask for the demo line and book a pretend oil change.'],
@@ -683,14 +772,12 @@ class Component extends DCLogic {
       films: this.films.map(function (f, k) { return { n: f.n, k: f.k, len: f.len, poster: f.poster, aria: 'Play the ' + f.n + ' film, ' + f.len, open: function () { self.openFilm(k); } }; }),
       lb: { on: !!fm, n: fm ? fm.n : '', k: fm ? fm.k : '', len: fm ? fm.len : '', src: fm ? fm.src : '', poster: fm ? fm.poster : '',
         close: function (e) { var t = e && e.target; if (!t || t.classList.contains('lb') || (t.closest && t.closest('.lb-x'))) self.closeFilm(); } },
-      stats: stats, logos: logos, dial: dial, orbit: orbit,
-      hubBg: hubOn ? '#20263A' : '#F5F5F2', hubFg: hubOn ? '#9DFFF0' : '#20263A',
-      nt: nt,
-      orbitLabel: fl.t + ': ' + fl.steps[s.step][1],
-      seg: { x: s.mode ? 'translateX(100%)' : 'none', tabs: this.flows.map(function (f, k) { return { t: f.t, on: s.mode === k, c: s.mode === k ? '#F5F5F2' : '#20263A', pick: function () { clearInterval(self.tick); self.setState({ mode: k, step: 0, hold: true }); } }; }) },
+      stats: stats, logos: logos, dial: dial, bp: bp, live: live,
+      bpLabel: 'The Pam mark drawn as a diagram. ' + fl.t + ': ' + fl.steps[s.step][1],
+      seg: { x: s.mode ? 'translateX(100%)' : 'none', tabs: this.flows.map(function (f, k) { return { t: f.t, on: s.mode === k, c: s.mode === k ? '#F5F5F2' : '#20263A', pick: function () { clearInterval(self.tick); if (self.state.live) self.pause(); self.setState({ mode: k, step: 0, hold: true, live: false }); } }; }) },
       rail: (fl.steps.length > 1 ? (s.step / (fl.steps.length - 1)) * 100 : 0) * 0.82 + '%',
       steps: fl.steps.map(function (st, k) { var done = k <= s.step; return { time: st[0], t: st[1], sys: st[2], cur: k === s.step ? 'step' : null, c: done ? '#20263A' : '#626773', fw: k === s.step ? '500' : '400', bg: done ? '#20263A' : '#F5F5F2', sc: k === s.step ? 'scale(1.35)' : 'none',
-        pick: function () { clearInterval(self.tick); self.setState({ step: k, hold: true }); } }; }),
+        pick: function () { clearInterval(self.tick); if (self.state.live) self.pause(); self.setState({ step: k, hold: true, live: false }); } }; }),
       cur: { title: cur.title, store: cur.store, agent: agents[cur.g] },
       bars: bars, playing: s.playing, notPlaying: !s.playing,
       statusLabel: s.failed ? 'Tap play again' : s.playing ? 'Playing' : s.t > 0 ? 'Paused' : 'Real recording',
