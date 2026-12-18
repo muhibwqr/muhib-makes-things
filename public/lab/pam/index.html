@@ -56,22 +56,41 @@ body{margin:0;background:#F5F5F2}::selection{background:#20263A;color:#F5F5F2}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 .dial{width:100%;height:auto;display:block;overflow:visible}
-.dial .tk{stroke:#20263A;stroke-opacity:.22;stroke-width:1}.dial .tk.mj{stroke-opacity:.7}
+.dial .tk{stroke:#20263A;stroke-opacity:.25;stroke-width:1}.dial .tk.mj{stroke-opacity:.75}
 .dial .hr{font:400 12px 'Fragment Mono',monospace;fill:#626773}
 .dial .open{fill:none;stroke:#E4E5DF;stroke-width:14;stroke-linecap:round}
-.dial .pamring{fill:none;stroke:#20263A;stroke-width:1;stroke-dasharray:2 5;stroke-opacity:.5}
-.dial .dot{transform-box:fill-box;transform-origin:center;animation:pop 24s var(--io) infinite both}
-.dial .dot.in{fill:#BCBFC6}.dial .dot.out{fill:#20263A}
+.dial .redline{fill:none;stroke:#C2412D;stroke-width:2;stroke-linecap:round}
+.dial .dot{transform-box:fill-box;transform-origin:center}
+.dial .dot.in{fill:#BCBFC6;animation:pop 24s var(--io) infinite both}
+.dial .dot.out{fill:#20263A;animation:popout 24s var(--io) infinite both}
 @keyframes pop{0%{transform:scale(0);opacity:0}2.5%{transform:scale(1);opacity:1}94%{transform:scale(1);opacity:1}100%{transform:scale(.4);opacity:0}}
+@keyframes popout{0%{transform:scale(0);opacity:0;fill:#C2412D}2%{transform:scale(1.3);opacity:1;fill:#C2412D}4.5%{transform:scale(1);fill:#C2412D}6.5%{fill:#20263A}94%{transform:scale(1);opacity:1;fill:#20263A}100%{transform:scale(.4);opacity:0;fill:#20263A}}
 .dial .hand{transform-origin:200px 200px;transform-box:view-box;animation:spin 24s linear infinite}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.dial .callout{animation:callout 24s var(--io) 21.78s infinite both}
-@keyframes callout{0%{opacity:0;transform:translateY(4px)}3%{opacity:1;transform:none}28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(4px)}}
 .dial .core{transform-origin:200px 200px;transform-box:view-box;animation:breathe 4.2s var(--io) infinite}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-top:12px}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+/* phone notification, the page's recurring object */
+.shell{background:rgba(255,255,255,.94);border:1px solid #E1E2DD;border-radius:20px;box-shadow:0 18px 40px -24px rgba(32,38,58,.35)}
+.lay{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px 12px 12px;text-align:left}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#E4E5DF}
+.av.pam{background:#20263A}
+.ti{display:block;font-weight:600;font-size:15px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd{display:block;font-size:14px;color:#4C5261;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd.red{color:#C2412D}
+.ntm{align-self:start;padding-top:3px;font:400 12px 'Fragment Mono',monospace;color:#626773}
+.nstack{position:relative;height:66px;width:min(380px,100%);margin:-28px auto 0}
+.nc{position:absolute;inset:0;animation:ncard 24s var(--io) infinite both;animation-delay:var(--d)}
+.nc .lay{position:absolute;inset:0}
+.nc .ms{animation:ms 24s var(--io) infinite both;animation-delay:var(--d)}
+.nc .an{animation:an 24s var(--io) infinite both;animation-delay:var(--d)}
+@keyframes ncard{0%{opacity:0;transform:translateY(14px) scale(.97)}2%{opacity:1;transform:none}11%{opacity:1;transform:none}13%,100%{opacity:0;transform:translateY(-10px) scale(.98)}}
+@keyframes ms{0%,4.5%{opacity:1}6.5%,100%{opacity:0}}
+@keyframes an{0%,4.5%{opacity:0;transform:translateY(6px)}7%,100%{opacity:1;transform:none}}
+.om{position:absolute;inset:0;display:grid;place-items:center;text-align:center;animation:om 24s var(--io) 7.1s infinite both}
+@keyframes om{0%{opacity:0}2%{opacity:1}43%{opacity:1}45%,100%{opacity:0}}
+.sw0{animation:swA .7s var(--io) both}.sw1{animation:swB .7s var(--io) both}
+@keyframes swA{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes swB{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .lgrow{display:flex;flex-wrap:wrap;align-items:center;gap:28px 56px;padding:36px 0 20px;border-top:1px solid #E1E2DD}
 .lgrow img{display:block;width:auto;filter:grayscale(1);mix-blend-mode:multiply;opacity:.7;transition:filter .7s var(--io),opacity .7s var(--io)}
 .lgrow img:hover{filter:none;opacity:1}
@@ -83,7 +102,7 @@ body{margin:0;background:#F5F5F2}::selection{background:#20263A;color:#F5F5F2}
 .steps{position:relative}
 .steps::before{content:"";position:absolute;left:15px;top:22px;bottom:22px;width:1px;background:#E1E2DD}
 .rail{position:absolute;left:15px;top:22px;width:1px;background:#20263A;transition:height .9s var(--io)}
-.step{display:grid;grid-template-columns:32px 56px minmax(0,1fr);gap:12px;align-items:baseline;width:100%;padding:16px 0;border:0;background:transparent;text-align:left;font:inherit;cursor:pointer;transition:color .6s var(--io)}
+.step{display:grid;grid-template-columns:32px 56px minmax(0,1fr);gap:12px;align-items:baseline;width:100%;padding:14px 0;border:0;background:transparent;text-align:left;font:inherit;cursor:pointer;transition:color .6s var(--io)}
 .step .pt{position:relative;z-index:1;align-self:center;width:9px;height:9px;margin-left:11px;border-radius:50%;border:1px solid #20263A;background:#F5F5F2;transition:background-color .6s var(--io),transform .6s var(--io)}
 .step .tx{font-size:18px;line-height:1.4;letter-spacing:-0.01em}
 .orbit{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;overflow:visible}
@@ -123,7 +142,7 @@ input{font:inherit}
 .callgrid,.quotes,.stories{grid-template-columns:minmax(0,1fr)!important}
 .vmnote{white-space:normal}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail{transition:none}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail{transition:none}.nc:not(.first),.om{display:none}.nc .ms{opacity:0}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
 </style>
 <script src="/lab/pam/pam.js"></script>
 </head>
@@ -163,18 +182,25 @@ input{font:inherit}
 </div>
 </div>
 <div class="c-hero-v" style="grid-column: 8 / span 5">
-<svg class="dial" viewBox="-40 -30 480 460" role="img" aria-label="A 24-hour clock of one store's calls. The service drive is open from 7 to 6. Calls that come in after close are answered by Pam.">
+<svg class="dial" viewBox="-40 -30 480 450" role="img" aria-label="A 24-hour clock of one store's calls. The service drive is open from 7 to 6. After close, calls that would go to voicemail are answered by Pam.">
 <path class="open" d="{{dial.open}}"></path>
-<circle class="pamring" cx="200" cy="200" r="132"></circle>
-<sc-for list="{{dial.ticks}}" as="t" hint-placeholder-count="96"><line class="{{t.c}}" x1="{{t.x1}}" y1="{{t.y1}}" x2="{{t.x2}}" y2="{{t.y2}}"></line></sc-for>
+<path class="redline" d="{{dial.red}}"></path>
+<sc-for list="{{dial.ticks}}" as="t" hint-placeholder-count="24"><line class="{{t.c}}" x1="{{t.x1}}" y1="{{t.y1}}" x2="{{t.x2}}" y2="{{t.y2}}"></line></sc-for>
 <sc-for list="{{dial.hrs}}" as="h" hint-placeholder-count="4"><text class="hr" x="{{h.x}}" y="{{h.y}}" text-anchor="middle" dominant-baseline="middle">{{h.t}}</text></sc-for>
-<sc-for list="{{dial.dots}}" as="d" hint-placeholder-count="35"><circle class="{{d.c}}" cx="{{d.x}}" cy="{{d.y}}" r="{{d.r}}" style="animation-delay: {{d.dl}}"></circle></sc-for>
-<g class="hand"><line x1="200" y1="200" x2="200" y2="18" stroke="#20263A" stroke-width="1"></line><circle cx="200" cy="18" r="3.5" fill="#20263A"></circle></g>
-<g class="callout"><line x1="{{dial.co.x1}}" y1="{{dial.co.y1}}" x2="{{dial.co.x2}}" y2="{{dial.co.y2}}" stroke="#20263A" stroke-width="1"></line><text class="hr" x="{{dial.co.tx}}" y="{{dial.co.ty}}" text-anchor="end" style="fill: #20263A">21:47 · brakes · booked Wed</text></g>
+<sc-for list="{{dial.dots}}" as="d" hint-placeholder-count="18"><circle class="{{d.c}}" cx="{{d.x}}" cy="{{d.y}}" r="{{d.r}}" style="animation-delay: {{d.dl}}"></circle></sc-for>
+<g class="hand"><line x1="200" y1="200" x2="200" y2="26" stroke="#20263A" stroke-width="1"></line><circle cx="200" cy="26" r="3.5" fill="#20263A"></circle></g>
 <circle cx="200" cy="200" r="58" fill="#F5F5F2" stroke="#20263A" stroke-opacity=".18"></circle>
 <path class="core" fill="#20263A" fill-rule="evenodd" d="M176 176a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M200 200a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M176 224a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M152 200a24 24 0 1 0 48 0a24 24 0 1 0 -48 0"></path>
 </svg>
-<div class="legend mono"><span><i style="background: #BCBFC6"></i>Service drive open</span><span><i style="background: #20263A"></i>After close, answered by Pam</span></div>
+<div class="nstack" aria-hidden="true">
+<p class="mono om" style="margin: 0">07:00–18:00 · your advisors have the phones</p>
+<sc-for list="{{dial.cards}}" as="n" hint-placeholder-count="3">
+<div class="nc shell {{n.first}}" style="--d: {{n.d}}">
+<div class="lay ms"><span class="av"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 14.5c.8-2.8 3-4 5.5-4s4.7 1.2 5.5 4" fill="none" stroke="#626773" stroke-width="1.3" stroke-linecap="round"></path></svg></span><span style="min-width: 0"><span class="ti">{{n.num}}</span><span class="bd red">Missed call</span></span><span class="ntm">{{n.tm}}</span></div>
+<div class="lay an"><span class="av pam"><svg width="20" height="20" viewBox="40 40 320 320" aria-hidden="true"><path fill="#9DFFF0" fill-rule="evenodd" d="M120 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M200 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M120 280a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M40 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0"></path></svg></span><span style="min-width: 0"><span class="ti">Answered by Pam</span><span class="bd">{{n.done}}</span></span><span class="ntm">{{n.tm}}</span></div>
+</div>
+</sc-for>
+</div>
 </div>
 </div>
 </section>
@@ -234,9 +260,10 @@ input{font:inherit}
 <div class="steps"><span class="rail" aria-hidden="true" style="height: {{rail}}"></span>
 <ol aria-live="polite" style="list-style: none; margin: 0; padding: 0">
 <sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
-<li><button type="button" class="step" onClick="{{st.pick}}" aria-current="{{st.cur}}" style="color: {{st.c}}"><span class="pt" aria-hidden="true" style="background: {{st.bg}}; transform: {{st.sc}}"></span><span class="mono tm" style="color: {{st.c}}">{{st.time}}</span><span><span class="tx" style="display: block; font-weight: {{st.fw}}">{{st.t}}</span><span class="mono" style="display: block; margin-top: 4px; color: {{st.c}}">{{st.sys}}</span></span></button></li>
+<li><button type="button" class="step" onClick="{{st.pick}}" aria-current="{{st.cur}}" style="color: {{st.c}}"><span class="pt" aria-hidden="true" style="background: {{st.bg}}; transform: {{st.sc}}"></span><span class="mono tm" style="color: {{st.c}}">{{st.time}}</span><span><span class="tx" style="display: block; font-weight: {{st.fw}}">{{st.t}}</span></span></button></li>
 </sc-for>
 </ol></div>
+<div style="display: grid; gap: 24px; justify-items: center">
 <svg class="orbit" viewBox="20 20 360 360" role="img" aria-label="{{orbitLabel}}">
 <sc-for list="{{orbit}}" as="o" hint-placeholder-count="4">
 <circle class="cr" cx="{{o.cx}}" cy="{{o.cy}}" r="80" fill="none" stroke="#20263A" stroke-opacity="{{o.ro}}"></circle>
@@ -248,6 +275,12 @@ input{font:inherit}
 <circle cx="200" cy="200" r="40" fill="{{hubBg}}" stroke="#20263A" style="transition: fill .7s cubic-bezier(.76,0,.24,1)"></circle>
 <path class="hub" fill="{{hubFg}}" fill-rule="evenodd" style="transition: fill .7s cubic-bezier(.76,0,.24,1)" d="M186 186a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M200 200a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M186 214a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M172 200a14 14 0 1 0 28 0a14 14 0 1 0 -28 0"></path>
 </svg>
+<div class="shell lay {{nt.sw}}" aria-hidden="true" style="width: min(380px, 100%); box-sizing: border-box">
+<sc-if value="{{nt.pam}}" hint-placeholder-val="{{ false }}"><span class="av pam"><svg width="20" height="20" viewBox="40 40 320 320" aria-hidden="true"><path fill="#9DFFF0" fill-rule="evenodd" d="M120 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M200 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M120 280a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M40 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0"></path></svg></span></sc-if>
+<sc-if value="{{nt.icon}}" hint-placeholder-val="{{ true }}"><span class="av"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="{{nt.ic}}" fill="none" stroke="#20263A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></sc-if>
+<span style="min-width: 0"><span class="ti">{{nt.ti}}</span><span class="bd {{nt.red}}">{{nt.bd}}</span></span><span class="ntm">{{nt.tm}}</span>
+</div>
+</div>
 </div>
 </section>
 
@@ -417,17 +450,17 @@ class Component extends DCLogic {
     this.state = { mode: 0, step: 0, hold: false, cur: 0, playing: false, t: 0, faq: 0, form: { name: '', store: '', email: '' }, sent: false, sending: false, err: '' };
     this.flows = [
       { t: 'Inbound call', nodes: ['Phone line', 'Scheduler', 'Text', 'Pam Console'], ic: ['call', 'cal', 'text', 'bars'], steps: [
-        ['21:47', 'Rings five times. Pam picks up.', 'Phone line', 0],
-        ['21:47', '“My brakes are grinding.” Pam asks what an advisor would.', 'Pam', -1],
-        ['21:48', 'Finds the next open slot in your scheduler.', 'Xtime · Dealer-FX · Tekion', 1],
-        ['21:49', 'Books Wednesday 8:00 and texts a confirmation.', 'Two-way SMS', 2],
-        ['21:49', 'Recording and transcript land in Pam Console.', 'Pam Console', 3]] },
+        ['21:47', 'Rings five times. Pam picks up.', 'Phone line', 0, ['call', '+1 (951) 555-0187', 'Ring 5 · voicemail is next', 1]],
+        ['21:47', '“My brakes are grinding.” Pam asks what an advisor would.', 'Pam', -1, ['pam', 'Pam · on the line', '“Grinding when I brake.”', 0]],
+        ['21:48', 'Finds the next open slot in your scheduler.', 'Scheduler', 1, ['cal', 'Scheduler', 'Wed 8:00 · brake inspection · held', 0]],
+        ['21:49', 'Books it and texts a confirmation.', 'Text', 2, ['text', 'Messages', 'You’re booked for Wed 8:00. See you then.', 0]],
+        ['21:49', 'Recording and transcript land in Pam Console.', 'Pam Console', 3, ['bars', 'Pam Console', 'New booking · recording and transcript', 0]]] },
       { t: 'Outbound list', nodes: ['DMS', 'Phone line', 'Scheduler', 'CRM'], ic: ['list', 'call', 'cal', 'crm'], steps: [
-        ['09:00', 'Pulls this week’s recall list from your DMS.', 'Your DMS', 0],
-        ['09:02', 'Calls each owner, in English or Spanish.', 'Phone line', 1],
-        ['09:03', 'Confirms they still own the car.', 'Pam', -1],
-        ['09:04', 'Books the recall repair.', 'Your scheduler', 2],
-        ['09:05', 'Hands sales-ready customers to your BDC.', 'eLead · VinSolutions', 3]] }
+        ['09:00', 'Pulls this week’s recall list from your DMS.', 'DMS', 0, ['list', 'Recall list', 'Owners with an open recall', 0]],
+        ['09:02', 'Calls each owner, in English or Spanish.', 'Phone line', 1, ['call', 'Calling owner', 'English · Español', 0]],
+        ['09:03', 'Confirms they still own the car.', 'Pam', -1, ['pam', 'Pam · on the line', '“Yes, I still drive it.”', 0]],
+        ['09:04', 'Books the recall repair.', 'Scheduler', 2, ['cal', 'Scheduler', 'Recall repair · booked Tue 7:30', 0]],
+        ['09:05', 'Hands sales-ready customers to your BDC.', 'CRM', 3, ['crm', 'New lead for your BDC', 'Asked about trading in', 0]]] }
     ];
     this.calls = [
       { g: 0, title: 'Inspection request', store: 'GM dealer', src: '/lab/pam/media/calls/gm-receptionist-inspection-request.m4a', dur: 106, p: '4854443939855535782267333472389978622552639645361333788639227663' },
@@ -500,15 +533,15 @@ class Component extends DCLogic {
     };
     function pol(h, r) { var a = h / 24 * 2 * Math.PI - Math.PI / 2; return [+(200 + r * Math.cos(a)).toFixed(1), +(200 + r * Math.sin(a)).toFixed(1)]; }
     var ticks = [];
-    for (var k = 0; k < 96; k++) { var mj = k % 24 === 0, hr = k % 4 === 0, a1 = pol(k / 4, 196), a2 = pol(k / 4, mj ? 180 : hr ? 186 : 191); ticks.push({ c: 'tk' + (mj ? ' mj' : ''), x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1] }); }
+    for (var k = 0; k < 24; k++) { var mj = k % 6 === 0, a1 = pol(k, 196), a2 = pol(k, mj ? 180 : 189); ticks.push({ c: 'tk' + (mj ? ' mj' : ''), x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1] }); }
     var o1 = pol(7, 132), o2 = pol(18, 132);
-    var times = [7.2, 7.5, 7.9, 8.1, 8.4, 8.8, 9.1, 9.4, 9.8, 10.2, 10.6, 11.0, 11.4, 12.1, 12.7, 13.3, 13.7, 14.2, 14.6, 15.1, 15.5, 16.0, 16.4, 16.9, 17.3, 17.7, 18.5, 19.2, 19.9, 20.7, 21.78, 23.0, 0.7, 5.8, 6.5];
-    var dots = times.map(function (h, k) { var out = h < 7 || h >= 18, pt = pol(h, 164 + (k % 3 - 1) * 6); return { c: 'dot ' + (out ? 'out' : 'in'), x: pt[0], y: pt[1], r: out ? 5 : 4, dl: h.toFixed(2) + 's' }; });
-    var c1 = pol(21.78, 172), c2 = pol(21.78, 226);
+    var times = [7.4, 8.2, 9.0, 9.9, 10.8, 11.7, 12.6, 13.5, 14.4, 15.3, 16.2, 17.1, 18.6, 19.9, 21.78, 23.2, 1.1, 3.4, 5.8];
+    var dots = times.map(function (h, k) { var out = h < 7 || h >= 18, pt = pol(h, 164 + (k % 2 ? 6 : -6)); return { c: 'dot ' + (out ? 'out' : 'in'), x: pt[0], y: pt[1], r: out ? 5.5 : 4, dl: h.toFixed(2) + 's' }; });
     var dial = { ticks: ticks, dots: dots,
       open: 'M' + o1[0] + ' ' + o1[1] + ' A132 132 0 0 1 ' + o2[0] + ' ' + o2[1],
+      red: 'M' + pol(18.35, 132).join(' ') + ' A132 132 0 1 1 ' + pol(6.65, 132).join(' '),
       hrs: [[0, '00'], [6, '06'], [12, '12'], [18, '18']].map(function (x) { var pt = pol(x[0], 214); return { x: pt[0], y: pt[1], t: x[1] }; }),
-      co: { x1: c1[0], y1: c1[1], x2: c2[0], y2: c2[1], tx: c2[0] - 6, ty: c2[1] - 6 } };
+      cards: [[21.78, '+1 (951) 555-0187', '21:47', 'Brake noise · booked Wed 8:00'], [18.6, '+1 (626) 555-0164', '18:36', 'Recall question · booked Fri 7:00'], [3.4, '+1 (909) 555-0112', '03:24', 'Check-engine light · booked Thu 7:30']].map(function (c, k) { return { d: c[0] + 's', num: c[1], tm: c[2], done: c[3], first: k === 0 ? 'first' : '' }; }) };
     var IC = {
       call: 'M3 2h3l1.5 3.5-2 1.2a8 8 0 0 0 3.8 3.8l1.2-2L14 10v3a1 1 0 0 1-1 1A11 11 0 0 1 2 3a1 1 0 0 1 1-1z',
       text: 'M2 3h12v8H6l-3 3v-3H2z',
@@ -524,9 +557,11 @@ class Component extends DCLogic {
       return { n: n, cx: C[k][0], cy: C[k][1], ro: on ? '.55' : '.12', nx: N[k][0], ny: N[k][1],
         sx: 200 + d[0] * 40, sy: 200 + d[1] * 40, ex: N[k][0] - d[0] * 26, ey: N[k][1] - d[1] * 26, off: on ? 0 : 96,
         f: on ? '#20263A' : '#FFFFFF', ic: IC[fl.ic[k]], ic_c: on ? '#F5F5F2' : '#20263A', it: 'translate(' + (N[k][0] - 8) + ' ' + (N[k][1] - 8) + ')',
-        lx: N[k][0] + d[0] * 40 + (d[0] === 0 ? 0 : 0), ly: N[k][1] + d[1] * 40 + (d[1] === 0 ? 0 : 0), la: d[0] > 0 ? 'start' : d[0] < 0 ? 'end' : 'middle', lc: on ? '#20263A' : '#626773' };
+        lx: N[k][0], ly: N[k][1] + (d[1] < 0 ? -42 : 44), la: 'middle', lc: on ? '#20263A' : '#626773' };
     });
     var hubOn = act === -1;
+    var cs = fl.steps[s.step], cn = cs[4];
+    var nt = { sw: 'sw' + ((s.mode * 5 + s.step) % 2), pam: cn[0] === 'pam', icon: cn[0] !== 'pam', ic: IC[cn[0]], ti: cn[1], bd: cn[2], red: cn[3] ? 'red' : '', tm: cs[0] };
     var faqs = [
       ['What happens when a customer needs a person?', 'Pam warm-transfers with context, so your team hears what the caller needs and the customer doesn’t start over. If nobody picks up, the next step follows your store’s call-routing rules.'],
       ['How realistic does Pam sound?', 'Press play on any of the real calls above, or ask for the demo line and book a pretend oil change.'],
@@ -541,6 +576,7 @@ class Component extends DCLogic {
     return {
       stats: stats, logos: logos, dial: dial, orbit: orbit,
       hubBg: hubOn ? '#20263A' : '#F5F5F2', hubFg: hubOn ? '#9DFFF0' : '#20263A',
+      nt: nt,
       orbitLabel: fl.t + ': ' + fl.steps[s.step][1],
       seg: { x: s.mode ? 'translateX(100%)' : 'none', tabs: this.flows.map(function (f, k) { return { t: f.t, on: s.mode === k, c: s.mode === k ? '#F5F5F2' : '#20263A', pick: function () { clearInterval(self.tick); self.setState({ mode: k, step: 0, hold: true }); } }; }) },
       rail: (fl.steps.length > 1 ? (s.step / (fl.steps.length - 1)) * 100 : 0) * 0.82 + '%',
