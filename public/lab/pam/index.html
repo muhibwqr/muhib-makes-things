@@ -128,6 +128,51 @@ input{font:inherit}
 @keyframes lift{from{transform:scaleX(.7179)}to{transform:scaleX(1)}}
 }
 
+/* film */
+.film-frame{position:relative;height:min(92vh,860px);min-height:580px;overflow:hidden;background:#141826;color:#F5F5F2}
+.film-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.film-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,38,.62) 0%,rgba(20,24,38,.12) 32%,rgba(20,24,38,.3) 58%,rgba(20,24,38,.9) 100%)}
+.film-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:36px;padding-bottom:48px;box-sizing:border-box}
+.film .mono{color:rgba(245,245,242,.74)}
+.film-h{margin:0;max-width:13em;font-size:clamp(40px,5.8vw,88px);line-height:.98;color:#F5F5F2}
+.film-h span{color:rgba(245,245,242,.58)}
+.film-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:36px}
+.pb{width:40px;height:40px;flex:none;border-radius:50%;background:#F5F5F2;color:#20263A;display:grid;place-items:center;transition:transform .6s var(--io)}
+.pb svg{margin-left:2px}
+.film-play{display:inline-flex;align-items:center;gap:14px;padding:7px 22px 7px 7px;border-radius:999px;background:rgba(245,245,242,.12);border:1px solid rgba(245,245,242,.26);color:#F5F5F2;font:inherit;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .6s var(--io)}
+.film-play:hover{background:rgba(245,245,242,.22)}.film-play:hover .pb,.fcard:hover .pb{transform:scale(1.1)}
+.film-play .mono{color:rgba(245,245,242,.7)}
+.film-ntf{position:relative;width:min(360px,100%);height:66px;color:#20263A}
+.film-ntf .lay{position:absolute;inset:0}
+.film-ntf{animation:fcard 9s var(--io) infinite both}
+.film-ntf .ms{animation:fms 9s var(--io) infinite both}.film-ntf .an{animation:fan 9s var(--io) infinite both}
+@keyframes fcard{0%{opacity:0;transform:translateY(16px) scale(.97)}5%{opacity:1;transform:none}90%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-10px) scale(.98)}}
+@keyframes fms{0%,34%{opacity:1}40%,100%{opacity:0}}
+@keyframes fan{0%,36%{opacity:0;transform:translateY(6px)}44%,100%{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+.film-frame{animation:fopen linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes fopen{from{clip-path:inset(7% 4% round 28px)}to{clip-path:inset(0 0 round 0)}}
+.film-v{animation:fpush linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+@keyframes fpush{from{transform:scale(1.16)}to{transform:scale(1)}}
+}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.fcard{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fpost{position:relative;display:block;aspect-ratio:2/1;border-radius:16px;overflow:hidden;background:#20263A}
+.fpost img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block;transition:transform 1.4s var(--io)}
+.fpost::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(20,24,38,.6))}
+.fcard:hover img{transform:scale(1.045)}
+.fpost .pb{position:absolute;left:16px;bottom:16px;z-index:1}
+.flen{position:absolute;right:16px;bottom:28px;z-index:1;color:#F5F5F2!important}
+.fcap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-size:16px}
+.fcard:focus-visible{outline:none}.fcard:focus-visible .fpost{outline:2px solid #20263A;outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:56px 24px;background:rgba(14,17,28,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:lbin .5s var(--io) both}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+.lb-in{width:min(1200px,100%);animation:lbup .7s var(--io) both}
+@keyframes lbup{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.lb-v{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#000}
+.lb-cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:#F5F5F2;font-size:15px}
+.lb-cap .mono{color:rgba(245,245,242,.66)}
+.lb-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,245,242,.3);background:none;color:#F5F5F2;font-size:22px;line-height:1;cursor:pointer}
 @media (max-width:900px){
 .wrap{padding:0 20px}
 .grid{column-gap:16px}
@@ -139,10 +184,11 @@ input{font:inherit}
 .logos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .how-g{grid-template-columns:minmax(0,1fr)!important}.orbit{max-width:320px}.step{grid-template-columns:32px minmax(0,1fr)}.step .tm{display:none}
 .navlinks,.login{display:none!important}
-.callgrid,.quotes,.stories{grid-template-columns:minmax(0,1fr)!important}
+.callgrid,.quotes,.stories,.films{grid-template-columns:minmax(0,1fr)!important}
+.film-frame{height:auto;min-height:640px}.film-in{padding-top:28px;padding-bottom:28px}
 .vmnote{white-space:normal}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail{transition:none}.nc:not(.first),.om{display:none}.nc .ms{opacity:0}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail{transition:none}.nc:not(.first),.om{display:none}.nc .ms,.film-ntf .ms{opacity:0}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
 </style>
 <script src="/lab/pam/pam.js"></script>
 </head>
@@ -239,9 +285,25 @@ input{font:inherit}
 <p class="mono" style="margin: 0 0 104px">Plus Tekion, Dealer-FX, Dealertrack, DealerSocket, myKaarma, UpdatePromise, TCC, Affinitiv and Auto.Live.</p>
 </section>
 
-<section style="background: #FFFFFF; border-top: 1px solid #E1E2DD; border-bottom: 1px solid #E1E2DD">
-<div class="wrap grid" style="padding-top: 120px; padding-bottom: 120px; row-gap: 40px">
-<h2 class="c-main disp" style="grid-column: 1 / span 10; margin: 0; font-size: clamp(38px, 5.2vw, 72px); line-height: 1.02">Great dealerships are built in person. <span style="color: #868A93">Pam makes sure every customer gets there.</span></h2>
+<section class="film" aria-label="Raceway Nissan">
+<div class="film-frame">
+<video class="film-v" src="/lab/pam/media/film/drive.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
+<div class="film-shade"></div>
+<div class="wrap film-in">
+<p class="mono" style="margin: 0">Raceway Nissan · Riverside, CA · from Pam’s customer film</p>
+<div>
+<h2 class="disp film-h">Great dealerships are built in person. <span>Pam makes sure every customer gets there.</span></h2>
+<div class="film-foot">
+<button type="button" class="film-play" onClick="{{rwFilm}}"><span class="pb"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></span>Watch the Raceway film <span class="mono">3:21</span></button>
+<div class="film-ntf shell" aria-hidden="true">
+<div class="lay ms"><span class="av"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.5 3.4 2.8c-.6.1-1 .7-.9 1.3.7 4.6 4.8 8.7 9.4 9.4.6.1 1.2-.3 1.3-.9l.3-1.8-2.7-1.4-1.2 1.2C7.9 9.9 6.1 8.1 5.4 6.4l1.2-1.2z" fill="none" stroke="#20263A" stroke-width="1.3" stroke-linejoin="round"></path></svg></span><span style="min-width: 0"><span class="ti">Line 4 · incoming call</span><span class="bd red">Every advisor is on a call</span></span><span class="ntm">16:52</span></div>
+<div class="lay an"><span class="av pam"><svg width="20" height="20" viewBox="40 40 320 320" aria-hidden="true"><path fill="#9DFFF0" fill-rule="evenodd" d="M120 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M200 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M120 280a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M40 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0"></path></svg></span><span style="min-width: 0"><span class="ti">Answered by Pam</span><span class="bd">Oil change · booked Sat 9:00</span></span><span class="ntm">16:52</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="wrap grid" style="padding-top: 72px; padding-bottom: 104px; row-gap: 24px">
 <p class="c-half" style="grid-column: 1 / span 5; margin: 0; font-size: 17px; line-height: 1.6; color: #4C5261">Every handshake in the showroom starts with a call, a text or a form that someone answered. When that first touch fails, the in-person moment never happens.</p>
 <p class="c-half" style="grid-column: 7 / span 5; margin: 0; font-size: 17px; line-height: 1.6; color: #4C5261">Pam takes the first touch, every time, in English and Spanish. Your people get their time back for the moments that need a person.</p>
 </div>
@@ -352,6 +414,15 @@ input{font:inherit}
 </dl>
 </div>
 </div>
+<p class="mono" style="margin: 96px 0 0">In their words · films Pam made with its dealers</p>
+<div class="films">
+<sc-for list="{{films}}" as="f" hint-placeholder-count="3">
+<button type="button" class="fcard" onClick="{{f.open}}" aria-label="{{f.aria}}">
+<span class="fpost"><img src="{{f.poster}}" alt="" loading="lazy"><span class="pb"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></span><span class="mono flen">{{f.len}}</span></span>
+<span class="fcap"><span>{{f.n}}</span><span class="mono">{{f.k}}</span></span>
+</button>
+</sc-for>
+</div>
 <div class="stories" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 88px">
 <sc-for list="{{stories}}" as="s" hint-placeholder-count="3">
 <a class="story" href="{{s.href}}" style="display: block; text-decoration: none; padding-top: 20px; border-top: 1px solid #20263A">
@@ -441,13 +512,22 @@ input{font:inherit}
 </nav>
 </footer>
 
+<sc-if value="{{lb.on}}" hint-placeholder-val="{{ false }}">
+<div class="lb" role="dialog" aria-modal="true" aria-label="{{lb.n}} film" onClick="{{lb.close}}">
+<div class="lb-in">
+<video class="lb-v" src="{{lb.src}}" poster="{{lb.poster}}" controls autoplay playsinline></video>
+<div class="lb-cap"><span>{{lb.n}}</span><span class="mono">{{lb.k}} · {{lb.len}}</span></div>
+</div>
+<button type="button" class="lb-x" aria-label="Close film">×</button>
+</div>
+</sc-if>
 </div>
 </template>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7700}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { mode: 0, step: 0, hold: false, cur: 0, playing: false, t: 0, faq: 0, form: { name: '', store: '', email: '' }, sent: false, sending: false, err: '' };
+    this.state = { mode: 0, step: 0, hold: false, cur: 0, playing: false, t: 0, film: -1, faq: 0, form: { name: '', store: '', email: '' }, sent: false, sending: false, err: '' };
     this.flows = [
       { t: 'Inbound call', nodes: ['Phone line', 'Scheduler', 'Text', 'Pam Console'], ic: ['call', 'cal', 'text', 'bars'], steps: [
         ['21:47', 'Rings five times. Pam picks up.', 'Phone line', 0, ['call', '+1 (951) 555-0187', 'Ring 5 · voicemail is next', 1]],
@@ -462,6 +542,11 @@ class Component extends DCLogic {
         ['09:04', 'Books the recall repair.', 'Scheduler', 2, ['cal', 'Scheduler', 'Recall repair · booked Tue 7:30', 0]],
         ['09:05', 'Hands sales-ready customers to your BDC.', 'CRM', 3, ['crm', 'New lead for your BDC', 'Asked about trading in', 0]]] }
     ];
+    this.films = [
+      { n: 'Raceway Nissan', k: 'Riverside, CA', len: '3:21', poster: '/lab/pam/media/film/raceway.jpg', src: 'https://framerusercontent.com/assets/Bu3BwOpIA7pULxPGdpT2VZj4Q.mp4' },
+      { n: 'Scott Clark Toyota', k: 'Service BDC', len: '1:06', poster: '/lab/pam/media/film/scottclark.jpg', src: 'https://framerusercontent.com/assets/QsdYcj2gxpHz4QdVEjA7rSTwP4.mp4' },
+      { n: 'Bill Knight Automotive', k: 'Ford dealer group', len: '0:56', poster: '/lab/pam/media/film/billknight.jpg', src: 'https://framerusercontent.com/assets/iYgaZpoTdUxmZCpud4nhoOun62s.mp4' }
+    ];
     this.calls = [
       { g: 0, title: 'Inspection request', store: 'GM dealer', src: '/lab/pam/media/calls/gm-receptionist-inspection-request.m4a', dur: 106, p: '4854443939855535782267333472389978622552639645361333788639227663' },
       { g: 0, title: 'Wheel bearing repair appointment', store: 'GM dealer', src: '/lab/pam/media/calls/gm-receptionist-wheel-bearing.m4a', dur: 170, p: '4875755337737447273658962576575698757537265377875449463328994584' },
@@ -474,12 +559,31 @@ class Component extends DCLogic {
       { g: 1, title: 'Outbound call', store: 'Dealer-FX store', src: '/lab/pam/media/calls/dfx-outbound-call.m4a', dur: 93, p: '0769767848588809052124754846877424596625047779759674276245367540' }
     ];
   }
-  componentWillUnmount() { if (this.audio) { this.audio.pause(); this.audio.removeAttribute('src'); } clearTimeout(this.st); clearInterval(this.tick); if (this.mq) this.mq.removeEventListener('change', this.onMq); }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onKey); if (this.io) this.io.disconnect(); if (this.audio) { this.audio.pause(); this.audio.removeAttribute('src'); } clearTimeout(this.st); clearInterval(this.tick); if (this.mq) this.mq.removeEventListener('change', this.onMq); }
   componentDidMount() {
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.film >= 0) this.closeFilm(); };
+    document.addEventListener('keydown', this.onKey);
+    this.bg = document.querySelector('.film-v');
+    if (this.bg) {
+      this.bg.muted = true;
+      var still = () => this.mq && this.mq.matches;
+      this.io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { es.forEach((en) => { if (en.isIntersecting && !still() && this.state.film < 0) { var p = this.bg.play(); if (p && p.catch) p.catch(function () {}); } else this.bg.pause(); }); }, { threshold: 0.15 }) : null;
+      if (this.io) this.io.observe(this.bg);
+    }
     this.mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
     this.onMq = () => this.autoplay();
     if (this.mq) this.mq.addEventListener('change', this.onMq);
     this.autoplay();
+  }
+  openFilm(k) {
+    if (this.audio) this.audio.pause();
+    if (this.bg) this.bg.pause();
+    this.lastFocus = document.activeElement;
+    this.setState({ film: k, playing: false }, () => { setTimeout(() => { var x = document.querySelector('.lb-x'); if (x) x.focus(); var v = document.querySelector('.lb-v'); if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }, 30); });
+  }
+  closeFilm() {
+    var v = document.querySelector('.lb-v'); if (v) v.pause();
+    this.setState({ film: -1 }, () => { if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus(); var bg = this.bg; if (bg && !(this.mq && this.mq.matches)) { var r = bg.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { var p = bg.play(); if (p && p.catch) p.catch(function () {}); } } });
   }
   autoplay() {
     clearInterval(this.tick);
@@ -573,7 +677,12 @@ class Component extends DCLogic {
       var bad = x[0] === 'email' && !!s.err;
       return { name: x[0], label: x[1], type: x[2], ac: x[3], value: f[x[0]], bad: bad, bd: bad ? '#FFB4A8' : '#4A5168', set: function (e) { var nf = Object.assign({}, self.state.form); nf[x[0]] = e.target.value; self.setState({ form: nf, err: '' }); } };
     });
+    var fm = s.film >= 0 ? this.films[s.film] : null;
     return {
+      rwFilm: function () { self.openFilm(0); },
+      films: this.films.map(function (f, k) { return { n: f.n, k: f.k, len: f.len, poster: f.poster, aria: 'Play the ' + f.n + ' film, ' + f.len, open: function () { self.openFilm(k); } }; }),
+      lb: { on: !!fm, n: fm ? fm.n : '', k: fm ? fm.k : '', len: fm ? fm.len : '', src: fm ? fm.src : '', poster: fm ? fm.poster : '',
+        close: function (e) { var t = e && e.target; if (!t || t.classList.contains('lb') || (t.closest && t.closest('.lb-x'))) self.closeFilm(); } },
       stats: stats, logos: logos, dial: dial, orbit: orbit,
       hubBg: hubOn ? '#20263A' : '#F5F5F2', hubFg: hubOn ? '#9DFFF0' : '#20263A',
       nt: nt,
