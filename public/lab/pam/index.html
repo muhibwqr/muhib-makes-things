@@ -55,20 +55,6 @@ body{margin:0;background:#F5F5F2}::selection{background:#20263A;color:#F5F5F2}
 
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-.dial{width:100%;height:auto;display:block;overflow:visible}
-.dial .tk{stroke:#20263A;stroke-opacity:.25;stroke-width:1}.dial .tk.mj{stroke-opacity:.75}
-.dial .hr{font:400 14px 'Schibsted Grotesk',sans-serif;fill:#5B606E}
-.dial .open{fill:none;stroke:#E4E5DF;stroke-width:14;stroke-linecap:round}
-.dial .redline{fill:none;stroke:#C2412D;stroke-width:2;stroke-linecap:round}
-.dial .dot{transform-box:fill-box;transform-origin:center}
-.dial .dot.in{fill:#BCBFC6;animation:pop 24s var(--io) infinite both}
-.dial .dot.out{fill:#20263A;animation:popout 24s var(--io) infinite both}
-@keyframes pop{0%{transform:scale(0);opacity:0}2.5%{transform:scale(1);opacity:1}94%{transform:scale(1);opacity:1}100%{transform:scale(.4);opacity:0}}
-@keyframes popout{0%{transform:scale(0);opacity:0;fill:#C2412D}2%{transform:scale(1.3);opacity:1;fill:#C2412D}4.5%{transform:scale(1);fill:#C2412D}6.5%{fill:#20263A}94%{transform:scale(1);opacity:1;fill:#20263A}100%{transform:scale(.4);opacity:0;fill:#20263A}}
-.dial .hand{transform-origin:200px 200px;transform-box:view-box;animation:spin 24s linear infinite}
-@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.dial .core{transform-origin:200px 200px;transform-box:view-box;animation:breathe 4.2s var(--io) infinite}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 /* phone notification, the page's recurring object */
 .shell{background:rgba(255,255,255,.94);border:1px solid #E1E2DD;border-radius:20px;box-shadow:0 18px 40px -24px rgba(32,38,58,.35)}
 .lay{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px 12px 12px;text-align:left}
@@ -78,16 +64,14 @@ body{margin:0;background:#F5F5F2}::selection{background:#20263A;color:#F5F5F2}
 .bd{display:block;font-size:14px;color:#4C5261;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bd.red{color:#C2412D}
 .ntm{align-self:start;padding-top:3px;font:400 14px 'Schibsted Grotesk',sans-serif;color:#5B606E}
-.nstack{position:relative;height:66px;width:min(380px,100%);margin:4px auto 0}
+.nstack{position:relative;height:66px;width:min(400px,100%);margin:0 0 0 auto}
 .nc{position:absolute;inset:0;animation:ncard 24s var(--io) infinite both;animation-delay:var(--d)}
 .nc .lay{position:absolute;inset:0}
 .nc .ms{animation:ms 24s var(--io) infinite both;animation-delay:var(--d)}
 .nc .an{animation:an 24s var(--io) infinite both;animation-delay:var(--d)}
-@keyframes ncard{0%{opacity:0;transform:translateY(14px) scale(.97)}2%{opacity:1;transform:none}11%{opacity:1;transform:none}13%,100%{opacity:0;transform:translateY(-10px) scale(.98)}}
+@keyframes ncard{0%{opacity:0;transform:translateY(14px) scale(.97)}2%{opacity:1;transform:none}31.5%{opacity:1;transform:none}33.3%,100%{opacity:0;transform:translateY(-10px) scale(.98)}}
 @keyframes ms{0%,4.5%{opacity:1}6.5%,100%{opacity:0}}
 @keyframes an{0%,4.5%{opacity:0;transform:translateY(6px)}7%,100%{opacity:1;transform:none}}
-.om{position:absolute;inset:0;display:grid;place-items:center;text-align:center;animation:om 24s var(--io) 7.1s infinite both}
-@keyframes om{0%{opacity:0}2%{opacity:1}43%{opacity:1}45%,100%{opacity:0}}
 .sw0{animation:swA .7s var(--io) both}.sw1{animation:swB .7s var(--io) both}
 @keyframes swA{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes swB{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
@@ -189,9 +173,9 @@ input{font:inherit}
 .navlinks,.login{display:none!important}
 .callgrid,.quotes,.stories,.films{grid-template-columns:minmax(0,1fr)!important}
 .film-frame{height:auto;min-height:680px}.film-in{padding-top:88px;padding-bottom:40px}.film-card{padding:22px 20px 18px}
-.vmnote{white-space:normal}
+.nstack{margin:0}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.nc:not(.first),.om{display:none}.nc .ms{opacity:0}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.nc:not(.first){display:none}.nc .ms{opacity:0}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
 </style>
 <script src="/lab/pam/pam.js"></script>
 </head>
@@ -221,28 +205,18 @@ input{font:inherit}
 <main id="top">
 
 <section class="wrap" style="padding-top: 72px; padding-bottom: 56px">
-<div class="grid" style="align-items: center; row-gap: 40px">
+<div class="grid" style="align-items: end; row-gap: 56px">
+<h1 class="disp" style="grid-column: 1 / -1; margin: 0; font-size: clamp(46px, 7.4vw, 108px); line-height: 0.96; text-wrap: balance">The front desk that never goes to <span class="vm" tabindex="0">voicemail<span class="vmnote" aria-hidden="true">Answered by Pam at 9:47 pm</span></span>.</h1>
 <div class="c-hero-t" style="grid-column: 1 / span 7">
-<h1 class="disp" style="margin: 0; font-size: clamp(46px, 6.8vw, 96px); line-height: 0.96">The front desk that never goes to <span class="vm" tabindex="0">voicemail<span class="vmnote" aria-hidden="true">Answered by Pam at 9:47 pm</span></span>.</h1>
-<p style="margin: 44px 0 0; max-width: 30em; font-size: 18px; line-height: 1.55; color: #4C5261">Pam is the AI workforce dealerships hire to book more service and sell more cars. She answers every call and text, books straight into your scheduler, and works the lists your team never reaches.</p>
+<p style="margin: 0; max-width: 30em; font-size: 18px; line-height: 1.55; color: #4C5261">Pam is the AI workforce dealerships hire to book more service and sell more cars. She answers every call and text, books straight into your scheduler, and works the lists your team never reaches.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px">
 <a class="btn btn-ink" href="#book">Book a demo <span class="ar">→</span></a>
 <button type="button" class="btn btn-line" onClick="{{hearCall}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>Hear a real call</button>
 </div>
 </div>
 <div class="c-hero-v" style="grid-column: 8 / span 5">
-<svg class="dial" viewBox="-40 -30 480 450" role="img" aria-label="A 24-hour clock of one store's calls. The service drive is open from 7 to 6. After close, calls that would go to voicemail are answered by Pam.">
-<path class="open" d="{{dial.open}}"></path>
-<path class="redline" d="{{dial.red}}"></path>
-<sc-for list="{{dial.hrs}}" as="h" hint-placeholder-count="4"><text class="hr" x="{{h.x}}" y="{{h.y}}" text-anchor="middle" dominant-baseline="middle">{{h.t}}</text></sc-for>
-<sc-for list="{{dial.dots}}" as="d" hint-placeholder-count="18"><circle class="{{d.c}}" cx="{{d.x}}" cy="{{d.y}}" r="{{d.r}}" style="animation-delay: {{d.dl}}"></circle></sc-for>
-<g class="hand"><line x1="200" y1="200" x2="200" y2="26" stroke="#20263A" stroke-width="1"></line><circle cx="200" cy="26" r="3.5" fill="#20263A"></circle></g>
-<circle cx="200" cy="200" r="58" fill="#F5F5F2"></circle>
-<path class="core" fill="#20263A" fill-rule="evenodd" d="M176 176a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M200 200a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M176 224a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M152 200a24 24 0 1 0 48 0a24 24 0 1 0 -48 0"></path>
-</svg>
 <div class="nstack" aria-hidden="true">
-<p class="mono om" style="margin: 0">7 am to 6 pm. Your advisors have the phones.</p>
-<sc-for list="{{dial.cards}}" as="n" hint-placeholder-count="3">
+<sc-for list="{{hero.cards}}" as="n" hint-placeholder-count="3">
 <div class="nc shell {{n.first}}" style="--d: {{n.d}}">
 <div class="lay ms"><span class="av"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 14.5c.8-2.8 3-4 5.5-4s4.7 1.2 5.5 4" fill="none" stroke="#5B606E" stroke-width="1.3" stroke-linecap="round"></path></svg></span><span style="min-width: 0"><span class="ti">{{n.num}}</span><span class="bd red">Missed call</span></span><span class="ntm">{{n.tm}}</span></div>
 <div class="lay an"><span class="av pam"><svg width="20" height="20" viewBox="40 40 320 320" aria-hidden="true"><path fill="#9DFFF0" fill-rule="evenodd" d="M120 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M200 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M120 280a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M40 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0"></path></svg></span><span style="min-width: 0"><span class="ti">Answered by Pam</span><span class="bd">{{n.done}}</span></span><span class="ntm">{{n.tm}}</span></div>
@@ -641,15 +615,8 @@ class Component extends DCLogic {
       return { n: x[0], l: x[1], w: widths[i], br: i < 3 ? '1px solid #E1E2DD' : '0', pl: i === 0 ? '0' : '24px', g1: i === 0, g2: i === 1, g3: i === 2, g4: i === 3 };
     });
     var logos = [['CDK Global', 'logos/cdk.png', 34], ['Reynolds & Reynolds', 'logos/reynolds.png', 26], ['Xtime', 'logos/xtime.png', 26], ['VinSolutions', 'logos/vinsolutions.png', 20], ['PBS', 'logos/pbs.png', 22], ['eLead', 'logos/elead.png', 22]].map(function (x) { return { n: x[0], src: '/lab/pam/media/' + x[1], h: x[2] + 'px' }; });
-    function pol(h, r) { var a = h / 24 * 2 * Math.PI - Math.PI / 2; return [+(200 + r * Math.cos(a)).toFixed(1), +(200 + r * Math.sin(a)).toFixed(1)]; }
-    var o1 = pol(7, 132), o2 = pol(18, 132);
-    var times = [7.4, 8.2, 9.0, 9.9, 10.8, 11.7, 12.6, 13.5, 14.4, 15.3, 16.2, 17.1, 18.6, 19.9, 21.78, 23.2, 1.1, 3.4, 5.8];
-    var dots = times.map(function (h, k) { var out = h < 7 || h >= 18, pt = pol(h, 164 + (k % 2 ? 6 : -6)); return { c: 'dot ' + (out ? 'out' : 'in'), x: pt[0], y: pt[1], r: out ? 5.5 : 4, dl: h.toFixed(2) + 's' }; });
-    var dial = { dots: dots,
-      open: 'M' + o1[0] + ' ' + o1[1] + ' A132 132 0 0 1 ' + o2[0] + ' ' + o2[1],
-      red: 'M' + pol(18.35, 132).join(' ') + ' A132 132 0 1 1 ' + pol(6.65, 132).join(' '),
-      hrs: [[0, 'Midnight'], [6, '6 am'], [12, 'Noon'], [18, '6 pm']].map(function (x) { var pt = pol(x[0], x[0] % 12 ? 206 : 200); return { x: pt[0], y: pt[1], t: x[1] }; }),
-      cards: [[21.78, '+1 (951) 555-0187', '9:47 pm', 'Brake noise, booked Wed 8:00 am'], [18.6, '+1 (626) 555-0164', '6:36 pm', 'Recall question, booked Fri 7:00 am'], [3.4, '+1 (909) 555-0112', '3:24 am', 'Engine light, booked Thu 7:30 am']].map(function (c, k) { return { d: c[0] + 's', num: c[1], tm: c[2], done: c[3], first: k === 0 ? 'first' : '' }; }) };
+    var hero = {
+      cards: [[0, '+1 (951) 555-0187', '9:47 pm', 'Brakes booked, Wed 8 am'], [16, '+1 (626) 555-0164', '6:36 pm', 'Recall booked, Fri 7 am'], [8, '+1 (909) 555-0112', '3:24 am', 'Tires booked, Thu 7 am']].map(function (c, k) { return { d: c[0] + 's', num: c[1], tm: c[2], done: c[3], first: k === 0 ? 'first' : '' }; }) };
     var IC = {
       call: 'M3 2h3l1.5 3.5-2 1.2a8 8 0 0 0 3.8 3.8l1.2-2L14 10v3a1 1 0 0 1-1 1A11 11 0 0 1 2 3a1 1 0 0 1 1-1z',
       text: 'M2 3h12v8H6l-3 3v-3H2z',
@@ -685,7 +652,7 @@ class Component extends DCLogic {
       films: this.films.map(function (f, k) { return { n: f.n, k: f.k, len: f.len, poster: f.poster, aria: 'Play the ' + f.n + ' film, ' + f.len, open: function () { self.openFilm(k); } }; }),
       lb: { on: !!fm, n: fm ? fm.n : '', k: fm ? fm.k : '', len: fm ? fm.len : '', src: fm ? fm.src : '', poster: fm ? fm.poster : '',
         close: function (e) { var t = e && e.target; if (!t || t.classList.contains('lb') || (t.closest && t.closest('.lb-x'))) self.closeFilm(); } },
-      stats: stats, logos: logos, dial: dial, slip: slip, live: live,
+      stats: stats, logos: logos, hero: hero, slip: slip, live: live,
       seg: { x: s.mode ? 'translateX(100%)' : 'none', tabs: this.flows.map(function (f, k) { return { t: f.t, on: s.mode === k, c: s.mode === k ? '#F5F5F2' : '#20263A', pick: function () { clearInterval(self.tick); if (self.state.live) self.pause(); self.setState({ mode: k, step: 0, hold: true, live: false }); } }; }) },
       steps: fl.steps.map(function (st, k) { return { t: st, cur: k === s.step ? 'step' : null,
         pick: function () { clearInterval(self.tick); self.setState({ step: k, hold: true }); } }; }),
