@@ -121,9 +121,13 @@ input{font:inherit}
 /* glass */
 .glass{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -36px rgba(32,38,58,.45);border-radius:22px}
 .shell{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
-/* mark */
-.mk{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
-.mk-p{transition:fill .9s var(--io)}.mk-w{font-size:21px;letter-spacing:-.02em;transition:fill .9s var(--io)}
+/* slip */
+.slip{background:#FFFFFF;padding:36px 40px 28px}
+.slip-t{display:flex;justify-content:space-between;gap:16px;color:#5B606E}
+.slip-b{margin:40px 0 44px;font-size:clamp(42px,4.8vw,68px);line-height:1}
+.slip-r{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #E1E2DD}.slip-r>span:first-child{color:#5B606E}
+.slip-f{padding-top:16px;border-top:1px solid #E1E2DD;color:#5B606E}
+.sv{display:inline-block;opacity:0;transform:translateY(5px);transition:opacity .7s var(--io),transform .7s var(--io)}.sv.on{opacity:1;transform:none}
 .lvp{position:relative;z-index:1;display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;width:min(500px,100%);box-sizing:border-box;margin:32px 0 0;padding:10px 18px 10px 10px}
 .lv-b{width:44px;height:44px;border-radius:50%;border:0;background:#20263A;color:#F5F5F2;display:grid;place-items:center;cursor:pointer;transition:transform .5s var(--io)}
 .lv-b:hover{transform:scale(1.06)}.lv-b svg{margin-left:1px}
@@ -172,6 +176,7 @@ input{font:inherit}
 .lb-cap .mono{color:rgba(245,245,242,.66)}
 .lb-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,245,242,.3);background:none;color:#F5F5F2;font-size:22px;line-height:1;cursor:pointer}
 @media (max-width:900px){
+.slip{padding:24px 20px 20px}.slip-r{grid-template-columns:6.5em minmax(0,1fr)}.how-g{gap:40px!important}
 .wrap{padding:0 20px}
 .grid{column-gap:16px}
 .c-hero-t,.c-hero-v,.c-side,.c-main,.c-half{grid-column:1 / -1!important}
@@ -311,7 +316,7 @@ input{font:inherit}
 <span class="pill" aria-hidden="true" style="transform: {{seg.x}}"></span>
 <sc-for list="{{seg.tabs}}" as="tb" hint-placeholder-count="2"><button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="color: {{tb.c}}">{{tb.t}}</button></sc-for>
 </div>
-<div class="how-g" style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 88px; align-items: center">
+<div class="how-g" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 88px; align-items: start">
 <div>
 <ol class="steps" style="list-style: none; margin: 0; padding: 0">
 <sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
@@ -328,11 +333,12 @@ input{font:inherit}
 <span class="mono lv-tm">{{live.tm}}</span>
 </div>
 </div>
-<svg class="mk" viewBox="80 80 440 440" role="img" aria-label="{{mark.label}}">
-<circle class="mk-p" cx="300" cy="190" r="110" style="fill: {{mark.w0.f}}"></circle><circle class="mk-p" cx="410" cy="300" r="110" style="fill: {{mark.w1.f}}"></circle><circle class="mk-p" cx="300" cy="410" r="110" style="fill: {{mark.w2.f}}"></circle><circle class="mk-p" cx="190" cy="300" r="110" style="fill: {{mark.w3.f}}"></circle>
-<g fill="#F5F5F2"><path d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate(0 300 300)"></path><path d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate(90 300 300)"></path><path d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate(180 300 300)"></path><path d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate(270 300 300)"></path></g>
-<g text-anchor="middle"><text class="mk-w" x="300" y="164" style="fill: {{mark.w0.c}}">{{mark.w0.t}}</text><text class="mk-w" x="447" y="307" style="fill: {{mark.w1.c}}">{{mark.w1.t}}</text><text class="mk-w" x="300" y="450" style="fill: {{mark.w2.c}}">{{mark.w2.t}}</text><text class="mk-w" x="153" y="307" style="fill: {{mark.w3.c}}">{{mark.w3.t}}</text></g>
-</svg>
+<div class="slip" role="img" aria-label="{{slip.label}}">
+<div class="slip-t"><span>{{slip.title}}</span><span>Example</span></div>
+<p class="disp slip-b"><span class="{{slip.bigC}}">{{slip.big}}</span></p>
+<sc-for list="{{slip.rows}}" as="r" hint-placeholder-count="3"><div class="slip-r"><span>{{r.k}}</span><span class="{{r.c}}">{{r.v}}</span></div></sc-for>
+<div class="slip-f"><span class="{{slip.footC}}">{{slip.foot}}</span></div>
+</div>
 </div>
 </section>
 
@@ -519,8 +525,8 @@ class Component extends DCLogic {
     super(p);
     this.state = { mode: 0, step: 0, hold: false, cur: 0, playing: false, t: 0, film: -1, live: false, faq: 0, form: { name: '', store: '', email: '' }, sent: false, sending: false, err: '' };
     this.flows = [
-      { t: 'Inbound call', live: 1, words: ['Answer', 'Ask', 'Book', 'Confirm'], steps: ['The phone rings. Pam picks up.', 'She asks what an advisor would ask.', 'She finds an open slot and books it.', 'She texts the customer a confirmation.', 'The recording lands in Pam Console.'] },
-      { t: 'Outbound list', live: 6, words: ['Find', 'Call', 'Book', 'Hand off'], steps: ['She pulls the recall list from your DMS.', 'She calls each owner, in English or Spanish.', 'She books the recall repair.', 'She hands sales leads to your BDC.'] }
+      { t: 'Inbound call', live: 1, slip: { title: 'Service appointment', big: ['Wed 8:00 am', 2], rows: [['Customer', '(951) 555-0187', 0], ['Concern', 'Grinding when braking', 1], ['Confirmation', 'Text sent', 3]], foot: ['Booked by Pam at 9:49 pm', 4] }, steps: ['The phone rings. Pam picks up.', 'She asks what an advisor would ask.', 'She finds an open slot and books it.', 'She texts the customer a confirmation.', 'The recording lands in Pam Console.'] },
+      { t: 'Outbound list', live: 6, slip: { title: 'Recall appointment', big: ['Tue 7:30 am', 2], rows: [['Recall', 'Open, from your DMS', 0], ['Customer', '(909) 555-0112', 1], ['Follow-up', 'Sales lead sent to your BDC', 3]], foot: ['Booked by Pam at 9:04 am', 2] }, steps: ['She pulls the recall list from your DMS.', 'She calls each owner, in English or Spanish.', 'She books the recall repair.', 'She hands sales leads to your BDC.'] }
     ];
     this.films = [
       { n: 'Raceway Nissan', k: 'Riverside, CA', len: '3:21', poster: '/lab/pam/media/film/raceway.jpg', src: 'https://framerusercontent.com/assets/Bu3BwOpIA7pULxPGdpT2VZj4Q.mp4' },
@@ -652,8 +658,10 @@ class Component extends DCLogic {
       crm: 'M2 3h12v10H2zM5 6.5a1.5 1.5 0 1 0 0 .01M8.5 6.5h4M8.5 9h3M4 10.5h3',
       bars: 'M2.5 14V9M6.5 14V5M10.5 14V7M14.5 14V2'
     };
-    var fl = this.flows[s.mode], mark = { label: 'The Pam mark. Its four circles read ' + fl.words.join(', ') + '.' };
-    fl.words.forEach(function (w, k) { var lit = k <= s.step; mark['w' + k] = { t: w, f: lit ? '#20263A' : '#E3E4DF', c: lit ? '#F5F5F2' : '#5B606E' }; });
+    var fl = this.flows[s.mode], sl = fl.slip, on = function (k) { return k <= s.step ? 'sv on' : 'sv'; };
+    var slip = { title: sl.title, big: sl.big[0], bigC: on(sl.big[1]), foot: sl.foot[0], footC: on(sl.foot[1]),
+      label: 'Example ' + sl.title.toLowerCase() + ', ' + sl.big[0] + '. ' + sl.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('. ') + '. ' + sl.foot[0] + '.',
+      rows: sl.rows.map(function (r) { return { k: r[0], v: r[1], c: on(r[2]) }; }) };
     var lc = calls[LIVE], lt = s.cur === LIVE ? s.t : 0, lf = Math.min(1, lt / lc.dur), lPlaying = liveOn && s.playing;
     var live = { on: lPlaying, off: !lPlaying, 
       title: lc.title + ', ' + lc.store, aria: (lPlaying ? 'Pause ' : 'Play ') + 'the real ' + lc.title.toLowerCase() + ' call',
@@ -677,7 +685,7 @@ class Component extends DCLogic {
       films: this.films.map(function (f, k) { return { n: f.n, k: f.k, len: f.len, poster: f.poster, aria: 'Play the ' + f.n + ' film, ' + f.len, open: function () { self.openFilm(k); } }; }),
       lb: { on: !!fm, n: fm ? fm.n : '', k: fm ? fm.k : '', len: fm ? fm.len : '', src: fm ? fm.src : '', poster: fm ? fm.poster : '',
         close: function (e) { var t = e && e.target; if (!t || t.classList.contains('lb') || (t.closest && t.closest('.lb-x'))) self.closeFilm(); } },
-      stats: stats, logos: logos, dial: dial, mark: mark, live: live,
+      stats: stats, logos: logos, dial: dial, slip: slip, live: live,
       seg: { x: s.mode ? 'translateX(100%)' : 'none', tabs: this.flows.map(function (f, k) { return { t: f.t, on: s.mode === k, c: s.mode === k ? '#F5F5F2' : '#20263A', pick: function () { clearInterval(self.tick); if (self.state.live) self.pause(); self.setState({ mode: k, step: 0, hold: true, live: false }); } }; }) },
       steps: fl.steps.map(function (st, k) { return { t: st, cur: k === s.step ? 'step' : null,
         pick: function () { clearInterval(self.tick); self.setState({ step: k, hold: true }); } }; }),
