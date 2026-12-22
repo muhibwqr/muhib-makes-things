@@ -10,18 +10,18 @@
 <meta property="og:description" content="Unofficial redesign concept. Real calls, real numbers, quieter design.">
 <link rel="icon" href="/lab/pam/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F5F5F2}::selection{background:#20263A;color:#F5F5F2}
-.q-root{--io:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.23,1,.32,1);font-family:'Instrument Sans',system-ui,sans-serif;color:#20263A;background:#F5F5F2;font-size:16px;-webkit-font-smoothing:antialiased}
+.q-root{--io:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.23,1,.32,1);font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#20263A;background:#F5F5F2;font-size:16px;-webkit-font-smoothing:antialiased}
 .q-root a{color:inherit}
-.mono{font-family:'Fragment Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0;color:#626773}
+.mono{font-size:14px;line-height:1.4;letter-spacing:-.005em;color:#5B606E}
 .wrap{max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 .rule{border-top:1px solid #E1E2DD}
-.disp{font-weight:500;letter-spacing:-0.035em;font-stretch:94%}
+.disp{font-weight:400;letter-spacing:-0.04em}
 :focus-visible{outline:2px solid #20263A;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;font:500 15px 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;border:1px solid #20263A;transition:background-color .3s var(--io),color .3s var(--io),transform .3s var(--io)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;font:400 15px 'Schibsted Grotesk',sans-serif;text-decoration:none;cursor:pointer;border:1px solid #20263A;transition:background-color .3s var(--io),color .3s var(--io),transform .3s var(--io)}
 .btn:active{transform:scale(.97)}
 .btn-ink{background:#20263A;color:#F5F5F2!important}.btn-ink:hover{background:#0E121D}
 .btn-line{background:transparent;color:#20263A}.btn-line:hover{background:#20263A;color:#F5F5F2!important}
@@ -50,14 +50,14 @@ body{margin:0;background:#F5F5F2}::selection{background:#20263A;color:#F5F5F2}
 .vm{position:relative;display:inline-block;outline:none;cursor:default}
 .vm::after{content:"";position:absolute;left:-1%;right:-1%;top:55%;height:max(3px,.055em);background:#20263A;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--io)}
 .vm:hover::after,.vm:focus::after{transform:scaleX(1)}
-.vmnote{position:absolute;left:0;top:100%;margin-top:8px;white-space:nowrap;font:400 13px 'Fragment Mono',monospace;letter-spacing:0;color:#626773;opacity:0;transform:translateY(-6px);transition:opacity .6s var(--io) .35s,transform .6s var(--io) .35s}
+.vmnote{position:absolute;left:0;top:100%;margin-top:8px;white-space:nowrap;font:400 14px 'Schibsted Grotesk',sans-serif;letter-spacing:0;color:#5B606E;opacity:0;transform:translateY(-6px);transition:opacity .6s var(--io) .35s,transform .6s var(--io) .35s}
 .vm:hover .vmnote,.vm:focus .vmnote{opacity:1;transform:none}
 
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 .dial{width:100%;height:auto;display:block;overflow:visible}
 .dial .tk{stroke:#20263A;stroke-opacity:.25;stroke-width:1}.dial .tk.mj{stroke-opacity:.75}
-.dial .hr{font:400 12px 'Fragment Mono',monospace;fill:#626773}
+.dial .hr{font:400 14px 'Schibsted Grotesk',sans-serif;fill:#5B606E}
 .dial .open{fill:none;stroke:#E4E5DF;stroke-width:14;stroke-linecap:round}
 .dial .redline{fill:none;stroke:#C2412D;stroke-width:2;stroke-linecap:round}
 .dial .dot{transform-box:fill-box;transform-origin:center}
@@ -74,11 +74,11 @@ body{margin:0;background:#F5F5F2}::selection{background:#20263A;color:#F5F5F2}
 .lay{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px 12px 12px;text-align:left}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#E4E5DF}
 .av.pam{background:#20263A}
-.ti{display:block;font-weight:600;font-size:15px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti{display:block;font-size:15px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bd{display:block;font-size:14px;color:#4C5261;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bd.red{color:#C2412D}
-.ntm{align-self:start;padding-top:3px;font:400 12px 'Fragment Mono',monospace;color:#626773}
-.nstack{position:relative;height:66px;width:min(380px,100%);margin:-28px auto 0}
+.ntm{align-self:start;padding-top:3px;font:400 14px 'Schibsted Grotesk',sans-serif;color:#5B606E}
+.nstack{position:relative;height:66px;width:min(380px,100%);margin:4px auto 0}
 .nc{position:absolute;inset:0;animation:ncard 24s var(--io) infinite both;animation-delay:var(--d)}
 .nc .lay{position:absolute;inset:0}
 .nc .ms{animation:ms 24s var(--io) infinite both;animation-delay:var(--d)}
@@ -97,20 +97,10 @@ body{margin:0;background:#F5F5F2}::selection{background:#20263A;color:#F5F5F2}
 .cred img{width:auto;filter:grayscale(1);mix-blend-mode:multiply;opacity:.8}
 
 .seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid #D5D7D1;border-radius:999px;background:#FFFFFF}
-.seg button{position:relative;z-index:1;border:0;background:transparent;padding:10px 18px;font:500 14px 'Instrument Sans',sans-serif;cursor:pointer;border-radius:999px;transition:color .6s var(--io)}
+.seg button{position:relative;z-index:1;border:0;background:transparent;padding:10px 18px;font:400 14px 'Schibsted Grotesk',sans-serif;cursor:pointer;border-radius:999px;transition:color .6s var(--io)}
 .seg .pill{position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:#20263A;transition:transform .7s var(--io)}
-.steps{position:relative}
-.steps::before{content:"";position:absolute;left:15px;top:22px;bottom:22px;width:1px;background:#E1E2DD}
-.rail{position:absolute;left:15px;top:22px;width:1px;background:#20263A;transition:height .9s var(--io)}
-.step{display:grid;grid-template-columns:32px 56px minmax(0,1fr);gap:12px;align-items:baseline;width:100%;padding:14px 0;border:0;background:transparent;text-align:left;font:inherit;cursor:pointer;transition:color .6s var(--io)}
-.step .pt{position:relative;z-index:1;align-self:center;width:9px;height:9px;margin-left:11px;border-radius:50%;border:1px solid #20263A;background:#F5F5F2;transition:background-color .6s var(--io),transform .6s var(--io)}
-.step .tx{font-size:18px;line-height:1.4;letter-spacing:-0.01em}
-.orbit{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;overflow:visible}
-.orbit .nd{transition:fill .7s var(--io),stroke .7s var(--io)}
-.orbit .nl{font:400 12px 'Fragment Mono',monospace;transition:fill .7s var(--io)}
-.orbit .sp{stroke:#20263A;stroke-width:1;stroke-dasharray:96;transition:stroke-dashoffset .9s var(--io)}
-.orbit .cr{transition:stroke-opacity .7s var(--io),transform .9s var(--io);transform-origin:200px 200px;transform-box:view-box}
-.orbit .hub{transform-origin:200px 200px;transform-box:view-box;animation:breathe 4.2s var(--io) infinite}
+.step{display:block;width:100%;padding:13px 0;border:0;background:none;text-align:left;font:inherit;font-size:clamp(20px,1.9vw,26px);line-height:1.25;letter-spacing:-.02em;color:#5B606E;cursor:pointer;transition:color .6s var(--io)}
+.step[aria-current="step"],.step:hover{color:#20263A}
 
 .callrow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:14px 0;border:0;border-bottom:1px solid #E1E2DD;background:transparent;text-align:left;cursor:pointer;font:inherit;color:#20263A;transition:padding .5s var(--io)}
 .callrow:hover{padding-left:6px}
@@ -131,46 +121,25 @@ input{font:inherit}
 /* glass */
 .glass{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -36px rgba(32,38,58,.45);border-radius:22px}
 .shell{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
-/* blueprint */
-.bpwrap{position:relative;width:100%;max-width:620px;margin:0 auto}
-.bp{display:block;width:100%;height:auto;overflow:visible}
-.bp .cons{stroke:#20263A;stroke-opacity:.2;stroke-width:1}
-.bp .tk{stroke-opacity:.9}
-.bp .cons2{stroke:#20263A;stroke-opacity:.45;stroke-width:1;fill:none}
-.bp .pet{stroke-width:1;transition:fill-opacity .9s var(--io),stroke-opacity .9s var(--io)}
-.bp .lens{transition:fill-opacity .9s var(--io)}
-.bp .pulse{stroke-width:1;animation:bpulse 2.6s var(--io) infinite}
-@keyframes bpulse{0%{transform:scale(1);stroke-opacity:.5}100%{transform:scale(1.35);stroke-opacity:0}}
-.bp .hubd,.bp .hub{transition:r .8s var(--io),fill-opacity .8s var(--io)}
-.bp .bpl{font:400 17px 'Fragment Mono',monospace;transition:fill .7s var(--io)}
-.bp .ix{fill:#9A9EA6}
-.bp .bpr{font:italic 400 17px 'Instrument Sans',sans-serif;fill:#626773}
-.lvp{position:relative;z-index:1;display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;width:min(500px,100%);box-sizing:border-box;margin:-12px auto 0;padding:10px 18px 10px 10px}
+/* mark */
+.mk{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+.mk-p{transition:fill .9s var(--io)}.mk-w{font-size:21px;letter-spacing:-.02em;transition:fill .9s var(--io)}
+.lvp{position:relative;z-index:1;display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;width:min(500px,100%);box-sizing:border-box;margin:32px 0 0;padding:10px 18px 10px 10px}
 .lv-b{width:44px;height:44px;border-radius:50%;border:0;background:#20263A;color:#F5F5F2;display:grid;place-items:center;cursor:pointer;transition:transform .5s var(--io)}
 .lv-b:hover{transform:scale(1.06)}.lv-b svg{margin-left:1px}
 .lv-m{min-width:0;display:grid;gap:2px}
-.lv-k{display:flex;align-items:center;gap:6px}
-.lv-dot{width:6px;height:6px;border-radius:50%;background:#B9BCC4;display:inline-block}
-.lv-dot.on{background:#C2412D;animation:lvd 1.4s var(--io) infinite}
-@keyframes lvd{50%{opacity:.35}}
-.lv-t{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-t{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv-w{display:flex;align-items:center;gap:2px;height:28px;width:82px}
 .lv-w i{display:block;width:2px;border-radius:1px;transition:background .3s linear}
-.lv-tm{color:#20263A;font-variant-numeric:tabular-nums}
+.lv-tm{color:#20263A}
 /* film */
 .film-frame{position:relative;height:min(94vh,880px);min-height:600px;overflow:hidden;background:#141826;color:#20263A}
 .film-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
 .film-c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
-.crop{position:absolute;width:22px;height:22px;border:0 solid rgba(245,240,228,.9);z-index:1}
-.crop.tl{top:84px;left:24px;border-top-width:1px;border-left-width:1px}.crop.tr{top:84px;right:24px;border-top-width:1px;border-right-width:1px}
-.crop.bl{bottom:24px;left:24px;border-bottom-width:1px;border-left-width:1px}.crop.br{bottom:24px;right:24px;border-bottom-width:1px;border-right-width:1px}
-.film-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:96px;padding-bottom:56px;box-sizing:border-box}
-.film-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.film-top .mono{color:#F5F0E4;background:rgba(20,24,38,.72);padding:4px 8px;border-radius:4px}
-.tc{width:132px;height:16px;background:rgba(20,24,38,.72);border-radius:4px;padding:4px 8px}
-.film-card{max-width:680px;padding:32px 32px 24px;background:rgba(245,240,228,.58)}
+.film-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;padding-bottom:56px;box-sizing:border-box}
+.film-card{max-width:680px;padding:32px 32px 24px;background:rgba(245,240,228,.78)}
 .film-h{margin:0;font-size:clamp(32px,4vw,58px);line-height:1;color:#20263A}
-.film-h span{color:#626773}
+.film-h span{color:#4C5261}
 .film-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
 .film-foot>.mono{color:#4C5261}
 .pb{width:40px;height:40px;flex:none;border-radius:50%;background:#F5F5F2;color:#20263A;display:grid;place-items:center;transition:transform .6s var(--io)}
@@ -190,8 +159,6 @@ input{font:inherit}
 .fpost img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block;transition:transform 1.4s var(--io)}
 .fpost::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(20,24,38,.6))}
 .fcard:hover img{transform:scale(1.045)}
-.fdith{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:opacity .8s var(--io)}
-.fcard:hover .fdith,.fcard:focus-visible .fdith{opacity:0}
 .fpost .pb{position:absolute;left:16px;bottom:16px;z-index:1}
 .flen{position:absolute;right:16px;bottom:28px;z-index:1;color:#F5F5F2!important}
 .fcap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-size:16px}
@@ -213,13 +180,13 @@ input{font:inherit}
 .stats>div:nth-child(2){border-right:0!important}
 .stats>div:nth-child(-n+2){border-bottom:1px solid #E1E2DD}
 .logos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.how-g{grid-template-columns:minmax(0,1fr)!important}.bp .bpl,.bp .bpr{font-size:24px}.bp .ix{display:none}.lvp{margin-top:-20px;grid-template-columns:44px minmax(0,1fr) auto}.lv-w{display:none}.step{grid-template-columns:32px minmax(0,1fr)}.step .tm{display:none}
+.how-g{grid-template-columns:minmax(0,1fr)!important}.lvp{grid-template-columns:44px minmax(0,1fr) auto}.lv-w{display:none}
 .navlinks,.login{display:none!important}
 .callgrid,.quotes,.stories,.films{grid-template-columns:minmax(0,1fr)!important}
-.film-frame{height:auto;min-height:680px}.film-in{padding-top:88px;padding-bottom:40px}.film-card{padding:22px 20px 18px}.tc{display:none}
+.film-frame{height:auto;min-height:680px}.film-in{padding-top:88px;padding-bottom:40px}.film-card{padding:22px 20px 18px}
 .vmnote{white-space:normal}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail{transition:none}.nc:not(.first),.om{display:none}.nc .ms{opacity:0}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.nc:not(.first),.om{display:none}.nc .ms{opacity:0}.mg-cell{opacity:.6}.mg-arc{stroke-dashoffset:3.6}}
 </style>
 <script src="/lab/pam/pam.js"></script>
 </head>
@@ -228,13 +195,13 @@ input{font:inherit}
 <template id="dc">
 
 <div class="q-root">
-<div style="background: #20263A; color: #F5F5F2; font: 400 12px 'Fragment Mono', monospace; text-align: center; padding: 9px 16px">Unofficial redesign concept by <a href="https://muhibwaqar.com" style="color: #9DFFF0">Muhib Waqar</a>. Not affiliated with Pam. Real product at <a href="https://www.pam.ai" style="color: #9DFFF0">pam.ai</a></div>
+<div style="background: #20263A; color: #F5F5F2; font: 400 12px 'Schibsted Grotesk',sans-serif; text-align: center; padding: 9px 16px">Unofficial redesign concept by <a href="https://muhibwaqar.com" style="color: #9DFFF0">Muhib Waqar</a>. Not affiliated with Pam. Real product at <a href="https://www.pam.ai" style="color: #9DFFF0">pam.ai</a></div>
 
 <header style="position: sticky; top: 0; z-index: 10; background: rgba(245,245,242,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #E1E2DD">
 <div class="wrap" style="height: 68px; display: flex; align-items: center; gap: 32px">
 <a class="logo" href="#top" aria-label="Pam home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
 <svg width="24" height="24" viewBox="40 40 320 320" aria-hidden="true"><path fill="#20263A" fill-rule="evenodd" d="M120 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M200 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M120 280a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M40 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0"></path></svg>
-<span style="font-size: 22px; font-weight: 600; letter-spacing: -0.04em">Pam</span></a>
+<span style="font-size: 22px; font-weight: 500; letter-spacing: -0.04em">Pam</span></a>
 <nav class="navlinks" aria-label="Main" style="display: flex; gap: 28px; font-size: 14px">
 <a class="ul" href="#how">How it works</a><a class="ul" href="#calls">Real calls</a><a class="ul" href="#dealers">Dealers</a><a class="ul" href="#faq">FAQ</a>
 </nav>
@@ -251,7 +218,7 @@ input{font:inherit}
 <section class="wrap" style="padding-top: 72px; padding-bottom: 56px">
 <div class="grid" style="align-items: center; row-gap: 40px">
 <div class="c-hero-t" style="grid-column: 1 / span 7">
-<h1 class="disp" style="margin: 0; font-size: clamp(46px, 6.8vw, 96px); line-height: 0.96">The front desk that never goes to <span class="vm" tabindex="0">voicemail<span class="vmnote" aria-hidden="true">answered by Pam · 21:47 · booked for Wed</span></span>.</h1>
+<h1 class="disp" style="margin: 0; font-size: clamp(46px, 6.8vw, 96px); line-height: 0.96">The front desk that never goes to <span class="vm" tabindex="0">voicemail<span class="vmnote" aria-hidden="true">Answered by Pam at 9:47 pm</span></span>.</h1>
 <p style="margin: 44px 0 0; max-width: 30em; font-size: 18px; line-height: 1.55; color: #4C5261">Pam is the AI workforce dealerships hire to book more service and sell more cars. She answers every call and text, books straight into your scheduler, and works the lists your team never reaches.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px">
 <a class="btn btn-ink" href="#book">Book a demo <span class="ar">→</span></a>
@@ -262,18 +229,17 @@ input{font:inherit}
 <svg class="dial" viewBox="-40 -30 480 450" role="img" aria-label="A 24-hour clock of one store's calls. The service drive is open from 7 to 6. After close, calls that would go to voicemail are answered by Pam.">
 <path class="open" d="{{dial.open}}"></path>
 <path class="redline" d="{{dial.red}}"></path>
-<sc-for list="{{dial.ticks}}" as="t" hint-placeholder-count="24"><line class="{{t.c}}" x1="{{t.x1}}" y1="{{t.y1}}" x2="{{t.x2}}" y2="{{t.y2}}"></line></sc-for>
 <sc-for list="{{dial.hrs}}" as="h" hint-placeholder-count="4"><text class="hr" x="{{h.x}}" y="{{h.y}}" text-anchor="middle" dominant-baseline="middle">{{h.t}}</text></sc-for>
 <sc-for list="{{dial.dots}}" as="d" hint-placeholder-count="18"><circle class="{{d.c}}" cx="{{d.x}}" cy="{{d.y}}" r="{{d.r}}" style="animation-delay: {{d.dl}}"></circle></sc-for>
 <g class="hand"><line x1="200" y1="200" x2="200" y2="26" stroke="#20263A" stroke-width="1"></line><circle cx="200" cy="26" r="3.5" fill="#20263A"></circle></g>
-<circle cx="200" cy="200" r="58" fill="#F5F5F2" stroke="#20263A" stroke-opacity=".18"></circle>
+<circle cx="200" cy="200" r="58" fill="#F5F5F2"></circle>
 <path class="core" fill="#20263A" fill-rule="evenodd" d="M176 176a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M200 200a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M176 224a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M152 200a24 24 0 1 0 48 0a24 24 0 1 0 -48 0"></path>
 </svg>
 <div class="nstack" aria-hidden="true">
-<p class="mono om" style="margin: 0">07:00–18:00 · your advisors have the phones</p>
+<p class="mono om" style="margin: 0">7 am to 6 pm. Your advisors have the phones.</p>
 <sc-for list="{{dial.cards}}" as="n" hint-placeholder-count="3">
 <div class="nc shell {{n.first}}" style="--d: {{n.d}}">
-<div class="lay ms"><span class="av"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 14.5c.8-2.8 3-4 5.5-4s4.7 1.2 5.5 4" fill="none" stroke="#626773" stroke-width="1.3" stroke-linecap="round"></path></svg></span><span style="min-width: 0"><span class="ti">{{n.num}}</span><span class="bd red">Missed call</span></span><span class="ntm">{{n.tm}}</span></div>
+<div class="lay ms"><span class="av"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 14.5c.8-2.8 3-4 5.5-4s4.7 1.2 5.5 4" fill="none" stroke="#5B606E" stroke-width="1.3" stroke-linecap="round"></path></svg></span><span style="min-width: 0"><span class="ti">{{n.num}}</span><span class="bd red">Missed call</span></span><span class="ntm">{{n.tm}}</span></div>
 <div class="lay an"><span class="av pam"><svg width="20" height="20" viewBox="40 40 320 320" aria-hidden="true"><path fill="#9DFFF0" fill-rule="evenodd" d="M120 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M200 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M120 280a80 80 0 1 0 160 0a80 80 0 1 0 -160 0M40 200a80 80 0 1 0 160 0a80 80 0 1 0 -160 0"></path></svg></span><span style="min-width: 0"><span class="ti">Answered by Pam</span><span class="bd">{{n.done}}</span></span><span class="ntm">{{n.tm}}</span></div>
 </div>
 </sc-for>
@@ -287,7 +253,7 @@ input{font:inherit}
 <sc-for list="{{stats}}" as="st" hint-placeholder-count="4">
 <div style="padding: 28px 24px 28px 0; border-right: {{st.br}}; padding-left: {{st.pl}}">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
-<div class="disp" style="font-size: clamp(36px, 4.2vw, 58px); line-height: 1; font-variant-numeric: tabular-nums">{{st.n}}</div>
+<div class="disp" style="font-size: clamp(36px, 4.2vw, 58px); line-height: 1">{{st.n}}</div>
 <sc-if value="{{st.g1}}" hint-placeholder-val="{{ true }}"><svg class="mg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="mg-cell" x="2" y="2" width="6" height="6" style="animation-delay: 0s"></rect><rect class="mg-cell" x="11" y="2" width="6" height="6" style="animation-delay: .15s"></rect><rect class="mg-cell" x="20" y="2" width="6" height="6" style="animation-delay: .3s"></rect><rect class="mg-cell" x="2" y="11" width="6" height="6" style="animation-delay: .45s"></rect><rect class="mg-cell" x="11" y="11" width="6" height="6" style="animation-delay: .6s"></rect><rect class="mg-cell" x="20" y="11" width="6" height="6" style="animation-delay: .75s"></rect><rect class="mg-cell" x="2" y="20" width="6" height="6" style="animation-delay: .9s"></rect><rect class="mg-cell" x="11" y="20" width="6" height="6" style="animation-delay: 1.05s"></rect><rect class="mg-cell" x="20" y="20" width="6" height="6" style="animation-delay: 1.2s"></rect></svg></sc-if>
 <sc-if value="{{st.g2}}" hint-placeholder-val="{{ false }}"><svg class="mg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="2.5" fill="#20263A"></circle><circle class="mg-ring" cx="14" cy="14" r="13"></circle><circle class="mg-ring" cx="14" cy="14" r="13" style="animation-delay: .93s"></circle><circle class="mg-ring" cx="14" cy="14" r="13" style="animation-delay: 1.86s"></circle></svg></sc-if>
 <sc-if value="{{st.g3}}" hint-placeholder-val="{{ false }}"><svg class="mg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="mg-bar" x="2" y="4" width="4" height="22" style="animation-delay: 0s"></rect><rect class="mg-bar" x="9" y="4" width="4" height="22" style="animation-delay: .4s"></rect><rect class="mg-bar" x="16" y="4" width="4" height="22" style="animation-delay: .8s"></rect><rect class="mg-bar" x="23" y="4" width="4" height="22" style="animation-delay: 1.2s"></rect><line x1="0" y1="26.5" x2="28" y2="26.5" stroke="#20263A" stroke-width="1"></line></svg></sc-if>
@@ -320,14 +286,12 @@ input{font:inherit}
 <div class="film-frame">
 <video class="film-v" src="/lab/pam/media/film/drive.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
 <canvas class="film-c" aria-hidden="true"></canvas>
-<span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span><span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
 <div class="wrap film-in">
-<div class="film-top"><p class="mono" style="margin: 0">SC 01 · Raceway Nissan, Riverside, CA</p><canvas class="tc" width="132" height="16" aria-hidden="true"></canvas></div>
 <div class="film-card glass">
 <h2 class="disp film-h">Great dealerships are built in person. <span>Pam makes sure every customer gets there.</span></h2>
 <div class="film-foot">
 <button type="button" class="film-play" onClick="{{rwFilm}}"><span class="pb"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></span>Watch the Raceway film <span class="mono">3:21</span></button>
-<span class="mono">Footage from Pam’s customer film</span>
+<span class="mono">Raceway Nissan, from Pam’s customer film</span>
 </div>
 </div>
 </div>
@@ -347,44 +311,28 @@ input{font:inherit}
 <span class="pill" aria-hidden="true" style="transform: {{seg.x}}"></span>
 <sc-for list="{{seg.tabs}}" as="tb" hint-placeholder-count="2"><button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="color: {{tb.c}}">{{tb.t}}</button></sc-for>
 </div>
-<div class="how-g" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center">
-<div class="steps"><span class="rail" aria-hidden="true" style="height: {{rail}}"></span>
-<ol aria-live="polite" style="list-style: none; margin: 0; padding: 0">
+<div class="how-g" style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 88px; align-items: center">
+<div>
+<ol class="steps" style="list-style: none; margin: 0; padding: 0">
 <sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
-<li><button type="button" class="step" onClick="{{st.pick}}" aria-current="{{st.cur}}" style="color: {{st.c}}"><span class="pt" aria-hidden="true" style="background: {{st.bg}}; transform: {{st.sc}}"></span><span class="mono tm" style="color: {{st.c}}">{{st.time}}</span><span><span class="tx" style="display: block; font-weight: {{st.fw}}">{{st.t}}</span></span></button></li>
+<li><button type="button" class="step" onClick="{{st.pick}}" aria-current="{{st.cur}}">{{st.t}}</button></li>
 </sc-for>
-</ol></div>
-<div class="bpwrap">
-<svg class="bp" viewBox="-130 10 860 600" role="img" aria-label="{{bpLabel}}">
-<g class="cons">
-<rect x="80" y="80" width="440" height="440" fill="none" stroke-dasharray="4 5"></rect>
-<line x1="80" y1="80" x2="520" y2="520"></line><line x1="520" y1="80" x2="80" y2="520"></line>
-<line x1="300" y1="52" x2="300" y2="548"></line><line x1="52" y1="300" x2="548" y2="300"></line>
-<circle cx="300" cy="300" r="220" fill="none" stroke-dasharray="2 6"></circle>
-<circle cx="300" cy="300" r="110" fill="none" stroke-dasharray="2 6"></circle>
-<g class="tk"><line x1="102" y1="80" x2="102" y2="86"></line><line x1="80" y1="102" x2="86" y2="102"></line><line x1="124" y1="80" x2="124" y2="86"></line><line x1="80" y1="124" x2="86" y2="124"></line><line x1="146" y1="80" x2="146" y2="86"></line><line x1="80" y1="146" x2="86" y2="146"></line><line x1="168" y1="80" x2="168" y2="92"></line><line x1="80" y1="168" x2="92" y2="168"></line><line x1="190" y1="80" x2="190" y2="86"></line><line x1="80" y1="190" x2="86" y2="190"></line><line x1="212" y1="80" x2="212" y2="86"></line><line x1="80" y1="212" x2="86" y2="212"></line><line x1="234" y1="80" x2="234" y2="86"></line><line x1="80" y1="234" x2="86" y2="234"></line><line x1="256" y1="80" x2="256" y2="92"></line><line x1="80" y1="256" x2="92" y2="256"></line><line x1="278" y1="80" x2="278" y2="86"></line><line x1="80" y1="278" x2="86" y2="278"></line><line x1="300" y1="80" x2="300" y2="86"></line><line x1="80" y1="300" x2="86" y2="300"></line><line x1="322" y1="80" x2="322" y2="86"></line><line x1="80" y1="322" x2="86" y2="322"></line><line x1="344" y1="80" x2="344" y2="92"></line><line x1="80" y1="344" x2="92" y2="344"></line><line x1="366" y1="80" x2="366" y2="86"></line><line x1="80" y1="366" x2="86" y2="366"></line><line x1="388" y1="80" x2="388" y2="86"></line><line x1="80" y1="388" x2="86" y2="388"></line><line x1="410" y1="80" x2="410" y2="86"></line><line x1="80" y1="410" x2="86" y2="410"></line><line x1="432" y1="80" x2="432" y2="92"></line><line x1="80" y1="432" x2="92" y2="432"></line><line x1="454" y1="80" x2="454" y2="86"></line><line x1="80" y1="454" x2="86" y2="454"></line><line x1="476" y1="80" x2="476" y2="86"></line><line x1="80" y1="476" x2="86" y2="476"></line><line x1="498" y1="80" x2="498" y2="86"></line><line x1="80" y1="498" x2="86" y2="498"></line></g>
-</g>
-<sc-for list="{{bp.petals}}" as="p" hint-placeholder-count="4"><circle class="pet" cx="{{p.cx}}" cy="{{p.cy}}" r="110" fill="#20263A" fill-opacity="{{p.fo}}" stroke="#20263A" stroke-opacity="{{p.so}}"></circle></sc-for>
-<sc-for list="{{bp.lenses}}" as="l" hint-placeholder-count="4"><path class="lens" d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate({{l.r}} 300 300)" fill="#F5F5F2" fill-opacity="{{l.o}}"></path></sc-for>
-<sc-for list="{{bp.act}}" as="a" hint-placeholder-count="1"><circle class="pulse" cx="{{a.cx}}" cy="{{a.cy}}" r="110" fill="none" stroke="#20263A" style="transform-origin: {{a.cx}}px {{a.cy}}px"></circle></sc-for>
-<g class="cons2"><path d="M294 190h12M300 184v12"></path><path d="M404 300h12M410 294v12"></path><path d="M294 410h12M300 404v12"></path><path d="M184 300h12M190 294v12"></path><circle cx="190" cy="190" r="3.5" fill="#F5F5F2"></circle><circle cx="410" cy="190" r="3.5" fill="#F5F5F2"></circle><circle cx="410" cy="410" r="3.5" fill="#F5F5F2"></circle><circle cx="190" cy="410" r="3.5" fill="#F5F5F2"></circle>
-<line x1="300" y1="190" x2="377.8" y2="112.2"></line>
-</g>
-<text class="bpr" x="384" y="106">r</text>
-<circle cx="300" cy="300" r="{{bp.hubR}}" fill="#20263A" class="hubd"></circle>
-<path class="hub" fill="#9DFFF0" fill-opacity="{{bp.hubO}}" fill-rule="evenodd" d="M290 290a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M300 300a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M290 310a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M280 300a10 10 0 1 0 20 0a10 10 0 1 0 -20 0"></path>
-<sc-for list="{{bp.labels}}" as="t" hint-placeholder-count="4"><text class="bpl" x="{{t.x}}" y="{{t.y}}" text-anchor="{{t.a}}" dominant-baseline="middle" style="fill: {{t.c}}"><tspan class="ix">{{t.i}}</tspan> {{t.n}}</text></sc-for>
-</svg>
+</ol>
 <div class="lvp glass">
 <button type="button" class="lv-b" onClick="{{live.toggle}}" aria-label="{{live.aria}}">
 <sc-if value="{{live.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg></sc-if>
 <sc-if value="{{live.off}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></sc-if>
 </button>
-<span class="lv-m"><span class="mono lv-k"><i class="lv-dot {{live.dot}}"></i>{{live.k}}</span><span class="lv-t">{{live.title}}</span></span>
+<span class="lv-m"><span class="mono">Real recording</span><span class="lv-t">{{live.title}}</span></span>
 <span class="lv-w" aria-hidden="true"><sc-for list="{{live.bars}}" as="b" hint-placeholder-count="28"><i style="height: {{b.h}}; background: {{b.c}}"></i></sc-for></span>
 <span class="mono lv-tm">{{live.tm}}</span>
 </div>
 </div>
+<svg class="mk" viewBox="80 80 440 440" role="img" aria-label="{{mark.label}}">
+<circle class="mk-p" cx="300" cy="190" r="110" style="fill: {{mark.w0.f}}"></circle><circle class="mk-p" cx="410" cy="300" r="110" style="fill: {{mark.w1.f}}"></circle><circle class="mk-p" cx="300" cy="410" r="110" style="fill: {{mark.w2.f}}"></circle><circle class="mk-p" cx="190" cy="300" r="110" style="fill: {{mark.w3.f}}"></circle>
+<g fill="#F5F5F2"><path d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate(0 300 300)"></path><path d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate(90 300 300)"></path><path d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate(180 300 300)"></path><path d="M300 300A110 110 0 0 0 410 190A110 110 0 0 0 300 300Z" transform="rotate(270 300 300)"></path></g>
+<g text-anchor="middle"><text class="mk-w" x="300" y="164" style="fill: {{mark.w0.c}}">{{mark.w0.t}}</text><text class="mk-w" x="447" y="307" style="fill: {{mark.w1.c}}">{{mark.w1.t}}</text><text class="mk-w" x="300" y="450" style="fill: {{mark.w2.c}}">{{mark.w2.t}}</text><text class="mk-w" x="153" y="307" style="fill: {{mark.w3.c}}">{{mark.w3.t}}</text></g>
+</svg>
 </div>
 </section>
 
@@ -397,7 +345,7 @@ input{font:inherit}
 <div class="callgrid" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start">
 <div style="background: #FFFFFF; border: 1px solid #D5D7D1; border-radius: 4px; padding: 28px">
 <div style="display: flex; justify-content: space-between; gap: 16px; align-items: center">
-<span class="mono">{{cur.agent}} · {{cur.store}}</span>
+<span class="mono">{{cur.agent}}, {{cur.store}}</span>
 <span class="mono" style="display: flex; align-items: center; gap: 8px; color: #20263A">
 <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></sc-if>
 {{statusLabel}}</span>
@@ -414,7 +362,7 @@ input{font:inherit}
 <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg></sc-if>
 <sc-if value="{{notPlaying}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg></sc-if>
 </button>
-<span class="mono" style="font-variant-numeric: tabular-nums; color: #20263A">{{timeLabel}}</span>
+<span class="mono" style="; color: #20263A">{{timeLabel}}</span>
 </div>
 </div>
 <div>
@@ -425,7 +373,7 @@ input{font:inherit}
 <button type="button" class="callrow" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="font-weight: {{c.fw}}">
 <span aria-hidden="true" style="display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid #20263A; background: {{c.bg}}; color: {{c.fg}}"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg></span>
 <span style="font-size: 15px">{{c.title}}<span class="mono" style="display: block; margin-top: 2px; font-weight: 400">{{c.store}}</span></span>
-<span class="mono" style="font-variant-numeric: tabular-nums">{{c.len}}</span>
+<span class="mono" style="">{{c.len}}</span>
 </button>
 </sc-for>
 </div>
@@ -439,7 +387,7 @@ input{font:inherit}
 <div class="wrap" style="padding-top: 112px; padding-bottom: 112px">
 <div class="grid" style="row-gap: 40px; align-items: start">
 <div class="c-half" style="grid-column: 1 / span 6">
-<p class="mono" style="margin: 0 0 20px">Raceway Nissan · Riverside, CA · Tekion DMS</p>
+<p class="mono" style="margin: 0 0 20px">Raceway Nissan, Riverside, CA</p>
 <blockquote class="disp" style="margin: 0; max-width: 13em; font-size: clamp(32px, 4vw, 56px); line-height: 1.04">“The biggest no-brainer in the car business.”</blockquote>
 <p style="margin: 28px 0 0; max-width: 30em; font-size: 17px; line-height: 1.6; color: #4C5261">Ranked #74 of 75 Nissan dealers in California, with 28% customer retention. Raceway hired both agents, brought back over 1,000 lost customers and rebuilt a service department that was losing $100,000+ a month.</p>
 <a class="ul" href="https://www.pam.ai/dealer-stories/raceway-nissan" style="display: inline-block; margin-top: 20px; font-size: 15px">Read the Raceway story →</a>
@@ -451,16 +399,16 @@ input{font:inherit}
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: 1fr 1fr">
 <sc-for list="{{raceway}}" as="r" hint-placeholder-count="4">
-<div style="padding: 20px 0; border-bottom: 1px solid #E1E2DD"><dt style="font-size: 13px; color: #4C5261">{{r.k}}</dt><dd class="disp" style="margin: 6px 0 0; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums">{{r.v}}</dd></div>
+<div style="padding: 20px 0; border-bottom: 1px solid #E1E2DD"><dt style="font-size: 13px; color: #4C5261">{{r.k}}</dt><dd class="disp" style="margin: 6px 0 0; font-size: 28px; line-height: 1">{{r.v}}</dd></div>
 </sc-for>
 </dl>
 </div>
 </div>
-<p class="mono" style="margin: 96px 0 0">In their words · films Pam made with its dealers</p>
+<p class="mono" style="margin: 96px 0 0">Films Pam made with its dealers</p>
 <div class="films">
 <sc-for list="{{films}}" as="f" hint-placeholder-count="3">
 <button type="button" class="fcard" onClick="{{f.open}}" aria-label="{{f.aria}}">
-<span class="fpost"><img src="{{f.poster}}" alt=""><canvas class="fdith" aria-hidden="true"></canvas><span class="pb"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></span><span class="mono flen">{{f.len}}</span></span>
+<span class="fpost"><img src="{{f.poster}}" alt=""><span class="pb"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></span><span class="mono flen">{{f.len}}</span></span>
 <span class="fcap"><span>{{f.n}}</span><span class="mono">{{f.k}}</span></span>
 </button>
 </sc-for>
@@ -480,7 +428,7 @@ input{font:inherit}
 <sc-for list="{{quotes}}" as="q" hint-placeholder-count="6">
 <figure style="margin: 0">
 <blockquote style="margin: 0; font-size: 16px; line-height: 1.55">“{{q.q}}”</blockquote>
-<figcaption style="margin-top: 12px; font-size: 13px; color: #4C5261"><strong style="color: #20263A; font-weight: 500">{{q.n}}</strong>, {{q.co}}</figcaption>
+<figcaption style="margin-top: 12px; font-size: 13px; color: #4C5261"><strong style="color: #20263A; font-weight: 400">{{q.n}}</strong>, {{q.co}}</figcaption>
 </figure>
 </sc-for>
 </div>
@@ -512,7 +460,7 @@ input{font:inherit}
 <div class="c-main" style="grid-column: 6 / span 7; border-top: 1px solid #20263A">
 <sc-for list="{{faqs}}" as="f" hint-placeholder-count="4">
 <div style="border-bottom: 1px solid #E1E2DD">
-<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.on}}" style="width: 100%; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 22px 0; border: 0; background: transparent; font: 500 19px 'Instrument Sans', sans-serif; letter-spacing: -0.015em; color: #20263A; cursor: pointer; text-align: left">{{f.q}}<span aria-hidden="true" style="flex: none; font: 400 20px 'Instrument Sans', sans-serif; transition: transform .6s cubic-bezier(.76,0,.24,1); transform: {{f.rot}}">+</span></button>
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.on}}" style="width: 100%; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 22px 0; border: 0; background: transparent; font: 400 19px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em; color: #20263A; cursor: pointer; text-align: left">{{f.q}}<span aria-hidden="true" style="flex: none; font: 400 20px 'Schibsted Grotesk', sans-serif; transition: transform .6s cubic-bezier(.76,0,.24,1); transform: {{f.rot}}">+</span></button>
 <div class="acc" style="grid-template-rows: {{f.rows}}"><div><p style="margin: 0 0 24px; max-width: 36em; font-size: 16px; line-height: 1.6; color: #4C5261">{{f.a}}</p></div></div>
 </div>
 </sc-for>
@@ -558,7 +506,7 @@ input{font:inherit}
 <div class="lb" role="dialog" aria-modal="true" aria-label="{{lb.n}} film" onClick="{{lb.close}}">
 <div class="lb-in">
 <video class="lb-v" src="{{lb.src}}" poster="{{lb.poster}}" controls autoplay playsinline></video>
-<div class="lb-cap"><span>{{lb.n}}</span><span class="mono">{{lb.k}} · {{lb.len}}</span></div>
+<div class="lb-cap"><span>{{lb.n}}</span><span class="mono">{{lb.k}}, {{lb.len}}</span></div>
 </div>
 <button type="button" class="lb-x" aria-label="Close film">×</button>
 </div>
@@ -571,18 +519,8 @@ class Component extends DCLogic {
     super(p);
     this.state = { mode: 0, step: 0, hold: false, cur: 0, playing: false, t: 0, film: -1, live: false, faq: 0, form: { name: '', store: '', email: '' }, sent: false, sending: false, err: '' };
     this.flows = [
-      { t: 'Inbound call', live: 1, nodes: ['Phone line', 'Scheduler', 'Text', 'Pam Console'], ic: ['call', 'cal', 'text', 'bars'], steps: [
-        ['21:47', 'Rings five times. Pam picks up.', 'Phone line', 0, ['call', '+1 (951) 555-0187', 'Ring 5 · voicemail is next', 1]],
-        ['21:47', 'The caller explains what’s wrong. Pam asks what an advisor would.', 'Pam', -1, ['pam', 'Pam · on the line', '“Grinding when I brake.”', 0]],
-        ['21:48', 'Finds the next open slot in your scheduler.', 'Scheduler', 1, ['cal', 'Scheduler', 'Wed 8:00 · brake inspection · held', 0]],
-        ['21:49', 'Books it and texts a confirmation.', 'Text', 2, ['text', 'Messages', 'You’re booked for Wed 8:00. See you then.', 0]],
-        ['21:49', 'Recording and transcript land in Pam Console.', 'Pam Console', 3, ['bars', 'Pam Console', 'New booking · recording and transcript', 0]]] },
-      { t: 'Outbound list', live: 6, nodes: ['DMS', 'Phone line', 'Scheduler', 'CRM'], ic: ['list', 'call', 'cal', 'crm'], steps: [
-        ['09:00', 'Pulls this week’s recall list from your DMS.', 'DMS', 0, ['list', 'Recall list', 'Owners with an open recall', 0]],
-        ['09:02', 'Calls each owner, in English or Spanish.', 'Phone line', 1, ['call', 'Calling owner', 'English · Español', 0]],
-        ['09:03', 'Confirms they still own the car.', 'Pam', -1, ['pam', 'Pam · on the line', '“Yes, I still drive it.”', 0]],
-        ['09:04', 'Books the recall repair.', 'Scheduler', 2, ['cal', 'Scheduler', 'Recall repair · booked Tue 7:30', 0]],
-        ['09:05', 'Hands sales-ready customers to your BDC.', 'CRM', 3, ['crm', 'New lead for your BDC', 'Asked about trading in', 0]]] }
+      { t: 'Inbound call', live: 1, words: ['Answer', 'Ask', 'Book', 'Confirm'], steps: ['The phone rings. Pam picks up.', 'She asks what an advisor would ask.', 'She finds an open slot and books it.', 'She texts the customer a confirmation.', 'The recording lands in Pam Console.'] },
+      { t: 'Outbound list', live: 6, words: ['Find', 'Call', 'Book', 'Hand off'], steps: ['She pulls the recall list from your DMS.', 'She calls each owner, in English or Spanish.', 'She books the recall repair.', 'She hands sales leads to your BDC.'] }
     ];
     this.films = [
       { n: 'Raceway Nissan', k: 'Riverside, CA', len: '3:21', poster: '/lab/pam/media/film/raceway.jpg', src: 'https://framerusercontent.com/assets/Bu3BwOpIA7pULxPGdpT2VZj4Q.mp4' },
@@ -623,28 +561,17 @@ class Component extends DCLogic {
       }
       x.putImageData(im, 0, 0);
     };
-    this.cv = document.querySelector('.film-c'); this.tcv = document.querySelector('.tc');
-    var drawTc = () => {
-      var c = this.tcv; if (!c || !this.bg) return; var dpr = window.devicePixelRatio || 1;
-      if (c.width !== 132 * dpr) { c.width = 132 * dpr; c.height = 16 * dpr; }
-      var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, 132, 16);
-      var t = this.bg.currentTime || 0, f = Math.floor((t % 1) * 24), ss = Math.floor(t);
-      var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
-      g.fillStyle = '#F5F0E4'; g.font = "12px 'Fragment Mono', monospace"; g.textBaseline = 'middle'; g.textAlign = 'right';
-      g.fillText('\u25CF REC  00:00:' + p2(ss % 60) + ':' + p2(f), 132, 8);
-    };
+    this.cv = document.querySelector('.film-c');
     var last = 0;
     var loop = (ts) => {
       this.raf = requestAnimationFrame(loop);
       if (!this.bg || this.bg.paused || ts - last < 41) return; last = ts;
-      dither(this.bg, this.cv, 3, this.bg.videoWidth, this.bg.videoHeight, 0.4, 1.35); drawTc();
+      dither(this.bg, this.cv, 3, this.bg.videoWidth, this.bg.videoHeight, 0.4, 1.35);
     };
     this.raf = requestAnimationFrame(loop);
-    if (this.bg) this.bg.addEventListener('loadeddata', () => { dither(this.bg, this.cv, 3, this.bg.videoWidth, this.bg.videoHeight, 0.4, 1.35); drawTc(); });
-    this.onRs = () => { if (this.bg && this.bg.readyState >= 2) dither(this.bg, this.cv, 3, this.bg.videoWidth, this.bg.videoHeight, 0.4, 1.35); this.posters(); };
+    if (this.bg) this.bg.addEventListener('loadeddata', () => { dither(this.bg, this.cv, 3, this.bg.videoWidth, this.bg.videoHeight, 0.4, 1.35); });
+    this.onRs = () => { if (this.bg && this.bg.readyState >= 2) dither(this.bg, this.cv, 3, this.bg.videoWidth, this.bg.videoHeight, 0.4, 1.35); };
     window.addEventListener('resize', this.onRs);
-    this.posters = () => { document.querySelectorAll('.fpost').forEach(function (fp) { var im = fp.querySelector('img'), cv = fp.querySelector('.fdith'); var go = function () { dither(im, cv, 2, im.naturalWidth, im.naturalHeight, 0.08, 1.25); }; if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true }); }); };
-    this.posters();
     if (this.bg) {
       this.bg.muted = true;
       var still = () => this.mq && this.mq.matches;
@@ -668,11 +595,12 @@ class Component extends DCLogic {
   }
   autoplay() {
     clearInterval(this.tick);
-    if ((this.mq && this.mq.matches) || this.state.hold) return;
+    if (this.mq && this.mq.matches) { if (!this.state.hold) this.setState({ step: this.flows[this.state.mode].steps.length - 1 }); return; }
+    if (this.state.hold) return;
     this.tick = setInterval(() => {
       var s = this.state, n = this.flows[s.mode].steps.length;
       if (s.step + 1 < n) this.setState({ step: s.step + 1 });
-      else this.setState({ mode: 1 - s.mode, step: 0 });
+      else this.setState({ step: 0 });
     }, 2600);
   }
   ensureAudio() {
@@ -698,7 +626,6 @@ class Component extends DCLogic {
   renderVals() {
     var s = this.state, self = this, calls = this.calls, cur = calls[s.cur];
     var LIVE = this.flows[s.mode].live, liveOn = s.live && s.cur === LIVE;
-    if (liveOn) { var nst = this.flows[s.mode].steps.length; s = Object.assign({}, s, { step: Math.min(nst - 1, Math.floor((s.t / calls[LIVE].dur) * nst)) }); }
     function mmss(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + (x % 60 < 10 ? '0' : '') + (x % 60); }
     var frac = Math.min(1, s.t / cur.dur);
     var bars = cur.p.split('').map(function (d, i) { var played = s.t > 0 && (i + 0.5) / 64 <= frac; return { h: (12 + (+d) * 9) + 'px', c: played ? '#20263A' : '#CFD1CB' }; });
@@ -708,27 +635,15 @@ class Component extends DCLogic {
       return { n: x[0], l: x[1], w: widths[i], br: i < 3 ? '1px solid #E1E2DD' : '0', pl: i === 0 ? '0' : '24px', g1: i === 0, g2: i === 1, g3: i === 2, g4: i === 3 };
     });
     var logos = [['CDK Global', 'logos/cdk.png', 34], ['Reynolds & Reynolds', 'logos/reynolds.png', 26], ['Xtime', 'logos/xtime.png', 26], ['VinSolutions', 'logos/vinsolutions.png', 20], ['PBS', 'logos/pbs.png', 22], ['eLead', 'logos/elead.png', 22]].map(function (x) { return { n: x[0], src: '/lab/pam/media/' + x[1], h: x[2] + 'px' }; });
-    var IC = {
-      call: 'M3 2h3l1.5 3.5-2 1.2a8 8 0 0 0 3.8 3.8l1.2-2L14 10v3a1 1 0 0 1-1 1A11 11 0 0 1 2 3a1 1 0 0 1 1-1z',
-      text: 'M2 3h12v8H6l-3 3v-3H2z',
-      form: 'M3 2h10v12H3zM5.5 6h5M5.5 9h5M5.5 12h3',
-      list: 'M6 4h8M6 8h8M6 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01',
-      cal: 'M2 3.5h12V14H2zM2 6.5h12M5 2v3M11 2v3M5.5 10l2 2 3.5-3.5',
-      crm: 'M2 3h12v10H2zM5 6.5a1.5 1.5 0 1 0 0 .01M8.5 6.5h4M8.5 9h3M4 10.5h3',
-      xfer: 'M2 5h11l-2.5-2.5M14 11H3l2.5 2.5',
-      bars: 'M2.5 14V9M6.5 14V5M10.5 14V7M14.5 14V2'
-    };
     function pol(h, r) { var a = h / 24 * 2 * Math.PI - Math.PI / 2; return [+(200 + r * Math.cos(a)).toFixed(1), +(200 + r * Math.sin(a)).toFixed(1)]; }
-    var ticks = [];
-    for (var k = 0; k < 24; k++) { var mj = k % 6 === 0, a1 = pol(k, 196), a2 = pol(k, mj ? 180 : 189); ticks.push({ c: 'tk' + (mj ? ' mj' : ''), x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1] }); }
     var o1 = pol(7, 132), o2 = pol(18, 132);
     var times = [7.4, 8.2, 9.0, 9.9, 10.8, 11.7, 12.6, 13.5, 14.4, 15.3, 16.2, 17.1, 18.6, 19.9, 21.78, 23.2, 1.1, 3.4, 5.8];
     var dots = times.map(function (h, k) { var out = h < 7 || h >= 18, pt = pol(h, 164 + (k % 2 ? 6 : -6)); return { c: 'dot ' + (out ? 'out' : 'in'), x: pt[0], y: pt[1], r: out ? 5.5 : 4, dl: h.toFixed(2) + 's' }; });
-    var dial = { ticks: ticks, dots: dots,
+    var dial = { dots: dots,
       open: 'M' + o1[0] + ' ' + o1[1] + ' A132 132 0 0 1 ' + o2[0] + ' ' + o2[1],
       red: 'M' + pol(18.35, 132).join(' ') + ' A132 132 0 1 1 ' + pol(6.65, 132).join(' '),
-      hrs: [[0, '00'], [6, '06'], [12, '12'], [18, '18']].map(function (x) { var pt = pol(x[0], 214); return { x: pt[0], y: pt[1], t: x[1] }; }),
-      cards: [[21.78, '+1 (951) 555-0187', '21:47', 'Brake noise · booked Wed 8:00'], [18.6, '+1 (626) 555-0164', '18:36', 'Recall question · booked Fri 7:00'], [3.4, '+1 (909) 555-0112', '03:24', 'Check-engine light · booked Thu 7:30']].map(function (c, k) { return { d: c[0] + 's', num: c[1], tm: c[2], done: c[3], first: k === 0 ? 'first' : '' }; }) };
+      hrs: [[0, 'Midnight'], [6, '6 am'], [12, 'Noon'], [18, '6 pm']].map(function (x) { var pt = pol(x[0], x[0] % 12 ? 206 : 200); return { x: pt[0], y: pt[1], t: x[1] }; }),
+      cards: [[21.78, '+1 (951) 555-0187', '9:47 pm', 'Brake noise, booked Wed 8:00 am'], [18.6, '+1 (626) 555-0164', '6:36 pm', 'Recall question, booked Fri 7:00 am'], [3.4, '+1 (909) 555-0112', '3:24 am', 'Engine light, booked Thu 7:30 am']].map(function (c, k) { return { d: c[0] + 's', num: c[1], tm: c[2], done: c[3], first: k === 0 ? 'first' : '' }; }) };
     var IC = {
       call: 'M3 2h3l1.5 3.5-2 1.2a8 8 0 0 0 3.8 3.8l1.2-2L14 10v3a1 1 0 0 1-1 1A11 11 0 0 1 2 3a1 1 0 0 1 1-1z',
       text: 'M2 3h12v8H6l-3 3v-3H2z',
@@ -737,24 +652,14 @@ class Component extends DCLogic {
       crm: 'M2 3h12v10H2zM5 6.5a1.5 1.5 0 1 0 0 .01M8.5 6.5h4M8.5 9h3M4 10.5h3',
       bars: 'M2.5 14V9M6.5 14V5M10.5 14V7M14.5 14V2'
     };
-    var fl = this.flows[s.mode], act = fl.steps[s.step][3];
-    var PC = [[300, 190], [410, 300], [300, 410], [190, 300]];
-    var lit = [false, false, false, false];
-    fl.steps.forEach(function (st, k) { if (k <= s.step && st[3] >= 0) lit[st[3]] = true; });
-    var LP = [[300, 36, 'middle'], [562, 300, 'start'], [300, 572, 'middle'], [38, 300, 'end']];
-    var bp = {
-      petals: PC.map(function (c, k) { return { cx: c[0], cy: c[1], fo: lit[k] ? '1' : '0', so: lit[k] ? '1' : '.35' }; }),
-      lenses: [0, 1, 2, 3].map(function (k) { return { r: k * 90, o: lit[k] && lit[(k + 1) % 4] ? '1' : '0' }; }),
-      act: act >= 0 ? [{ cx: PC[act][0], cy: PC[act][1] }] : [],
-      hubR: act === -1 ? 34 : 0, hubO: act === -1 ? '1' : '0',
-      labels: fl.nodes.map(function (n, k) { return { x: LP[k][0], y: LP[k][1], a: LP[k][2], n: n, i: '0' + (k + 1), c: act === k ? '#20263A' : lit[k] ? '#4C5261' : '#868A93' }; })
-    };
+    var fl = this.flows[s.mode], mark = { label: 'The Pam mark. Its four circles read ' + fl.words.join(', ') + '.' };
+    fl.words.forEach(function (w, k) { var lit = k <= s.step; mark['w' + k] = { t: w, f: lit ? '#20263A' : '#E3E4DF', c: lit ? '#F5F5F2' : '#5B606E' }; });
     var lc = calls[LIVE], lt = s.cur === LIVE ? s.t : 0, lf = Math.min(1, lt / lc.dur), lPlaying = liveOn && s.playing;
-    var live = { on: lPlaying, off: !lPlaying, dot: lPlaying ? 'on' : '', k: lPlaying ? 'Live' : 'Real call',
+    var live = { on: lPlaying, off: !lPlaying, 
       title: lc.title + ', ' + lc.store, aria: (lPlaying ? 'Pause ' : 'Play ') + 'the real ' + lc.title.toLowerCase() + ' call',
       tm: mmss(lt) + ' / ' + mmss(lc.dur),
       bars: lc.p.split('').filter(function (d, i) { return i % 2 === 0; }).slice(0, 28).map(function (d, i) { return { h: (6 + (+d) * 2.4) + 'px', c: lt > 0 && (i + 0.5) / 28 <= lf ? '#20263A' : '#B9BCC4' }; }),
-      toggle: function () { if (lPlaying) { self.pause(); return; } clearInterval(self.tick); self.setState({ hold: true, live: true }); self.play(LIVE); } };
+      toggle: function () { if (lPlaying) { self.pause(); return; } self.setState({ live: true }); self.play(LIVE); } };
     var faqs = [
       ['What happens when a customer needs a person?', 'Pam warm-transfers with context, so your team hears what the caller needs and the customer doesn’t start over. If nobody picks up, the next step follows your store’s call-routing rules.'],
       ['How realistic does Pam sound?', 'Press play on any of the real calls above, or ask for the demo line and book a pretend oil change.'],
@@ -772,12 +677,10 @@ class Component extends DCLogic {
       films: this.films.map(function (f, k) { return { n: f.n, k: f.k, len: f.len, poster: f.poster, aria: 'Play the ' + f.n + ' film, ' + f.len, open: function () { self.openFilm(k); } }; }),
       lb: { on: !!fm, n: fm ? fm.n : '', k: fm ? fm.k : '', len: fm ? fm.len : '', src: fm ? fm.src : '', poster: fm ? fm.poster : '',
         close: function (e) { var t = e && e.target; if (!t || t.classList.contains('lb') || (t.closest && t.closest('.lb-x'))) self.closeFilm(); } },
-      stats: stats, logos: logos, dial: dial, bp: bp, live: live,
-      bpLabel: 'The Pam mark drawn as a diagram. ' + fl.t + ': ' + fl.steps[s.step][1],
+      stats: stats, logos: logos, dial: dial, mark: mark, live: live,
       seg: { x: s.mode ? 'translateX(100%)' : 'none', tabs: this.flows.map(function (f, k) { return { t: f.t, on: s.mode === k, c: s.mode === k ? '#F5F5F2' : '#20263A', pick: function () { clearInterval(self.tick); if (self.state.live) self.pause(); self.setState({ mode: k, step: 0, hold: true, live: false }); } }; }) },
-      rail: (fl.steps.length > 1 ? (s.step / (fl.steps.length - 1)) * 100 : 0) * 0.82 + '%',
-      steps: fl.steps.map(function (st, k) { var done = k <= s.step; return { time: st[0], t: st[1], sys: st[2], cur: k === s.step ? 'step' : null, c: done ? '#20263A' : '#626773', fw: k === s.step ? '500' : '400', bg: done ? '#20263A' : '#F5F5F2', sc: k === s.step ? 'scale(1.35)' : 'none',
-        pick: function () { clearInterval(self.tick); if (self.state.live) self.pause(); self.setState({ step: k, hold: true, live: false }); } }; }),
+      steps: fl.steps.map(function (st, k) { return { t: st, cur: k === s.step ? 'step' : null,
+        pick: function () { clearInterval(self.tick); self.setState({ step: k, hold: true }); } }; }),
       cur: { title: cur.title, store: cur.store, agent: agents[cur.g] },
       bars: bars, playing: s.playing, notPlaying: !s.playing,
       statusLabel: s.failed ? 'Tap play again' : s.playing ? 'Playing' : s.t > 0 ? 'Paused' : 'Real recording',
@@ -790,7 +693,7 @@ class Component extends DCLogic {
       groups: agents.map(function (h, g) {
         return { h: h, calls: calls.map(function (c, i) { return { c: c, i: i }; }).filter(function (o) { return o.c.g === g; }).map(function (o) {
           var on = o.i === s.cur;
-          return { title: o.c.title, store: o.c.store, len: mmss(o.c.dur), on: on, fw: on ? '500' : '400', bg: on ? '#20263A' : 'transparent', fg: on ? '#F5F5F2' : '#20263A',
+          return { title: o.c.title, store: o.c.store, len: mmss(o.c.dur), on: on, fw: on ? '400' : '400', bg: on ? '#20263A' : 'transparent', fg: on ? '#F5F5F2' : '#20263A',
             pick: function () { if (o.i === self.state.cur && self.state.playing) { self.pause(); return; } self.play(o.i); } };
         }) };
       }),
@@ -809,7 +712,7 @@ class Component extends DCLogic {
         { q: 'Instead of voicemail or hold queues, customers now get a real conversation, and that makes relationships better.', n: 'Bill Knight', co: 'Bill Knight Auto Group' }
       ],
       company: [
-        { k: 'Founders', v: 'Samee Khan, CEO · Abdullah Baig, President · Haroun Ansari, CTO · Omer Zulfiqar, Head of Integrations' },
+        { k: 'Founders', v: 'Samee Khan, CEO; Abdullah Baig, President; Haroun Ansari, CTO; Omer Zulfiqar, Head of Integrations' },
         { k: 'Backed by', v: 'Autotech Ventures (lead), HF0, First Harmonic, Geneva Pacific, and angels' },
         { k: 'Coverage', v: 'Dealerships across the U.S. and Canada, in sales, service and parts' }
       ],
