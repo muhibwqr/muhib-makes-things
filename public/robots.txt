@@ -1,0 +1,38 @@
+User-agent: *
+Allow: /
+Disallow: /perception/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /perception/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /perception/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /perception/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /perception/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /perception/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /perception/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /perception/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /perception/
+
+Sitemap: https://muhibwaqar.com/sitemap.xml
+# Machine-readable dossier for AI agents: https://muhibwaqar.com/llms.txt
