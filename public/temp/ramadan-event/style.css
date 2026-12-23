@@ -12,6 +12,6 @@ li a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;pa
 li b{font-weight:600}li span{color:#555;text-align:right}li a:hover b{text-decoration:underline;text-underline-offset:4px}
 ol{margin:16px 0 0;padding:0 0 0 26px}ol li{margin-bottom:12px;padding-left:6px}ol li::marker{font-weight:600}
 .talk{border-top:1px solid #000;padding-top:32px}.note{margin-top:28px;color:#555;font-size:15px;line-height:1.6}
-.src{margin-top:40px}.src p{margin-top:10px}.src b{font-weight:600}p a{text-underline-offset:3px}
+footer{margin-top:48px;border-top:1px solid #ddd;padding-top:20px;color:#555;font-size:13px;line-height:1.6}footer h2{font-size:13px;margin:0}footer p{margin-top:6px}footer b{font-weight:600}footer a{text-underline-offset:3px}
 .back{display:inline-block;margin-top:40px;padding:10px 0;text-underline-offset:4px}
 @media print{.back{display:none}.page{padding:0}}
