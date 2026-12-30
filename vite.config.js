@@ -18,6 +18,7 @@ const pages = [
   ...html("my-purpose"),
   ...html("layout"),
   ...html("community"),
+  ...html("game"),
   ...html("books"),
   ...html("rayyanfkhan"),
   ...html("perception"),
