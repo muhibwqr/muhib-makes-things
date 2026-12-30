@@ -6,7 +6,7 @@ import { videoControls } from "./components.js";
 
 
 const SOCIALS = `
-  <a href="mailto:muhib.waqar@uwaterloo.ca">email</a>
+  <a href="mailto:muhibwaqar@hotmail.com">email</a>
   <a href="https://linkedin.com/in/muhibwaqar" target="_blank" rel="noopener">linkedin</a>
   <a href="https://github.com/muhibwqr" target="_blank" rel="noopener">github</a>
   <a href="https://x.com/muhibwqr" target="_blank" rel="noopener">x</a>`;

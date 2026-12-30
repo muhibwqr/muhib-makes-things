@@ -103,8 +103,20 @@ const route = () => {
   return { tab, item: LISTS[tab].find((it) => it.slug === slug && !isExternal(it.href)) };
 };
 
+const setCanonical = (path) => {
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "canonical";
+    document.head.appendChild(link);
+  }
+  const normalized = path === "/" || path.endsWith("/attention/") ? path : path.replace(/\/$/, "");
+  link.href = `https://muhibwaqar.com${normalized}`;
+};
+
 const show = () => {
   const { tab, item } = route();
+  setCanonical(item ? item.href : location.pathname);
   sections.forEach((s) => s.classList.toggle("here", s.dataset.tab === tab));
   branches.forEach((b) => b.classList.toggle("here", b.dataset.tab === tab));
   document.querySelectorAll(".kids a").forEach((a) => a.classList.toggle("open", !!item && a.closest(".branch").dataset.tab === tab && a.dataset.slug === item.slug));
