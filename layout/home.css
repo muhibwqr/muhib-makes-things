@@ -90,12 +90,12 @@ section.enter .stage { animation: row-in .7s cubic-bezier(.22,1,.36,1) .35s both
 section[data-tab="home"] { padding-top: 32px }
 .cards.events { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px }
 .win.ev { aspect-ratio: 2 / 1 }
-.win.ev > :is(img, video) { filter: sepia(.18) saturate(.82) contrast(1.06) brightness(.96) }
+.win.ev > :is(img, video, canvas) { filter: sepia(.18) saturate(.82) contrast(1.06) brightness(.96) }
 .win.ev::after { content: ""; position: absolute; inset: -50%; z-index: 2; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .5; mix-blend-mode: overlay; animation: grain .9s steps(6) infinite }
 @keyframes grain { 0% { transform: translate(0, 0) } 20% { transform: translate(-6%, 4%) } 40% { transform: translate(5%, -7%) } 60% { transform: translate(-3%, 8%) } 80% { transform: translate(7%, 2%) } 100% { transform: translate(-5%, -4%) } }
 @media (prefers-reduced-motion: reduce) { .win.ev::after { animation: none } }
 .evl { display: block; color: #1a1a1a }
-.evl:hover .win > :is(img, video) { transform: scale(1.045) }
+.evl:hover .win > :is(img, video, canvas) { transform: scale(1.045) }
 .ecap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 2px 0; font-size: 13px; line-height: 1.4; letter-spacing: -.01em }
 .ecap .t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .ecap .when { flex: none; font: 400 10.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #aaa69e; font-variant-numeric: tabular-nums }
@@ -121,6 +121,7 @@ body.reading main { visibility: hidden }
 .win:active { transform: scale(.965); transition-duration: .08s }
 .win > :is(img, video, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.001); transition: transform .6s cubic-bezier(.22,1,.36,1) }
 .win:hover > :is(img, video, canvas) { transform: scale(1.045) }
+video.painted { opacity: 0 }
 .win > .fish-src { width: 1px; height: 1px; opacity: 0; pointer-events: none }
 .win .glass { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 10px; isolation: isolate }
 .win .glass::before { content: ""; position: absolute; inset: -20% 0 0 0; z-index: -1; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); background: linear-gradient(180deg, transparent 20%, #05060a73); -webkit-mask-image: linear-gradient(transparent, #000 55%); mask-image: linear-gradient(transparent, #000 55%) }

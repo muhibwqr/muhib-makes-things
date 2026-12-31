@@ -23,9 +23,11 @@ h3 { margin: 0 0 2px; font-size: 14px; font-weight: 500 }
 .row-roll:nth-child(3) .track { animation-duration: 110s }
 .wall.held .track { animation-play-state: paused }
 .track li { position: relative; flex: none; height: var(--h); aspect-ratio: var(--r); margin-right: 8px; overflow: hidden; border-radius: 8px; background: #dcdcd2 }
-.track :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .35s }
-.wall.lit .track li:not(.on) :is(img, video) { opacity: .72 }
-.track li.on :is(img, video) { transform: scale(1.07) }
+.track canvas { position: absolute; inset: 0 }
+.track :is(img, video, canvas) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .35s }
+.wall.lit .track li:not(.on) :is(img, video, canvas) { opacity: .72 }
+.track li video.painted { opacity: 0 !important }
+.track li.on :is(img, video, canvas) { transform: scale(1.07) }
 .track .cap { position: absolute; inset: auto 0 0; padding: 34px 12px 10px; background: linear-gradient(transparent, #000000c7); color: #fff; font-size: 13px; line-height: 1.35; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .45s cubic-bezier(.22,1,.36,1) }
 .track .cap .when { display: block; font: 400 11px/1.5 "Geist Mono", ui-monospace, Menlo, monospace; color: #ffffffd1 }
 .track li.on .cap { opacity: 1; transform: none }
@@ -55,8 +57,8 @@ h3 { margin: 0 0 2px; font-size: 14px; font-weight: 500 }
 }
 @media (prefers-reduced-motion: reduce) {
   .track { animation: none }
-  .track :is(img, video), .track .cap { transition: none }
-  .track li.on :is(img, video) { transform: none }
+  .track :is(img, video, canvas), .track .cap { transition: none }
+  .track li.on :is(img, video, canvas) { transform: none }
   .row-roll { overflow-x: auto }
   .hold { display: none }
 }

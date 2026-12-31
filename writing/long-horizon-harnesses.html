@@ -481,12 +481,14 @@
           ctx.fillRect(c * (cell + gap), r * (cell + gap), cell, cell);
         }
       };
+      // redraw only when the video has a new frame (25 fps), not on every screen refresh
+      const nextFrame = (f) => fishy && video?.requestVideoFrameCallback ? video.requestVideoFrameCallback(f) : requestAnimationFrame(f);
       let raf = 0, on = false;
-      const loop = (ms) => { draw(ms / 1000); raf = on ? requestAnimationFrame(loop) : 0; };
+      const loop = (ms) => { draw(ms / 1000); raf = on ? nextFrame(loop) : 0; };
       new IntersectionObserver(([e]) => {
         on = e.isIntersecting && !reduced;
         if (fishy && video) on ? video.play().catch(() => {}) : video.pause();
-        if (on && !raf) raf = requestAnimationFrame(loop);
+        if (on && !raf) raf = nextFrame(loop);
         if (!on) draw(reduced ? 6 : performance.now() / 1000);
       }).observe(cv);
       if (fishy && video) video.addEventListener("loadeddata", () => draw(0));
