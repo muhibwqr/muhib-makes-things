@@ -41,6 +41,11 @@
       "permanent": true
     },
     {
+      "source": "/speaking",
+      "destination": "/speak",
+      "permanent": true
+    },
+    {
       "source": "/reasoning",
       "destination": "/my-purpose/",
       "permanent": true

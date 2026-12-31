@@ -1,0 +1,66 @@
+/* /speak: homepage shell from layout/home.css, plus the pieces only this page has */
+section[data-tab="home"] { padding-bottom: 32px }
+.side .branch.here > a { text-decoration: underline; text-underline-offset: 4px }
+h1 { margin: 0 0 14px; font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance }
+h2 { margin: 52px 0 12px; font-size: 14px; font-weight: 500 }
+h3 { margin: 0 0 2px; font-size: 14px; font-weight: 500 }
+.soft { margin: 14px 0 0; color: #6b665e }
+
+.talks, .rooms { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #0000000f }
+.talks li, .rooms li { padding: 14px 0; border-top: 1px solid #0000000f }
+.talks p, .rooms p { margin: 0; color: #6b665e }
+.rooms li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: baseline }
+.rooms p { grid-column: 1 }
+.rooms .when { font: 400 11.5px/1 "Geist Mono", ui-monospace, Menlo, monospace; color: #6b665e; white-space: nowrap }
+.link { text-decoration: underline; text-decoration-color: #bdb9b0; text-underline-offset: 2px }
+.link:hover { text-decoration-color: #1a1a1a }
+
+/* rolling wall: runs edge to edge in the panel, titles appear on hover */
+.wall { --h: clamp(120px, 21vh, 190px); position: relative; display: grid; gap: 8px; margin: 0 -48px; overflow: hidden }
+.row-roll { overflow: hidden }
+.track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: roll 80s linear infinite }
+.row-roll:nth-child(even) .track { animation-direction: reverse; animation-duration: 95s }
+.row-roll:nth-child(3) .track { animation-duration: 110s }
+.wall.held .track { animation-play-state: paused }
+.track li { position: relative; flex: none; height: var(--h); aspect-ratio: var(--r); margin-right: 8px; overflow: hidden; border-radius: 8px; background: #dcdcd2 }
+.track :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .35s }
+.wall.lit .track li:not(.on) :is(img, video) { opacity: .72 }
+.track li.on :is(img, video) { transform: scale(1.07) }
+.track .cap { position: absolute; inset: auto 0 0; padding: 34px 12px 10px; background: linear-gradient(transparent, #000000c7); color: #fff; font-size: 13px; line-height: 1.35; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .45s cubic-bezier(.22,1,.36,1) }
+.track .cap .when { display: block; font: 400 11px/1.5 "Geist Mono", ui-monospace, Menlo, monospace; color: #ffffffd1 }
+.track li.on .cap { opacity: 1; transform: none }
+.hold { justify-self: end; margin: 2px 48px 0 0; padding: 8px 0; border: 0; background: none; color: #6b665e; font: inherit; font-size: 13px; cursor: pointer }
+.hold:hover { color: #1a1a1a }
+@keyframes roll { to { transform: translateX(-50%) } }
+
+.grp { margin: 26px 0 10px; font-weight: 400; color: #6b665e }
+.talks h4 { margin: 0 0 2px; font-size: 16px; font-weight: 500; letter-spacing: -.01em }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px }
+.kit { margin-top: 18px }
+.kit h3 + p { margin: 0 0 16px }
+#brief { scroll-margin-top: 80px }
+
+.kit { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: start }
+.kit img { display: block; width: 100%; height: auto; border-radius: 10px }
+.kit p { color: #3a3833 }
+.acts { display: flex; flex-wrap: wrap; gap: 10px }
+.btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid #1a1a1a; border-radius: 8px; background: transparent; color: #1a1a1a; font: inherit; cursor: pointer; transition: background .15s, color .15s }
+.btn:hover, .btn.main { background: #1a1a1a; color: #f3f2ee }
+.btn.main:hover { background: #3a3833 }
+.btn:focus-visible, main a:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px }
+
+@media (max-width: 860px) {
+  .wall { --h: 118px; margin: 0 -24px }
+  .hold { margin-right: 24px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none }
+  .track :is(img, video), .track .cap { transition: none }
+  .track li.on :is(img, video) { transform: none }
+  .row-roll { overflow-x: auto }
+  .hold { display: none }
+}
+@media (max-width: 520px) {
+  .kit, .two { grid-template-columns: 1fr }
+  .kit img { width: 160px }
+}
