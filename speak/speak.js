@@ -123,8 +123,6 @@ const brief = () => [
   "",
   "FULL BIO", text("bio-full"),
   "",
-  "TALKS", ...[...document.querySelectorAll(".grp + .talks h4")].map((h) => `- ${h.textContent}`),
-  "",
   "PHOTO", "https://muhibwaqar.com/speak/muhib-waqar.jpg",
   "",
   "CONTACT", "muhib.waqar@uwaterloo.ca", "https://muhibwaqar.com/speak",

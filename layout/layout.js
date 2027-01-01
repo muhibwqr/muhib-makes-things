@@ -20,15 +20,6 @@ const PROJECTS = [
 ];
 const LISTS = { writing: WRITING, projects: PROJECTS };
 
-const EVENTS = [
-  { name: "ummahhacks 26", when: "jan 24", url: "https://luma.com/otrho3gh", poster: "/events/ummahhacks.webp", recap: "/events/thumbs/ummahhacks-community.mp4", focus: "50% 0%" },
-  { name: "using ai without losing direction", when: "may 21", url: "https://luma.com/o0przvpl", poster: "/events/using-ai.webp", recap: "/events/thumbs/using-ai-community.mp4" },
-  { name: "maghrib & majlis", when: "jun 2", url: "https://luma.com/ogrdj5uw", poster: "/events/maghrib-majlis.webp", recap: "/events/thumbs/maghrib-majlis-group.jpg" },
-  { name: "how to build a personal brand with intention & impact", when: "jul 4", url: "https://luma.com/qdbafeld", poster: "/events/personal-brand.webp", recap: "/events/thumbs/personal-brand-community.jpg" },
-  { name: "brothers' charity basketball run", when: "jul 16", url: "https://luma.com/nc129qcx", poster: "/events/charity-basketball.webp" },
-  { name: "how can muslims build the systems society needs?", when: "aug 5", url: "https://luma.com/jgfwskfl", poster: "/events/systems-society.webp" },
-  { name: "reframing your perception of time", when: "sep 8", url: "https://luma.com/lg8m6jdc", poster: "/events/reframing-time.webp" },
-];
 const isExternal = (href) => !href.startsWith("/");
 
 const sections = [...document.querySelectorAll("main section")];
@@ -84,19 +75,6 @@ for (const [tab, list] of Object.entries(LISTS)) {
     `<li><a data-slug="${it.slug}" ${linkAttrs(tab, it)}>${it.title}</a></li>`).join("");
 }
 
-// events with footage get a card of one moment from the day; the rest are text rows
-document.querySelector('section[data-tab="community"] .cards').innerHTML = EVENTS.map((e, i) => !e.recap ? `
-    <li style="--i:${i}" class="rowish">
-      <div class="row"><a href="${e.url}" target="_blank" rel="noopener"><span class="t">${e.name}</span></a><span class="when">${e.when}</span></div>
-    </li>` : `
-    <li style="--i:${i}">
-      <a class="evl" href="${e.url}" target="_blank" rel="noopener" aria-label="${e.name} on luma">
-        <span class="win ev">${isVideo(e.recap) ? `<video class="clip" src="${e.recap}"${e.focus ? ` style="object-position:${e.focus};transform-origin:${e.focus}"` : ""} muted loop playsinline preload="none"></video>` : `<img src="${e.recap}" alt="" loading="lazy" decoding="async" />`}</span>
-        <span class="ecap"><span class="t">${e.name}</span><span class="when">${e.when}</span></span>
-      </a>
-    </li>`).join("") + `
-    <li class="rowish"><div class="row"><a href="https://luma.com/user/muhibwqr" target="_blank" rel="noopener"><span class="t">many more ↗</span></a></div></li>`;
-
 // card clips load and play only while their card is on screen; hidden tabs and the open reader cost nothing
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clips = [...document.querySelectorAll("video.clip")];
@@ -117,7 +95,6 @@ clips.forEach((v) => { v.muted = true; paintClip(v); clipWatch.observe(v); });
 // path is "/tab" or "/tab/slug"
 const route = () => {
   const [tab, slug] = location.pathname.split("/").filter(Boolean);
-  if (tab === "community") return { tab };
   if (!LISTS[tab]) return { tab: "home" };
   return { tab, item: LISTS[tab].find((it) => it.slug === slug && !isExternal(it.href)) };
 };
@@ -146,8 +123,10 @@ const loadPiece = (href) => new Promise((resolve) => {
   frame.addEventListener("load", done, { once: true });
   frame.src = href;
 });
+// community now lives on the speaking page
+if (/^#community/.test(location.hash)) location.replace("/speak#events");
 // old "#tab/slug" links move to the matching path
-if (/^#(home|writing|projects|community)/.test(location.hash)) {
+if (/^#(home|writing|projects)/.test(location.hash)) {
   history.replaceState(null, "", location.hash === "#home" ? "/" : `/${location.hash.slice(1)}`);
 }
 let navId = 0;
@@ -205,7 +184,7 @@ const navigate = async () => {
 };
 const go = (path) => { history.pushState(null, "", path); navigate(); };
 const isRoute = (a) => a.origin === location.origin && !a.target
-  && /^\/((writing|projects|community)(\/[\w-]+)?)?\/?$/.test(a.pathname);
+  && /^\/((writing|projects)(\/[\w-]+)?)?\/?$/.test(a.pathname);
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a[href]");
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !isRoute(a)) return;
