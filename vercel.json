@@ -46,6 +46,16 @@
       "permanent": true
     },
     {
+      "source": "/community",
+      "destination": "/speak",
+      "permanent": true
+    },
+    {
+      "source": "/community/",
+      "destination": "/speak",
+      "permanent": true
+    },
+    {
       "source": "/reasoning",
       "destination": "/my-purpose/",
       "permanent": true
@@ -96,11 +106,11 @@
       "destination": "/resume.pdf"
     },
     {
-      "source": "/:tab(writing|projects|community)",
+      "source": "/:tab(writing|projects)",
       "destination": "/index.html"
     },
     {
-      "source": "/:tab(writing|projects|community)/",
+      "source": "/:tab(writing|projects)/",
       "destination": "/index.html"
     },
     {
@@ -137,6 +147,15 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(jpg|jpeg|png|webp|gif|mp4|m4v)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     }

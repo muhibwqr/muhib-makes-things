@@ -1,3 +1,5 @@
+import { paintClip } from "/clip-canvas.js";
+
 // phones: the sidebar is a top bar, so the bio and links move to the end of the page (same as the homepage)
 const side = document.querySelector(".side");
 const foot = document.querySelector(".m-foot");
@@ -34,13 +36,22 @@ const sync = (v) => {
 };
 const clips = [...wall.querySelectorAll("video")];
 const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
-  if (isIntersecting) {
-    if (target.preload === "none") target.preload = "auto";
-    onScreen.add(target);
-  } else onScreen.delete(target);
+  onScreen[isIntersecting ? "add" : "delete"](target);
   sync(target);
-}), { rootMargin: "0px 200px" });
-clips.forEach((v) => { v.muted = true; seen.observe(v); });
+}));
+clips.forEach((v) => { v.muted = true; paintClip(v); seen.observe(v); });
+
+// load each tile before it rolls in. The row clips its tiles, so the row itself must be the
+// observer's root: a margin on the page would never reach the tiles waiting past its edges
+wall.querySelectorAll(".row-roll").forEach((row) => {
+  const ahead = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    if (target.tagName === "VIDEO") target.preload = "auto";
+    else target.loading = "eager";
+    ahead.unobserve(target);
+  }), { root: row, rootMargin: "0px 700px" });
+  row.querySelectorAll("img, video").forEach((m) => ahead.observe(m));
+});
 
 hold.addEventListener("click", () => {
   held = !held;
@@ -50,10 +61,11 @@ hold.addEventListener("click", () => {
   clips.forEach(sync);
 });
 
-// the rows keep rolling under the pointer, so check every frame which tile is beneath it
+// the rows keep rolling under the pointer, so keep checking which tile is beneath it
 let point = null;
 let lit = null;
 let frame = 0;
+let looked = 0;
 const light = (li) => {
   if (li === lit) return;
   lit?.classList.remove("on");
@@ -61,11 +73,13 @@ const light = (li) => {
   lit = li;
   wall.classList.toggle("lit", !!li);
 };
-const track = () => {
+const track = (now) => {
+  frame = point ? requestAnimationFrame(track) : 0;
+  if (now - looked < 60) return;
+  looked = now;
   const li = point && document.elementFromPoint(...point)?.closest(".track li");
   // crossing a gap keeps the last tile lit, so the wall doesn't flicker
   if (li || !point) light(li);
-  frame = point ? requestAnimationFrame(track) : 0;
 };
 const leave = () => { point = null; light(null); };
 wall.addEventListener("pointermove", (e) => {
@@ -103,13 +117,11 @@ if (!still) document.addEventListener("scroll", (e) => {
 const text = (id) => document.getElementById(id).textContent.trim();
 const brief = () => [
   "Muhib Waqar",
-  "Founder of UmmahHacks, co-founder of Pillars Network",
+  "Cofounder of UmmahHacks and Pillars Network",
   "",
   "SHORT BIO", text("bio-short"),
   "",
   "FULL BIO", text("bio-full"),
-  "",
-  "TALKS", ...[...document.querySelectorAll(".grp + .talks h4")].map((h) => `- ${h.textContent}`),
   "",
   "PHOTO", "https://muhibwaqar.com/speak/muhib-waqar.jpg",
   "",

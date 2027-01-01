@@ -3,7 +3,7 @@
 export const NAV_LINKS = [
   ["/projects/", "projects"],
   ["/writing/", "writing"],
-  ["/community/", "community"],
+  ["/speak", "community"],
 ];
 
 export function mountMasthead() {
@@ -63,8 +63,11 @@ export function videoControls(video, { ctrlClass = "vid-ctrls", btnClass = "vbtn
   ctrls.innerHTML = `<button class="${btnClass}" data-act="pause" aria-label="pause">${ICONS.pause}</button><button class="${btnClass}" data-act="mute" aria-label="unmute">${ICONS.muted}</button>`;
   host.appendChild(ctrls);
   video.muted = true;
-  video.play().catch(() => {});
-  video.addEventListener("loadeddata", () => video.play().catch(() => {}));
+  // play only while on screen; a clip someone unmuted keeps going so its sound doesn't cut out
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !video.dataset.userPaused) video.play().catch(() => {});
+    else if (!e.isIntersecting && video.muted) video.pause();
+  }).observe(video);
   ctrls.addEventListener("click", (e) => {
     const b = e.target.closest("[data-act]");
     if (!b) return;

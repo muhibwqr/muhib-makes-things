@@ -52,9 +52,11 @@ if (canvas && video) {
     ctx.putImageData(img, 0, 0);
   };
 
+  // redraw only when the video has a new frame (25 fps), not on every screen refresh
+  const nextFrame = (f) => video.requestVideoFrameCallback ? video.requestVideoFrameCallback(f) : requestAnimationFrame(f);
   const loop = () => {
     draw();
-    raf = visible && !video.paused ? requestAnimationFrame(loop) : 0;
+    raf = visible && !video.paused ? nextFrame(loop) : 0;
   };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -63,11 +65,11 @@ if (canvas && video) {
     if (visible && !reduced) video.play().catch(() => {});
     else video.pause();
   }).observe(canvas);
-  video.addEventListener("play", () => { if (!raf) raf = requestAnimationFrame(loop); });
+  video.addEventListener("play", () => { if (!raf) raf = nextFrame(loop); });
   video.addEventListener("loadeddata", draw);
   video.addEventListener("canplay", draw);
   if (reduced) video.pause();
   if (video.readyState >= 2) draw();
-  if (!video.paused && !raf) raf = requestAnimationFrame(loop);
+  if (!video.paused && !raf) raf = nextFrame(loop);
   else if (!reduced) video.play().catch(() => {});
 }
